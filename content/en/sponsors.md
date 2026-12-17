@@ -8,6 +8,10 @@ description: The Organizations who help us along.
 {{< cards count=4 >}}
 
 {{< card >}}
+[ ![bird logo](/img/sponsors/bird.svg) ](https://www.bird.ca/)
+{{< /card >}}
+
+{{< card >}}
 [ ![dupont logo](/img/sponsors/dupont.svg) ](https://www.dupont.ca/)
 {{< /card >}}
 
