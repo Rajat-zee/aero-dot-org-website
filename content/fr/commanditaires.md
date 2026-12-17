@@ -16,7 +16,7 @@ description: Les organisations qui nous aident.
 {{< /card >}}
 
 {{< card >}}
-[ ![CEED of uOttawa logo](/img/sponsors/ceed.svg) ](https://ceed-uottawa.ca/)
+[ ![CEED of uOttawa logo](/img/sponsors/ceed.svg) ](https://makerepo.com/volunteers)
 {{< /card >}}
 
 {{< card >}}
