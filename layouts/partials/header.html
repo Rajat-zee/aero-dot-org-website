@@ -1,0 +1,146 @@
+{{/* Determine whether the current page opens with a full-bleed hero */}}
+{{ $hasHero := or (eq .Layout "sponsors") (eq .Params.hero true) }}
+<header class="site-header{{ if $hasHero }} site-header--overlay{{ end }}" data-header>
+  <div class="container site-header__inner">
+
+    {{/* Brand Logo (dark-text version on white, light-text version over dark hero) */}}
+    <a class="site-header__brand" href="{{ "/" | absLangURL }}" aria-label="{{ $.Site.Title | safeHTMLAttr }}">
+      {{ with .Site.Params.logo_on_white }}
+        <img class="site-header__logo--dark" src="{{ . | absURL }}" alt="{{ $.Site.Title | safeHTMLAttr }}" width="150" height="36">
+      {{ end }}
+      {{ with .Site.Params.logo_on_black }}
+        <img class="site-header__logo--light" src="{{ . | absURL }}" alt="{{ $.Site.Title | safeHTMLAttr }}" width="150" height="36">
+      {{ end }}
+    </a>
+
+    {{/* Desktop Navigation */}}
+    {{ with .Site.Menus.main }}
+      <nav class="site-header__nav" aria-label="Main navigation">
+        <ul class="site-header__menu">
+          {{ range . }}
+            <li class="site-header__item">
+              <a
+                href="{{ if .HasChildren }}#{{ else }}{{ .URL | relLangURL }}{{ end }}"
+                class="site-header__nav-link"
+                {{ if .HasChildren }}aria-haspopup="true"{{ end }}
+              >
+                <span>{{ .Name }}</span>
+                {{ if .HasChildren }}
+                  <svg class="site-header__caret" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                {{ end }}
+              </a>
+
+              {{ if .HasChildren }}
+                <div class="site-header__dropdown">
+                  <ul class="site-header__dropdown-list">
+                    {{ range .Children }}
+                      <li>
+                        <a href="{{ .URL | relLangURL }}" class="site-header__dropdown-link">
+                          <span class="site-header__dropdown-title">{{ .Name }}</span>
+                          {{ with .Post }}
+                            <span class="site-header__dropdown-desc">{{ . }}</span>
+                          {{ end }}
+                        </a>
+                      </li>
+                    {{ end }}
+                  </ul>
+                </div>
+              {{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </nav>
+    {{ end }}
+
+    {{/* Desktop Actions: Primary CTA + Language Switcher */}}
+    <div class="site-header__actions">
+      {{ if gt (len .Site.Languages) 1 }}
+        {{ $currentLang := .Site.Language.Lang }}
+        {{ range .Site.Languages }}
+          {{ if ne .Lang $currentLang }}
+            {{ $targetLang := . }}
+            {{ $translatedURL := printf "/%s/" .Lang }}
+            {{ range $.Page.AllTranslations }}
+              {{ if eq .Lang $targetLang.Lang }}
+                {{ $translatedURL = .RelPermalink }}
+              {{ end }}
+            {{ end }}
+            <a class="site-header__lang-btn" href="{{ $translatedURL }}" hreflang="{{ .Lang }}">
+              {{ .Lang | upper }}
+            </a>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+
+      {{ with .Site.Params.main_cta }}
+        {{ if and .text .link }}
+          <a href="{{ .link | absLangURL }}" class="btn btn--primary btn--sm">{{ .text }}</a>
+        {{ end }}
+      {{ end }}
+    </div>
+
+    {{/* Mobile Menu Toggle */}}
+    <button
+      class="site-header__toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      data-nav-toggle
+    >
+      <span class="site-header__hamburger-line"></span>
+    </button>
+  </div>
+</header>
+
+{{/* Mobile Slide-Down Drawer */}}
+<div id="mobile-nav-drawer" class="mobile-drawer" aria-hidden="true" data-nav-drawer>
+  {{ with .Site.Menus.main }}
+    <ul class="mobile-drawer__list">
+      {{ range . }}
+        <li class="mobile-drawer__item">
+          {{ if .HasChildren }}
+            <span class="mobile-drawer__link">{{ .Name }}</span>
+            <ul class="mobile-drawer__sublist">
+              {{ range .Children }}
+                <li>
+                  <a href="{{ .URL | relLangURL }}" class="mobile-drawer__sublink">{{ .Name }}</a>
+                </li>
+              {{ end }}
+            </ul>
+          {{ else }}
+            <a href="{{ .URL | relLangURL }}" class="mobile-drawer__link">{{ .Name }}</a>
+          {{ end }}
+        </li>
+      {{ end }}
+    </ul>
+  {{ end }}
+
+  <div class="mobile-drawer__actions">
+    {{ with .Site.Params.main_cta }}
+      {{ if and .text .link }}
+        <a href="{{ .link | absLangURL }}" class="btn btn--primary">{{ .text }}</a>
+      {{ end }}
+    {{ end }}
+
+    {{ if gt (len .Site.Languages) 1 }}
+      {{ $currentLang := .Site.Language.Lang }}
+      {{ range .Site.Languages }}
+        {{ if ne .Lang $currentLang }}
+          {{ $targetLang := . }}
+          {{ $translatedURL := printf "/%s/" .Lang }}
+          {{ range $.Page.AllTranslations }}
+            {{ if eq .Lang $targetLang.Lang }}
+              {{ $translatedURL = .RelPermalink }}
+            {{ end }}
+          {{ end }}
+          <a class="btn btn--outline-light btn--sm" href="{{ $translatedURL }}" hreflang="{{ .Lang }}">
+            {{ .LanguageName }}
+          </a>
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  </div>
+</div>

@@ -1,129 +1,108 @@
-<footer class="footer">
-    <div class="container wrap">
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
 
-        <div class="footer__menu-cta-wrapper">
+      {{/* Left Column: Logo, Contact & Social Links */}}
+      <div class="site-footer__brand">
+        {{ with .Site.Params.logo_on_black }}
+          <a href="{{ "/" | absLangURL }}" aria-label="{{ $.Site.Title | safeHTMLAttr }}">
+            <img loading="lazy" src="{{ . | absURL }}" alt="{{ $.Site.Title | safeHTMLAttr }}" width="160" height="42">
+          </a>
+        {{ end }}
 
-            <div class="footer__menu">
-                {{/* Store menu items without children in a Scratch */}}
-                {{ $.Scratch.Set "noChildrenItems" slice }}
-
-                {{ with .Site.Menus.main }}
-
-                {{/* First, loop through to filter out items with no children and store them */}}
-                {{ range . }}
-                {{ if not .HasChildren }}
-                {{ $noChildren := $.Scratch.Get "noChildrenItems" }}
-                {{ $.Scratch.Set "noChildrenItems" ($noChildren | append .) }}
-                {{ end }}
-                {{ end }}
-
-                {{/* Render items with children first, each wrapped in its own column */}}
-                {{ range . }}
-                {{ if .HasChildren }}
-                <div class="column">
-                    <p class="top-menu-item">{{ .Name }}</p>
-                    <ul>
-                        {{ range .Children }}
-                        <li class="menu-item">
-                            <a href="{{ .URL | relLangURL }}" class="menu-link">{{ .Name }}</a>
-                        </li>
-                        {{ end }}
-                    </ul>
-                </div>
-                {{ end }}
-                {{ end }}
-                {{/* Render all items without children inside a single column div */}}
-                <div class="column no-children-links">
-                    <p class="top-menu-item">&nbsp;</p>
-                    <ul>
-                        {{ range $.Scratch.Get "noChildrenItems" }}
-                        <li class="menu-item">
-                            <a href="{{ .URL | relLangURL }}" class="menu-link">{{ .Name }}</a>
-                        </li>
-                        {{ end }}
-                    </ul>
-                </div>
-                {{ end }}
-            </div>
-
-            {{ with .Site.Params.footer_cta }}
-            {{ if and .text .link }}
-            <div class="footer__cta">
-                <a href="{{ .link | absLangURL }}" class="button tertiary">{{ .text }}</a>
-            </div>
-            {{ end }}
-            {{ end }}
-        </div>
-
-        <div class="footer__logo-social-wrapper">
-            {{ with .Site.Params.logo_on_black }}
-            <a class="logo-link" href="{{ "/" | absLangURL }}">
-                <img loading="lazy" class="logo" width="150" height="40" src="{{ . | absURL }}" alt="{{ $.Site.Title | safeHTMLAttr }}"></a>
-            {{ end }}
-            
-            {{- partial "footer/social-links.html" . -}}
-            
-        </div>
-        
-       
-
-        <hr class="footer-hr">
-
-        <div class="copyright">
-            <p>{{ .Site.Copyright | default "Copyright &copy; {{< current_year >}} All Rights Reserved. [Dot Org Theme](https://github.com/cncf/dot-org-hugo-theme) for Hugo by [CNCF](https://www.cncf.io)." | markdownify }}</p>
-
-            <div class="copyright__accessibility-git-wrapper">
-                {{ if .Site.Params.accessibility.help_url }}
-                <a href="{{ .Site.Params.accessibility.help_url }}" class="nowrap">{{ .Site.Params.accessibility.help_text | default
-                    "Accessibility Statement" }}</a>
-                {{ end }}
-
-                {{- partial "footer/github.html" . -}}
-            </div>
-        
-        <p>
-        {{ .Site.Params.email | markdownify }}
-        <br>
-        {{ .Site.Params.address | markdownify }}
+        <p class="site-footer__tagline">
+          {{ .Site.Title }} — University of Ottawa
         </p>
-        
-        </div>
-        <div class="copyright">   
 
-        <p><br>{{ .Site.Params.land_acknowledgement | markdownify }}</p>
+        <div class="site-footer__contact">
+          {{ with .Site.Params.email }}
+            <div><a href="mailto:{{ . }}">{{ . }}</a></div>
+          {{ end }}
+          {{ with .Site.Params.address }}
+            <div>{{ . }}</div>
+          {{ end }}
         </div>
-        
-        
+
+        {{ with .Site.Params.social_links }}
+          <ul class="site-footer__social">
+            {{ range $key, $value := . }}
+              {{ if $value }}
+                <li>
+                  <a href="{{ $value }}" aria-label="{{ humanize $key }}" target="_blank" rel="noopener">
+                    <img loading="lazy" width="18" height="18" src="{{ printf "/img/social-icons/%s.svg" $key }}" alt="">
+                  </a>
+                </li>
+              {{ end }}
+            {{ end }}
+          </ul>
+        {{ end }}
+      </div>
+
+      {{/* Right Columns: Grouped Navigation Links */}}
+      <div class="site-footer__columns">
+        {{ $standalone := slice }}
+        {{ range .Site.Menus.main }}
+          {{ if .HasChildren }}
+            <div>
+              <p class="site-footer__col-title">{{ .Name }}</p>
+              <ul class="site-footer__col-list">
+                {{ range .Children }}
+                  <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
+                {{ end }}
+              </ul>
+            </div>
+          {{ else }}
+            {{ $standalone = $standalone | append . }}
+          {{ end }}
+        {{ end }}
+
+        {{ if gt (len $standalone) 0 }}
+          <div>
+            <p class="site-footer__col-title">Connect</p>
+            <ul class="site-footer__col-list">
+              {{ range $standalone }}
+                <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
+              {{ end }}
+              {{ with .Site.Params.footer_cta }}
+                {{ if and .text .link }}
+                  <li><a href="{{ .link | absLangURL }}">{{ .text }}</a></li>
+                {{ end }}
+              {{ end }}
+            </ul>
+          </div>
+        {{ end }}
+      </div>
+
     </div>
+
+    {{/* Bottom Bar: Copyright & Land Acknowledgement */}}
+    <div class="site-footer__bottom">
+      <div class="site-footer__meta-row">
+        <p>{{ .Site.Copyright | markdownify }}</p>
+      </div>
+      {{ with .Site.Params.land_acknowledgement }}
+        <p>{{ . | markdownify }}</p>
+      {{ end }}
+    </div>
+  </div>
 </footer>
 
-{{/* Theme: Hover Intent */}}
-{{ $js := resources.Get "js/hoverintent.min.js" }}
-<script defer src="{{ $js.Permalink }}"></script>
-
-{{/* Theme: FAQ */}}
-{{ if and (eq .Type "faq") (eq .Kind "section") }}
-{{ $js := resources.Get "js/accordion.js" }}
-<script defer src="{{ $js.Permalink }}"></script>
-<script>
-    var stickyHeader = {{ if .Site.Params.sticky_header }}true{{ else }}false{{ end }};
-  </script>
-{{ end }}
-
-{{/* Theme: Scripts */}}
-{{ $js := resources.Get "js/scripts.js" }}
-{{ if eq (getenv "HUGO_ENV") "production" }}
-{{ $js = $js | resources.Minify | resources.Fingerprint }}
-<script defer src="{{ $js.Permalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{/* Core UI, Scroll Reveal & Parallax Script */}}
+{{ $mainJS := resources.Get "js/main.js" }}
+{{ if eq hugo.Environment "production" }}
+  {{ $mainJS = $mainJS | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $mainJS.Permalink }}" integrity="{{ $mainJS.Data.Integrity }}"></script>
 {{ else }}
-<script defer src="{{ $js.Permalink }}"></script>
+  <script defer src="{{ $mainJS.Permalink }}"></script>
 {{ end }}
 
-{{/* Shortcode: YouTube Enhanced */}}
+{{/* Legacy theme script support for untouched pages */}}
+{{ if and (eq .Type "faq") (eq .Kind "section") }}
+  {{ $accJS := resources.Get "js/accordion.js" }}
+  <script defer src="{{ $accJS.Permalink }}"></script>
+{{ end }}
 {{ if .HasShortcode "youtube_enhanced" }}
-{{ $js := resources.Get "js/youtube-lite.js" | resources.Minify }}
-<script type="module" src="{{ $js.Permalink }}"></script>
+  {{ $ytJS := resources.Get "js/youtube-lite.js" | resources.Minify }}
+  <script type="module" src="{{ $ytJS.Permalink }}"></script>
 {{ end }}
-
-{{/* User: Custom JS */}}
-{{- partial "footer/custom-js.html" . }}
+{{- partial "footer/custom-js.html" . -}}

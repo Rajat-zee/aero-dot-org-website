@@ -1,0 +1,53 @@
+{{/*
+  Reusable Full-Bleed Parallax Hero
+  Accepts a dict with:
+    - image:       Path to image inside assets/ (e.g. "img/comp-2025-teams.jpg")
+    - image_alt:   Accessible alt text (empty string for decorative backgrounds)
+    - eyebrow:     Optional Signal Amber pill badge text
+    - title:       Hero H1 heading
+    - subtitle:    Short lead paragraph
+    - full:        Boolean (true = 92svh full screen, false = medium banner)
+    - primary_cta: Optional dict (text, url)
+    - ghost_cta:   Optional dict (text, url)
+*/}}
+{{ $imgRes := "" }}
+{{ with .image }}
+  {{ $imgRes = resources.Get . }}
+{{ end }}
+
+<section class="hero{{ if .full }} hero--full{{ end }}">
+  {{ if $imgRes }}
+    <div class="hero__bg" data-parallax="0.16" aria-hidden="true">
+      <img src="{{ $imgRes.RelPermalink }}" alt="{{ .image_alt | default "" }}" loading="eager">
+    </div>
+  {{ end }}
+
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="container hero__content">
+    {{ with .eyebrow }}
+      <span class="badge badge--amber" data-reveal>{{ . }}</span>
+    {{ end }}
+
+    <h1 class="hero__title" data-reveal data-reveal-delay="80">
+      {{ .title }}
+    </h1>
+
+    {{ with .subtitle }}
+      <p class="hero__lead" data-reveal data-reveal-delay="150">
+        {{ . }}
+      </p>
+    {{ end }}
+
+    {{ if or .primary_cta .ghost_cta }}
+      <div class="btn-group" data-reveal data-reveal-delay="220">
+        {{ with .primary_cta }}
+          <a href="{{ .url }}" class="btn btn--primary">{{ .text }}</a>
+        {{ end }}
+        {{ with .ghost_cta }}
+          <a href="{{ .url }}" class="btn btn--outline-light">{{ .text }}</a>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</section>

@@ -1,0 +1,142 @@
+// ==========================================================================
+// Layout Primitives: Full-Bleed Sections, Containers & Media Frames
+// ==========================================================================
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: var(--content-max);
+}
+
+// Alternating full-bleed surface bands
+.section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+  background-color: var(--color-white);
+  color: var(--color-charcoal);
+}
+
+.section--polar {
+  background-color: var(--color-polar-grey);
+  border-top: 1px solid rgba(172, 163, 154, 0.35);
+  border-bottom: 1px solid rgba(172, 163, 154, 0.35);
+}
+
+.section--charcoal {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+
+  .lead {
+    color: var(--color-polar-grey);
+  }
+
+  .eyebrow {
+    color: var(--color-light-grey);
+  }
+
+  a:not(.btn) {
+    color: var(--color-garnet-light);
+
+    &:hover {
+      color: var(--color-white);
+    }
+  }
+}
+
+.section--garnet {
+  background-color: var(--color-garnet);
+  color: var(--color-white);
+
+  .lead,
+  .eyebrow {
+    color: var(--color-polar-grey);
+  }
+
+  a:not(.btn) {
+    color: var(--color-white);
+  }
+}
+
+// Section header block
+.section-header {
+  max-width: 44rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+
+  &--center {
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+// Responsive grid utilities
+.grid {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.grid--2 {
+  grid-template-columns: 1fr;
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grid--3 {
+  grid-template-columns: 1fr;
+  @media (min-width: $bp-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: $bp-lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.grid--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (min-width: $bp-lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+// Aspect-ratio locked media box (blank-canvas slot for any future photo)
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--color-charcoal);
+  aspect-ratio: 16 / 10;
+
+  &--square {
+    aspect-ratio: 1 / 1;
+  }
+
+  &--wide {
+    aspect-ratio: 21 / 9;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+}
+
+// Legacy page fallback wrapper for pages not yet migrated to full-bleed sections
+.page-legacy {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+
+  &__header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-light-grey);
+  }
+}

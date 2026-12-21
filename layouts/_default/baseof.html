@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ .Language.Lang }}">
+{{- partial "head.html" . -}}
+<body class="{{ urlize .Type }} page-{{ .Kind }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  {{- partial "header.html" . -}}
+
+  <main id="main-content" {{ if .IsPage }}data-pagefind-body{{ end }}>
+    {{- block "main" . -}}
+      {{/* Fallback wrapper for pages not yet migrated to full-bleed Phase 1 templates */}}
+      <section class="page-legacy">
+        <div class="container container--narrow">
+          {{ if ne .Params.showHeader false }}
+            <header class="page-legacy__header">
+              {{ if and (eq .Kind "page") (ne .Section "") }}
+                {{- partial "breadcrumb.html" . -}}
+              {{ end }}
+              <h1>{{ .Title }}</h1>
+            </header>
+          {{ end }}
+          <article class="content">
+            {{ .Content }}
+          </article>
+        </div>
+      </section>
+    {{- end -}}
+  </main>
+
+  {{- partial "footer.html" . -}}
+</body>
+</html>

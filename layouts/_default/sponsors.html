@@ -1,0 +1,122 @@
+{{ define "main" }}
+  {{ $isFr := eq .Language.Lang "fr" }}
+  {{ $sponsorUsURL := cond $isFr ("/commanditez-nous/" | relLangURL) ("/sponsor-us/" | relLangURL) }}
+
+  {{/* 1. Full-Bleed Parallax Hero Banner */}}
+  {{- partial "hero.html" (dict
+    "image" "img/comp-2025-teams.jpg"
+    "eyebrow" (.Params.eyebrow | default (cond $isFr "Partenaires 2026–2027" "2026–27 Partners"))
+    "title" .Title
+    "subtitle" (.Params.hero_subtitle | default "Placeholder hero summary describing how industry and university partners make every aircraft build, test flight, and competition possible.")
+    "full" false
+    "primary_cta" (dict "text" (cond $isFr "Devenir commanditaire" "Sponsor Us") "url" $sponsorUsURL)
+  ) -}}
+
+  {{/* 2. Current Season Sponsor Logo Wall (White surface for logo legibility) */}}
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Saison actuelle" "Current Season" }}</span>
+        <h2>{{ cond $isFr "Commanditaires 2026–2027" "2026–27 Sponsors" }}</h2>
+        <p class="lead">
+          {{ cond $isFr "Espace réservé pour un court paragraphe de remerciement." "Placeholder intro line thanking the organizations supporting this season's aircraft." }}
+        </p>
+      </div>
+
+      <div class="sponsor-wall">
+        {{ range $i, $item := .Site.Data.sponsors.current }}
+          <a
+            class="sponsor-tile"
+            href="{{ $item.url }}"
+            target="_blank"
+            rel="noopener"
+            aria-label="{{ $item.name }}"
+            data-reveal
+            data-reveal-delay="{{ mul (mod $i 4) 60 }}"
+          >
+            <img src="{{ $item.logo }}" alt="{{ $item.name }} logo" loading="lazy">
+          </a>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* 3. Major Sponsor Spotlights (Polar Grey alternating band) */}}
+  <section class="section section--polar">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Impact" "Partner Impact" }}</span>
+        <h2>{{ cond $isFr "Partenaires majeurs en vedette" "Major Sponsor Spotlights" }}</h2>
+        <p class="lead">
+          {{ cond $isFr "Espace réservé pour présenter l'apport concret des partenaires principaux." "Placeholder section header for short partner impact stories." }}
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        {{ range $i, $spot := .Site.Data.sponsors.spotlights }}
+          <article class="spotlight-card" data-reveal data-reveal-delay="{{ mul $i 90 }}">
+            <div class="spotlight-card__logo-box">
+              <img src="{{ $spot.logo }}" alt="{{ $spot.name }} logo" loading="lazy">
+            </div>
+            <span class="spotlight-card__tag">{{ $spot.category }}</span>
+            <p class="spotlight-card__text">{{ $spot.summary }}</p>
+            <div>
+              <a href="{{ $spot.url }}" target="_blank" rel="noopener">
+                {{ cond $isFr "Visiter le site →" "Visit partner →" }}
+              </a>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* 4. Past Sponsors (White surface, muted grayscale tiles that reveal color on hover) */}}
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Archives" "Alumni Partners" }}</span>
+        <h2>{{ cond $isFr "Anciens commanditaires" "Past Sponsors" }}</h2>
+      </div>
+
+      <div class="sponsor-wall sponsor-wall--compact">
+        {{ range $i, $item := .Site.Data.sponsors.past }}
+          <a
+            class="sponsor-tile sponsor-tile--muted"
+            href="{{ $item.url }}"
+            target="_blank"
+            rel="noopener"
+            aria-label="{{ $item.name }}"
+            data-reveal
+            data-reveal-delay="{{ mul (mod $i 5) 50 }}"
+          >
+            <img src="{{ $item.logo }}" alt="{{ $item.name }} logo" loading="lazy">
+          </a>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* 5. Become a Sponsor CTA Band (Charcoal surface, Garnet primary button, Light Garnet link) */}}
+  <section class="section section--charcoal">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="badge badge--amber-outline">{{ cond $isFr "Soutenir l'équipe" "Partner With Us" }}</span>
+        <h2 style="margin-top: 1rem;">
+          {{ cond $isFr "Prêt à soutenir la relève en aérospatiale ?" "Put your name on our next aircraft." }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Texte temporaire expliquant les avantages de commanditer l'équipe et comment recevoir notre dossier de partenariat." "Placeholder call-to-action copy inviting prospective sponsors to view tiers or reach out directly." }}
+        </p>
+        <div class="btn-group" style="justify-content: center; margin-top: 1.75rem;">
+          <a href="{{ $sponsorUsURL }}" class="btn btn--primary">
+            {{ cond $isFr "Voir les niveaux" "Explore Sponsorship" }}
+          </a>
+          {{ with .Site.Params.email }}
+            <a href="mailto:{{ . }}" class="btn btn--outline-light">{{ . }}</a>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+{{ end }}

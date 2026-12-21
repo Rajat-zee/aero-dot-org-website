@@ -1,42 +1,80 @@
-// Define CSS variables
+// ==========================================================================
+// Design Tokens & Breakpoints
+// Strict uOttawa Aeronautics palette (60-30-10 rule + WCAG AA contrast)
+// ==========================================================================
+
 :root {
-  --condensed-font-family: "Work Sans", "Impact", "Arial Black", sans-serif, -apple-system, BlinkMacSystemFont, Roboto,
-    Ubuntu;
-  --rounded-font-family: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, Roboto,
-    Ubuntu, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  // Brand & Surface Colors
+  --color-garnet: #8f001a;       // Primary actions, links on light, "O" in logo
+  --color-garnet-dark: #6e0014;  // Hover & pressed states for garnet buttons/links
+  --color-garnet-light: #f06a78; // Links & highlights on charcoal/dark surfaces (4.6:1)
 
-  --text-color: var(--black);
-  --black: #000000;
-  --white: #ffffff;
-  --link-color: var(--primary-600);
-  --link-color-hover: var(--primary-700);
-  --menu-link-color: var(--black);
-  --menu-link-color-hover: var(--gray-800);
-  --footer-link-color: var(--white);
-  --footer-link-color-hover: var(--primary-400);
-  --gutter: 25px;
-  --container-width: 1200px;
-  --content-width: 895px;
+  --color-charcoal: #2d2d2c;     // Body text, dark sections, footer, "u" in logo (13.8:1 on white)
+  --color-charcoal-deep: #1f1f1e;// Elevated dark cards & overlays
+  --color-warm-grey: #80746c;    // Captions & quiet text (4.5:1 on white)
+  --color-light-grey: #aca39a;   // Borders & hairlines only (not for text)
+  --color-polar-grey: #f2f2f2;   // Alternating light section backgrounds
+  --color-white: #ffffff;        // Page background & text on garnet/charcoal
 
-  --primary-400: #8f001a;
-  --primary-500: #8f001a;
-  --primary-600: #8f001a;
-  --primary-700: #8f001a;
-  --primary-800: #8f001a;
+  // Accent (used exclusively for achievements, "New" tags & current season)
+  --color-amber: #ffb81c;        // Signal amber (8.0:1 on charcoal; use behind charcoal on white)
 
-  --gray-200: #eaecf0;
-  --gray-300: #e5e5e5;
-  --gray-400: #e4e4e4;
-  --gray-600: #b1b1b1;
-  --gray-700: #767676;
-  --gray-800: #5f6367;
+  // Typography
+  --font-sans: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Work Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 
-  // Pagefind styles from https://pagefind.app/docs/ui-usage/#customising-the-styles
-  --pagefind-ui-text: var(--text-color) !important;
-  --pagefind-ui-font: var(--rounded-font-family) !important;
+  // Layout & Spacing
+  --container-max: 1200px;
+  --content-max: 860px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --section-pad-y: clamp(3.5rem, 7vw, 6rem);
+  --header-height: 76px;
+
+  // Radii & Elevation
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 2px 10px rgba(45, 45, 44, 0.06);
+  --shadow-md: 0 10px 30px rgba(45, 45, 44, 0.12);
+
+  // Motion
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-reveal: 650ms;
+
+  // Legacy theme variable aliases (keeps untouched theme shortcodes working)
+  --condensed-font-family: var(--font-display);
+  --rounded-font-family: var(--font-sans);
+  --text-color: var(--color-charcoal);
+  --black: var(--color-charcoal);
+  --white: var(--color-white);
+  --link-color: var(--color-garnet);
+  --link-color-hover: var(--color-garnet-dark);
+  --primary-400: var(--color-garnet);
+  --primary-500: var(--color-garnet-dark);
+  --primary-600: var(--color-garnet);
+  --primary-700: var(--color-garnet-dark);
+  --primary-800: var(--color-garnet-dark);
+  --gray-200: var(--color-polar-grey);
+  --gray-300: var(--color-polar-grey);
+  --gray-400: var(--color-light-grey);
+  --gray-600: var(--color-warm-grey);
+  --gray-700: var(--color-warm-grey);
+  --gray-800: var(--color-charcoal);
+  --gutter-legacy: 25px;
+  --container-width: var(--container-max);
+  --content-width: var(--content-max);
 }
 
-// Define SCSS variables.
-$desktop-width: calc(1200px + 25px + 25px);
+// SCSS Breakpoints
+$bp-sm: 40rem;   // 640px
+$bp-md: 48rem;   // 768px
+$bp-lg: 64rem;   // 1024px
+$bp-xl: 75rem;   // 1200px
+
+// Legacy SCSS aliases for any imported theme partials
+$desktop-width: 1250px;
 $min-desktop: 1000px;
 $mobile-max: 999px;
