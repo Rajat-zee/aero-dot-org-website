@@ -313,3 +313,281 @@
     color: var(--color-warm-grey);
   }
 }
+
+
+// ==========================================================================
+// Homepage Basic Blocks & Quirky Sponsor Extensions
+// ==========================================================================
+
+.hero__scroll-cue {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1.75rem;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+
+  @media (min-width: $bp-md) {
+    display: inline-flex;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    animation: scroll-cue-pulse 2.2s ease-in-out infinite;
+  }
+}
+
+// Impact Metrics Strip (Quirky Sponsors)
+.impact-strip {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-block: clamp(2rem, 4vw, 3rem);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+
+    @media (min-width: $bp-lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__item {
+    position: relative;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-garnet);
+  }
+
+  &__value {
+    display: block;
+    font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-amber);
+  }
+
+  &__label {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-polar-grey);
+  }
+}
+
+// Infinite Partner Marquee Ribbon (Quirky Sponsors)
+.partner-marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: 1.75rem;
+  background-color: var(--color-polar-grey);
+  border-bottom: 1px solid rgba(172, 163, 154, 0.35);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(3rem, 8vw, 7rem);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  &::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--color-polar-grey) 0%, transparent 100%);
+  }
+
+  &::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--color-polar-grey) 0%, transparent 100%);
+  }
+
+  &__track {
+    display: flex;
+    align-items: center;
+    gap: 3.5rem;
+    width: max-content;
+    animation: marquee-scroll 34s linear infinite;
+  }
+
+  &:hover &__track {
+    animation-play-state: paused;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    opacity: 0.72;
+    transition: opacity var(--duration-fast) var(--ease-out),
+                transform var(--duration-fast) var(--ease-out);
+
+    img {
+      max-height: 36px;
+      max-width: 140px;
+      width: auto;
+      object-fit: contain;
+      filter: grayscale(100%);
+      transition: filter var(--duration-fast) var(--ease-out);
+    }
+
+    &:hover {
+      opacity: 1;
+      transform: scale(1.06);
+
+      img {
+        filter: grayscale(0%);
+      }
+    }
+  }
+}
+
+// Quirky Sponsor Plaque Glow & Corner Bracket (only when [data-glow] is set)
+.sponsor-tile[data-glow] {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(143, 0, 26, 0.08),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid var(--color-light-grey);
+    border-right: 2px solid var(--color-light-grey);
+    opacity: 0.6;
+    transition: border-color var(--duration-fast) var(--ease-out),
+                opacity var(--duration-fast) var(--ease-out),
+                transform var(--duration-fast) var(--ease-out);
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+
+  &:hover::after {
+    border-color: var(--color-garnet);
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+}
+
+// Editorial Quote Callout
+.quote-callout {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 3.75rem);
+  padding: 2rem clamp(1.5rem, 4vw, 2.75rem);
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-amber);
+
+  &__quote {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.85rem;
+  }
+
+  &__cite {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-amber);
+  }
+}
+
+// Results Banner Strip (Basic Homepage)
+.results-banner {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  padding-block: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.96rem;
+    color: var(--color-polar-grey);
+    margin: 0;
+  }
+}
+
+// Two-Column Editorial Split Block (Basic Homepage)
+.split-block {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 1fr 1.05fr;
+  }
+}
+
+// 2x2 Homepage FAQ Grid (Basic Homepage)
+.faq-grid {
+  display: grid;
+  gap: 2rem 3rem;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(172, 163, 154, 0.22);
+  }
+
+  &__question {
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    font-weight: 700;
+    color: var(--color-white);
+    margin: 0;
+  }
+}

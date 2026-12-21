@@ -1,5 +1,5 @@
 {{/* Determine whether the current page opens with a full-bleed hero */}}
-{{ $hasHero := or (eq .Layout "sponsors") (eq .Params.hero true) }}
+{{ $hasHero := or .IsHome (eq .Layout "sponsors") (eq .Params.hero true) }}
 <header class="site-header{{ if $hasHero }} site-header--overlay{{ end }}" data-header>
   <div class="container site-header__inner">
 

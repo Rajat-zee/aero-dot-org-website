@@ -1,0 +1,165 @@
+{{ define "main" }}
+  {{ $isFr := eq .Language.Lang "fr" }}
+  {{ $compURL := cond $isFr ("/concours/" | relLangURL) ("/competition/" | relLangURL) }}
+  {{ $sponsorUsURL := cond $isFr ("/commanditez-nous/" | relLangURL) ("/sponsor-us/" | relLangURL) }}
+  {{ $joinURL := cond $isFr ("/rejoignez-nous/" | relLangURL) ("/join/" | relLangURL) }}
+  {{ $sponsorsURL := cond $isFr ("/commanditaires/" | relLangURL) ("/sponsors/" | relLangURL) }}
+  {{ $contactURL := "/contact/" | relLangURL }}
+
+  {{/* 1. Full-Bleed Parallax Hero (Basic Theme: calm scrim, clean fade-up) */}}
+  {{- partial "hero.html" (dict
+    "image" "img/micro-2026-flightline.jpg"
+    "eyebrow" (cond $isFr "Équipe de l'Université d'Ottawa" "University of Ottawa")
+    "title" (cond $isFr "Nous concevons, fabriquons et pilotons des aéronefs." "We design, build and fly aircraft.")
+    "subtitle" (cond $isFr "Texte temporaire présentant l'équipe étudiante d'aéronautique de l'Université d'Ottawa et sa participation annuelle aux compétitions." "Placeholder hero intro describing the uOttawa student aeronautics engineering team and annual flight competitions.")
+    "full" true
+    "quirky" false
+    "primary_cta" (dict "text" (cond $isFr "Voir nos avions" "See our aircraft") "url" $compURL)
+    "ghost_cta" (dict "text" (cond $isFr "Nous commanditer" "Sponsor us") "url" $sponsorUsURL)
+  ) -}}
+
+  {{/* 2. Results Banner Strip */}}
+  <section class="results-banner" aria-label="{{ cond $isFr "Derniers résultats" "Latest Competition Result" }}">
+    <div class="container results-banner__inner" data-reveal>
+      <p class="results-banner__text">
+        <span class="badge badge--amber">{{ cond $isFr "Résultat 2026" "2026 Result" }}</span>
+        <span>
+          {{ cond $isFr "Bannière temporaire pour annoncer le meilleur classement récent de l'équipe en compétition." "Placeholder results highlight banner for the team's latest competition placement and awards." }}
+        </span>
+      </p>
+      <a href="{{ $compURL }}" class="btn btn--outline-light btn--sm">
+        {{ cond $isFr "Voir les détails" "View Results" }}
+      </a>
+    </div>
+  </section>
+
+  {{/* 3. Current Season Split Block (White surface) */}}
+  <section class="section">
+    <div class="container split-block">
+      <div data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Saison en cours" "Current Season" }}</span>
+        <h2>{{ cond $isFr "Saison 2026–2027 : aperçu" "2026–27 Season Overview" }}</h2>
+        <p class="lead">
+          {{ cond $isFr "Espace réservé pour résumer les objectifs de la saison, les classes d'aéronefs et la prochaine compétition." "Placeholder summary for this season's aircraft classes, engineering milestones, and upcoming competition." }}
+        </p>
+        <p>
+          {{ cond $isFr "Deuxième paragraphe temporaire décrivant l'avancement des essais en atelier et sur le terrain." "Second placeholder paragraph leaving room for current build progress, flight-test schedule, and next event date." }}
+        </p>
+        <div class="btn-group" style="margin-top: 1.5rem;">
+          <a href="{{ $joinURL }}" class="btn btn--primary">{{ cond $isFr "Rejoindre l'équipe" "Join the Team" }}</a>
+          <a href="{{ $compURL }}" class="btn btn--outline">{{ cond $isFr "Nos compétitions" "Competitions" }}</a>
+        </div>
+      </div>
+
+      <div class="media-frame" data-reveal data-reveal-delay="120">
+        {{ with resources.Get "img/wide-workshop.jpg" }}
+          <img src="{{ .RelPermalink }}" alt="{{ cond $isFr "Image temporaire d'atelier" "Placeholder workshop photo" }}" loading="lazy">
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* 4. Featured Aircraft Grid (Polar Grey surface) */}}
+  <section class="section section--polar">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Flotte" "Aircraft Archive" }}</span>
+        <h2>{{ cond $isFr "Nos réalisations récentes" "Featured Aircraft" }}</h2>
+        <p class="lead">
+          {{ cond $isFr "Espace réservé pour présenter les avions récents par classe et par année." "Placeholder intro for recent competition aircraft across classes and seasons." }}
+        </p>
+      </div>
+
+      <div class="grid grid--2">
+        {{ $aircraft := slice
+          (dict "title" "Aircraft Slot A" "meta" "2026 · Advanced Class" "img" "img/adv-2026-render-front.png" "url" (cond $isFr "/concours/" "/competition/2026-advanced"))
+          (dict "title" "Aircraft Slot B" "meta" "2026 · Micro Class" "img" "img/micro-2026-sitting-on-snow.jpg" "url" (cond $isFr "/concours/" "/competition/2026-micro"))
+          (dict "title" "Aircraft Slot C" "meta" "2025 · Micro Class" "img" "img/micro-on-the-concrete.jpg" "url" (cond $isFr "/concours/2025-micro" "/competition/2025-micro"))
+          (dict "title" "Aircraft Slot D" "meta" "2025 · Advanced Class" "img" "img/adv-gala.jpg" "url" (cond $isFr "/concours/2025-avancee" "/competition/2025-advanced"))
+        }}
+        {{ range $i, $item := $aircraft }}
+          <article class="card" data-reveal data-reveal-delay="{{ mul (mod $i 2) 90 }}">
+            <div class="media-frame" style="border-radius: 0;">
+              {{ with resources.Get $item.img }}
+                <img src="{{ .RelPermalink }}" alt="{{ $item.title }}" loading="lazy">
+              {{ end }}
+            </div>
+            <div class="card__body">
+              <span class="card__meta">{{ $item.meta }}</span>
+              <h3>{{ $item.title }}</h3>
+              <p>
+                {{ cond $isFr "Courte description temporaire de l'avion, de sa mission et de ses résultats." "Placeholder summary covering aircraft configuration, mission role, and competition result." }}
+              </p>
+              <div style="margin-top: auto; padding-top: 0.5rem;">
+                <a href="{{ $item.url | relLangURL }}">{{ cond $isFr "En savoir plus →" "Learn more →" }}</a>
+              </div>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* 5. Clean Sponsor Logo Wall (White surface, Basic tiles without quirky glow/brackets) */}}
+  <section class="section">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Partenaires" "Sponsors" }}</span>
+        <h2>{{ cond $isFr "Soutenus par l'industrie" "Supported by our partners" }}</h2>
+        <p class="lead">
+          {{ cond $isFr "Espace réservé pour le mur des commanditaires." "Placeholder intro above the sponsor logo wall." }}
+        </p>
+      </div>
+
+      <div class="sponsor-wall">
+        {{ range $i, $item := .Site.Data.sponsors.current }}
+          <a
+            class="sponsor-tile"
+            href="{{ $item.url }}"
+            target="_blank"
+            rel="noopener"
+            aria-label="{{ $item.name }}"
+            data-reveal
+            data-reveal-delay="{{ mul (mod $i 4) 50 }}"
+          >
+            <img src="{{ $item.logo }}" alt="{{ $item.name }} logo" loading="lazy">
+          </a>
+        {{ end }}
+      </div>
+
+      <div class="btn-group" style="justify-content: center; margin-top: 2.25rem;" data-reveal>
+        <a href="{{ $sponsorsURL }}" class="btn btn--outline">{{ cond $isFr "Tous nos commanditaires" "View all sponsors" }}</a>
+        <a href="{{ $sponsorUsURL }}" class="btn btn--primary">{{ cond $isFr "Devenir commanditaire" "Sponsor Us" }}</a>
+      </div>
+    </div>
+  </section>
+
+  {{/* 6. Short Homepage FAQ Strip (Charcoal band) */}}
+  <section class="section section--charcoal">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Questions fréquentes" "Quick Answers" }}</span>
+        <h2>{{ cond $isFr "En savoir plus" "In case you were wondering..." }}</h2>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-grid__item" data-reveal>
+          <h3 class="faq-grid__question">{{ cond $isFr "À quelles compétitions participons-nous ?" "What competitions do we enter?" }}</h3>
+          <a href="{{ $compURL }}" class="btn btn--outline-light btn--sm">{{ cond $isFr "Voir les compétitions" "See competitions" }}</a>
+        </div>
+        <div class="faq-grid__item" data-reveal data-reveal-delay="60">
+          <h3 class="faq-grid__question">{{ cond $isFr "Comment rejoindre l'équipe ?" "How do I join the team?" }}</h3>
+          <a href="{{ $joinURL }}" class="btn btn--outline-light btn--sm">{{ cond $isFr "Postuler" "Apply to join" }}</a>
+        </div>
+        <div class="faq-grid__item" data-reveal data-reveal-delay="120">
+          <h3 class="faq-grid__question">{{ cond $isFr "Comment devenir commanditaire ?" "How do we sponsor the team?" }}</h3>
+          <a href="{{ $sponsorUsURL }}" class="btn btn--outline-light btn--sm">{{ cond $isFr "Commanditez-nous" "Sponsor us" }}</a>
+        </div>
+        <div class="faq-grid__item" data-reveal data-reveal-delay="180">
+          <h3 class="faq-grid__question">{{ cond $isFr "Une autre question ?" "Have another question?" }}</h3>
+          <a href="{{ $contactURL }}" class="btn btn--outline-light btn--sm">{{ cond $isFr "Nous contacter" "Get in touch" }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{{ end }}
