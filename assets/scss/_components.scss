@@ -591,3 +591,173 @@
     margin: 0;
   }
 }
+
+// ==========================================================================
+// Professional Team Directory (Employer-Facing Layout)
+// ==========================================================================
+
+.subnav-strip {
+  background-color: var(--color-polar-grey);
+  border-bottom: 1px solid rgba(172, 163, 154, 0.45);
+  padding-block: 0.9rem;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__link {
+    display: inline-block;
+    padding-block: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-charcoal);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color var(--duration-fast) var(--ease-out),
+                border-color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      color: var(--color-garnet);
+      border-bottom-color: var(--color-garnet);
+    }
+  }
+}
+
+.team-grid {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: 1fr;
+
+  @media (min-width: $bp-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &--exec {
+    max-width: 780px;
+    @media (min-width: $bp-sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+.member-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-white);
+  border: 1px solid rgba(172, 163, 154, 0.45);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out),
+              border-color var(--duration-base) var(--ease-out);
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background-color: var(--color-garnet);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-light-grey);
+
+    &::after {
+      transform: scaleX(1);
+    }
+
+    .member-card__photo img {
+      transform: scale(1.03);
+    }
+  }
+
+  &__photo {
+    aspect-ratio: 1 / 1;
+    background-color: var(--color-polar-grey);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform var(--duration-base) var(--ease-out);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.35rem 1.5rem 1.5rem;
+  }
+
+  &__name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-charcoal);
+    margin: 0 0 0.25rem;
+  }
+
+  &__role {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-garnet);
+    margin: 0 0 0.35rem;
+  }
+
+  &__program {
+    font-size: 0.82rem;
+    color: var(--color-warm-grey);
+    margin: 0 0 1.1rem;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(172, 163, 154, 0.35);
+  }
+
+  &__social {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-charcoal);
+    text-decoration: none;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    &:hover {
+      color: var(--color-garnet);
+    }
+  }
+}
