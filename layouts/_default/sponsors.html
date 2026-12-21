@@ -1,25 +1,69 @@
 {{ define "main" }}
   {{ $isFr := eq .Language.Lang "fr" }}
   {{ $sponsorUsURL := cond $isFr ("/commanditez-nous/" | relLangURL) ("/sponsor-us/" | relLangURL) }}
+  {{ $heroTitle := cond $isFr "Propulsés par nos <span class=\"text-amber\">partenaires</span>." "Powered by the partners who <span class=\"text-amber\">keep us flying</span>." }}
 
   {{/* 1. Full-Bleed Parallax Hero Banner */}}
   {{- partial "hero.html" (dict
     "image" "img/comp-2025-teams.jpg"
     "eyebrow" (.Params.eyebrow | default (cond $isFr "Partenaires 2026–2027" "2026–27 Partners"))
-    "title" .Title
+    "title" $heroTitle
     "subtitle" (.Params.hero_subtitle | default "Placeholder hero summary describing how industry and university partners make every aircraft build, test flight, and competition possible.")
     "full" false
     "primary_cta" (dict "text" (cond $isFr "Devenir commanditaire" "Sponsor Us") "url" $sponsorUsURL)
+    "ghost_cta" (dict "text" (cond $isFr "Voir l'impact" "See Partner Impact") "url" "#spotlights")
   ) -}}
 
-  {{/* 2. Current Season Sponsor Logo Wall (White surface for logo legibility) */}}
+  {{/* 2. Proud Partner Impact Strip (Charcoal band with Signal Amber animated counters) */}}
+  <section class="impact-strip" aria-label="{{ cond $isFr "Impact des partenaires" "Partner Impact Metrics" }}">
+    <div class="container">
+      <div class="impact-strip__grid">
+        <div class="impact-strip__item" data-reveal>
+          <span class="impact-strip__value" data-count="{{ len .Site.Data.sponsors.current }}" data-suffix="+">{{ len .Site.Data.sponsors.current }}+</span>
+          <span class="impact-strip__label">{{ cond $isFr "Partenaires actifs cette saison" "Active Industry & Campus Partners" }}</span>
+        </div>
+        <div class="impact-strip__item" data-reveal data-reveal-delay="80">
+          <span class="impact-strip__value" data-count="100" data-suffix="%">100%</span>
+          <span class="impact-strip__label">{{ cond $isFr "Conçu et fabriqué par des étudiants" "Student-Designed & Built Aircraft" }}</span>
+        </div>
+        <div class="impact-strip__item" data-reveal data-reveal-delay="160">
+          <span class="impact-strip__value" data-count="35" data-suffix="+">35+</span>
+          <span class="impact-strip__label">{{ cond $isFr "Membres en génie et sciences" "Placeholder Engineering Members" }}</span>
+        </div>
+        <div class="impact-strip__item" data-reveal data-reveal-delay="240">
+          <span class="impact-strip__value" data-count="6" data-suffix="th">6th</span>
+          <span class="impact-strip__label">{{ cond $isFr "Place au classement général (Micro)" "Placeholder Competition Highlight" }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* 3. Continuous Infinite Logo Marquee (Polar Grey ribbon, pauses on hover) */}}
+  <div class="partner-marquee" aria-label="{{ cond $isFr "Logos des partenaires" "Partner logos" }}">
+    <div class="partner-marquee__track">
+      {{ range .Site.Data.sponsors.current }}
+        <a class="partner-marquee__item" href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .name }}">
+          <img src="{{ .logo }}" alt="{{ .name }}" loading="lazy">
+        </a>
+      {{ end }}
+      {{ range .Site.Data.sponsors.current }}
+        <a class="partner-marquee__item" href="{{ .url }}" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+          <img src="{{ .logo }}" alt="" loading="lazy">
+        </a>
+      {{ end }}
+    </div>
+  </div>
+
+  {{/* 4. Current Season Sponsor Plaque Wall (White surface + corner ticks + cursor glow) */}}
   <section class="section">
     <div class="container">
       <div class="section-header" data-reveal>
-        <span class="eyebrow">{{ cond $isFr "Saison actuelle" "Current Season" }}</span>
-        <h2>{{ cond $isFr "Commanditaires 2026–2027" "2026–27 Sponsors" }}</h2>
+        <span class="eyebrow">{{ cond $isFr "01 // Saison actuelle" "01 // Current Season" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Nos commanditaires <span class=\"text-garnet\">2026–2027</span>" "Our <span class=\"text-garnet\">2026–27</span> Sponsors" | safeHTML }}
+        </h2>
         <p class="lead">
-          {{ cond $isFr "Espace réservé pour un court paragraphe de remerciement." "Placeholder intro line thanking the organizations supporting this season's aircraft." }}
+          {{ cond $isFr "Espace réservé pour un court paragraphe remerciant les organisations qui rendent nos vols possibles." "Placeholder intro line thanking the organizations whose support flies on every aircraft we build." }}
         </p>
       </div>
 
@@ -31,6 +75,7 @@
             target="_blank"
             rel="noopener"
             aria-label="{{ $item.name }}"
+            data-glow
             data-reveal
             data-reveal-delay="{{ mul (mod $i 4) 60 }}"
           >
@@ -41,12 +86,14 @@
     </div>
   </section>
 
-  {{/* 3. Major Sponsor Spotlights (Polar Grey alternating band) */}}
-  <section class="section section--polar">
+  {{/* 5. Major Sponsor Spotlights + Editorial Callout (Polar Grey alternating band) */}}
+  <section id="spotlights" class="section section--polar">
     <div class="container">
       <div class="section-header" data-reveal>
-        <span class="eyebrow">{{ cond $isFr "Impact" "Partner Impact" }}</span>
-        <h2>{{ cond $isFr "Partenaires majeurs en vedette" "Major Sponsor Spotlights" }}</h2>
+        <span class="eyebrow">{{ cond $isFr "02 // En vedette" "02 // Partner Impact" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Partenaires majeurs <span class=\"text-garnet\">en action</span>" "Built together, <span class=\"text-garnet\">flown together</span>" | safeHTML }}
+        </h2>
         <p class="lead">
           {{ cond $isFr "Espace réservé pour présenter l'apport concret des partenaires principaux." "Placeholder section header for short partner impact stories." }}
         </p>
@@ -54,29 +101,38 @@
 
       <div class="grid grid--3">
         {{ range $i, $spot := .Site.Data.sponsors.spotlights }}
-          <article class="spotlight-card" data-reveal data-reveal-delay="{{ mul $i 90 }}">
+          <article class="spotlight-card" data-glow data-reveal data-reveal-delay="{{ mul $i 90 }}">
             <div class="spotlight-card__logo-box">
               <img src="{{ $spot.logo }}" alt="{{ $spot.name }} logo" loading="lazy">
             </div>
             <span class="spotlight-card__tag">{{ $spot.category }}</span>
             <p class="spotlight-card__text">{{ $spot.summary }}</p>
             <div>
-              <a href="{{ $spot.url }}" target="_blank" rel="noopener">
-                {{ cond $isFr "Visiter le site →" "Visit partner →" }}
+              <a class="spotlight-card__link" href="{{ $spot.url }}" target="_blank" rel="noopener">
+                {{ cond $isFr "Visiter le partenaire" "Visit partner" }} <span aria-hidden="true">→</span>
               </a>
             </div>
           </article>
         {{ end }}
       </div>
+
+      <aside class="quote-callout" data-reveal>
+        <p class="quote-callout__quote">
+          “{{ cond $isFr "Citation temporaire soulignant que chaque dollar et chaque pièce donnée permettent aux étudiants de passer de la CAO à la piste d'envol." "Placeholder team quote highlighting how every donated part, software seat, and dollar turns student designs into competition-ready aircraft." }}”
+        </p>
+        <span class="quote-callout__cite">
+          {{ cond $isFr "Équipe d'aéronautique de l'uOttawa" "uOttawa Aeronautics Team" }}
+        </span>
+      </aside>
     </div>
   </section>
 
-  {{/* 4. Past Sponsors (White surface, muted grayscale tiles that reveal color on hover) */}}
+  {{/* 6. Past Sponsors (White surface, muted grayscale tiles that reveal color on hover) */}}
   <section class="section">
     <div class="container">
       <div class="section-header" data-reveal>
-        <span class="eyebrow">{{ cond $isFr "Archives" "Alumni Partners" }}</span>
-        <h2>{{ cond $isFr "Anciens commanditaires" "Past Sponsors" }}</h2>
+        <span class="eyebrow">{{ cond $isFr "03 // Archives" "03 // Alumni Partners" }}</span>
+        <h2 data-text-reveal>{{ cond $isFr "Anciens commanditaires" "Past Sponsors" }}</h2>
       </div>
 
       <div class="sponsor-wall sponsor-wall--compact">
@@ -87,6 +143,7 @@
             target="_blank"
             rel="noopener"
             aria-label="{{ $item.name }}"
+            data-glow
             data-reveal
             data-reveal-delay="{{ mul (mod $i 5) 50 }}"
           >
@@ -97,13 +154,13 @@
     </div>
   </section>
 
-  {{/* 5. Become a Sponsor CTA Band (Charcoal surface, Garnet primary button, Light Garnet link) */}}
+  {{/* 7. Become a Sponsor CTA Band (Charcoal surface, Garnet primary button, Light outline email) */}}
   <section class="section section--charcoal">
     <div class="container">
       <div class="section-header section-header--center" data-reveal>
         <span class="badge badge--amber-outline">{{ cond $isFr "Soutenir l'équipe" "Partner With Us" }}</span>
-        <h2 style="margin-top: 1rem;">
-          {{ cond $isFr "Prêt à soutenir la relève en aérospatiale ?" "Put your name on our next aircraft." }}
+        <h2 data-text-reveal style="margin-top: 1rem;">
+          {{ cond $isFr "Prêt à soutenir la relève en <span class=\"text-amber\">aérospatiale</span> ?" "Put your name on our <span class=\"text-amber\">next aircraft</span>." | safeHTML }}
         </h2>
         <p class="lead">
           {{ cond $isFr "Texte temporaire expliquant les avantages de commanditer l'équipe et comment recevoir notre dossier de partenariat." "Placeholder call-to-action copy inviting prospective sponsors to view tiers or reach out directly." }}

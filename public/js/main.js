@@ -1,7 +1,7 @@
 /**
  * uOttawa Aeronautics — Core UI & Motion Controller
  * Handles sticky/overlay header state, mobile navigation drawer,
- * IntersectionObserver scroll reveals, and subtle GPU parallax.
+ * IntersectionObserver reveals & counters, cursor glow, and GPU parallax.
  */
 (() => {
   'use strict';
@@ -37,7 +37,6 @@
         setDrawerOpen(!isOpen);
       });
 
-      // Close drawer on Escape key or when clicking a link inside it
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
           setDrawerOpen(false);
@@ -52,11 +51,10 @@
   }
 
   /**
-   * 2. Scroll-Triggered Reveal Animations
-   * Uses IntersectionObserver so elements animate once on first entry.
+   * 2. Scroll-Triggered Reveal & Headline Clip-Reveal Animations
    */
   function initReveals() {
-    const targets = document.querySelectorAll('[data-reveal]');
+    const targets = document.querySelectorAll('[data-reveal], [data-text-reveal]');
     if (!targets.length) return;
 
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -79,7 +77,7 @@
       },
       {
         threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px',
+        rootMargin: '0px 0px -36px 0px',
       }
     );
 
@@ -87,8 +85,76 @@
   }
 
   /**
-   * 3. Lightweight GPU Parallax
-   * Updates --parallax-y on [data-parallax] elements currently in the viewport.
+   * 3. Animated Metric Counters ([data-count])
+   */
+  function initCounters() {
+    const counters = document.querySelectorAll('[data-count]');
+    if (!counters.length) return;
+
+    const renderFinal = (el) => {
+      const target = Number(el.dataset.count || 0);
+      const suffix = el.dataset.suffix || '';
+      el.textContent = `${target}${suffix}`;
+    };
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      counters.forEach(renderFinal);
+      return;
+    }
+
+    const animateCounter = (el) => {
+      const target = Number(el.dataset.count || 0);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1100;
+      const start = performance.now();
+
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(target * eased);
+        el.textContent = `${current}${suffix}`;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      };
+
+      window.requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    counters.forEach((el) => observer.observe(el));
+  }
+
+  /**
+   * 4. Cursor-Tracking Spotlight Glow ([data-glow])
+   */
+  function initCursorGlow() {
+    if (prefersReducedMotion || window.matchMedia('(pointer: coarse)').matches) return;
+
+    const glowItems = document.querySelectorAll('[data-glow]');
+    if (!glowItems.length) return;
+
+    glowItems.forEach((el) => {
+      el.addEventListener('pointermove', (event) => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mouse-x', `${event.clientX - rect.left}px`);
+        el.style.setProperty('--mouse-y', `${event.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  /**
+   * 5. Lightweight GPU Parallax
    */
   function initParallax() {
     if (prefersReducedMotion) return;
@@ -132,6 +198,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     initHeader();
     initReveals();
+    initCounters();
+    initCursorGlow();
     initParallax();
   });
 })();

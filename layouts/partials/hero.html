@@ -4,7 +4,7 @@
     - image:       Path to image inside assets/ (e.g. "img/comp-2025-teams.jpg")
     - image_alt:   Accessible alt text (empty string for decorative backgrounds)
     - eyebrow:     Optional Signal Amber pill badge text
-    - title:       Hero H1 heading
+    - title:       Hero H1 heading (supports safeHTML for inline accent spans)
     - subtitle:    Short lead paragraph
     - full:        Boolean (true = 92svh full screen, false = medium banner)
     - primary_cta: Optional dict (text, url)
@@ -17,7 +17,7 @@
 
 <section class="hero{{ if .full }} hero--full{{ end }}">
   {{ if $imgRes }}
-    <div class="hero__bg" data-parallax="0.16" aria-hidden="true">
+    <div class="hero__bg" data-parallax="0.18" aria-hidden="true">
       <img src="{{ $imgRes.RelPermalink }}" alt="{{ .image_alt | default "" }}" loading="eager">
     </div>
   {{ end }}
@@ -29,8 +29,8 @@
       <span class="badge badge--amber" data-reveal>{{ . }}</span>
     {{ end }}
 
-    <h1 class="hero__title" data-reveal data-reveal-delay="80">
-      {{ .title }}
+    <h1 class="hero__title" data-text-reveal data-reveal-delay="70">
+      {{ .title | safeHTML }}
     </h1>
 
     {{ with .subtitle }}
@@ -49,5 +49,12 @@
         {{ end }}
       </div>
     {{ end }}
+  </div>
+
+  <div class="hero__scroll-cue" aria-hidden="true">
+    <span>Scroll</span>
+    <svg viewBox="0 0 16 16" fill="none">
+      <path d="M8 2.5V13.5M8 13.5L3.5 9M8 13.5L12.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
   </div>
 </section>

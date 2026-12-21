@@ -1,10 +1,10 @@
 // ==========================================================================
-// Scroll Reveals & Parallax Motion
+// Scroll Reveals, Text Clip-Reveals, Marquee & GPU Parallax Motion
 // ==========================================================================
 
 [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(24px);
   transition: opacity var(--duration-reveal) var(--ease-out),
               transform var(--duration-reveal) var(--ease-out);
   will-change: opacity, transform;
@@ -15,10 +15,47 @@
   }
 }
 
+// Masked editorial headline entrance
+[data-text-reveal] {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(18px);
+  opacity: 0;
+  transition: clip-path 750ms var(--ease-out),
+              transform 750ms var(--ease-out),
+              opacity 550ms var(--ease-out);
+  will-change: clip-path, transform, opacity;
+
+  &.is-visible {
+    clip-path: inset(0 0 -10% 0);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
 // GPU-composited parallax layer driven by --parallax-y from main.js
 [data-parallax] {
   transform: translate3d(0, var(--parallax-y, 0px), 0);
   will-change: transform;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes scroll-cue-pulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -26,9 +63,11 @@
     scroll-behavior: auto;
   }
 
-  [data-reveal] {
+  [data-reveal],
+  [data-text-reveal] {
     opacity: 1;
     transform: none;
+    clip-path: none;
     transition: none;
   }
 
