@@ -1,0 +1,137 @@
+{{ define "main" }}
+  {{ $isFr := eq .Language.Lang "fr" }}
+  {{ $sponsorUsURL := cond $isFr ("/commanditez-nous/" | relLangURL) ("/sponsor-us/" | relLangURL) }}
+  {{ $contactURL := "/contact/" | relLangURL }}
+
+  {{/* 1. Full-Bleed Parallax Hero (Professional, understated) */}}
+  {{- partial "hero.html" (dict
+    "image" "img/micro-2026-glen.jpg"
+    "eyebrow" (cond $isFr "Équipe 2026–2027" "2026–27 Engineering Roster")
+    "title" .Title
+    "subtitle" (.Params.hero_subtitle | default "Placeholder intro for employers and partners: multidisciplinary uOttawa engineering and science students taking aircraft from CAD and CFD to flight test.")
+    "full" false
+    "quirky" false
+  ) -}}
+
+  {{/* 2. Quick Department Jump-Nav */}}
+  <nav class="subnav-strip" aria-label="{{ cond $isFr "Départements" "Team Departments" }}">
+    <div class="container">
+      <ul class="subnav-strip__list">
+        <li><a class="subnav-strip__link" href="#leadership">{{ cond $isFr "Direction" "Leadership" }}</a></li>
+        {{ range .Site.Data.team.subteams }}
+          <li>
+            <a class="subnav-strip__link" href="#{{ .id }}">
+              {{ cond $isFr .name_fr .name }}
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  </nav>
+
+  {{/* 3. Executive Leadership (White band) */}}
+  <section id="leadership" class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Direction" "Executive Leadership" }}</span>
+        <h2>{{ cond $isFr "Capitaines d'équipe" "Team Captains" }}</h2>
+        <p class="lead">
+          {{ cond $isFr "Espace réservé pour présenter la direction technique et opérationnelle de l'équipe." "Placeholder summary for the co-captains overseeing technical deliverables, safety, and operations." }}
+        </p>
+      </div>
+
+      <div class="team-grid team-grid--exec">
+        {{ range $i, $member := .Site.Data.team.leadership }}
+          <article class="member-card" data-reveal data-reveal-delay="{{ mul $i 80 }}">
+            <div class="member-card__photo">
+              {{ with resources.Get $member.image }}
+                <img src="{{ .RelPermalink }}" alt="{{ $member.name }}" loading="lazy">
+              {{ end }}
+            </div>
+            <div class="member-card__body">
+              <h3 class="member-card__name">{{ $member.name }}</h3>
+              <p class="member-card__role">{{ cond $isFr $member.role_fr $member.role }}</p>
+              <p class="member-card__program">{{ cond $isFr $member.program_fr $member.program }}</p>
+              <div class="member-card__actions">
+                {{ with $member.linkedin }}
+                  <a class="member-card__social" href="{{ . }}" target="_blank" rel="noopener" aria-label="LinkedIn profile for {{ $member.name }}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    <span>LinkedIn</span>
+                  </a>
+                {{ end }}
+                {{ with $member.email }}
+                  <a class="member-card__social" href="mailto:{{ . }}" aria-label="Email {{ $member.name }}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <span>Email</span>
+                  </a>
+                {{ end }}
+              </div>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* 4. Technical & Operations Subteams (Alternating Polar Grey / White bands) */}}
+  {{ range $idx, $group := .Site.Data.team.subteams }}
+    {{ $isPolar := eq (mod $idx 2) 0 }}
+    <section id="{{ $group.id }}" class="section{{ if $isPolar }} section--polar{{ end }}">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">{{ cond $isFr "Sous-équipe" "Subteam" }}</span>
+          <h2>{{ cond $isFr $group.name_fr $group.name }}</h2>
+          <p class="lead">{{ cond $isFr $group.description_fr $group.description }}</p>
+        </div>
+
+        <div class="team-grid">
+          {{ range $mIdx, $member := $group.members }}
+            <article class="member-card" data-reveal data-reveal-delay="{{ mul (mod $mIdx 3) 70 }}">
+              <div class="member-card__photo">
+                {{ with resources.Get $member.image }}
+                  <img src="{{ .RelPermalink }}" alt="{{ $member.name }}" loading="lazy">
+                {{ end }}
+              </div>
+              <div class="member-card__body">
+                <h3 class="member-card__name">{{ $member.name }}</h3>
+                <p class="member-card__role">{{ cond $isFr $member.role_fr $member.role }}</p>
+                <p class="member-card__program">{{ cond $isFr $member.program_fr $member.program }}</p>
+                <div class="member-card__actions">
+                  {{ with $member.linkedin }}
+                    <a class="member-card__social" href="{{ . }}" target="_blank" rel="noopener" aria-label="LinkedIn profile for {{ $member.name }}">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                      <span>LinkedIn</span>
+                    </a>
+                  {{ end }}
+                  {{ with $member.email }}
+                    <a class="member-card__social" href="mailto:{{ . }}" aria-label="Email {{ $member.name }}">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                      <span>Email</span>
+                    </a>
+                  {{ end }}
+                </div>
+              </div>
+            </article>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  {{/* 5. Employer & Recruiter Outreach CTA (Charcoal band) */}}
+  <section class="section section--charcoal">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Recrutement et partenariats" "For Employers & Partners" }}</span>
+        <h2>{{ cond $isFr "Vous recrutez des talents en génie ?" "Recruiting engineering talent?" }}</h2>
+        <p class="lead">
+          {{ cond $isFr "Texte temporaire invitant les employeurs et partenaires à consulter le cahier de CV de l'équipe ou à communiquer avec nous." "Placeholder copy inviting industry recruiters and sponsors to connect with our members or request the team resume book." }}
+        </p>
+        <div class="btn-group" style="justify-content: center; margin-top: 1.75rem;">
+          <a href="{{ $sponsorUsURL }}" class="btn btn--primary">{{ cond $isFr "Devenir partenaire" "Partner With Us" }}</a>
+          <a href="{{ $contactURL }}" class="btn btn--outline-light">{{ cond $isFr "Nous contacter" "Contact the Team" }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{{ end }}

@@ -80,6 +80,8 @@
   </url><url>
     <loc>http://localhost:1313/join/</loc>
   </url><url>
+    <loc>http://localhost:1313/the-team/</loc>
+  </url><url>
     <loc>http://localhost:1313/competition/2025-micro/</loc>
   </url><url>
     <loc>http://localhost:1313/competition/2026-micro/</loc>
@@ -97,8 +99,6 @@
                 />
   </url><url>
     <loc>http://localhost:1313/sponsors/</loc>
-  </url><url>
-    <loc>http://localhost:1313/the-team/</loc>
   </url><url>
     <loc>http://localhost:1313/sponsor-us/</loc>
   </url><url>
