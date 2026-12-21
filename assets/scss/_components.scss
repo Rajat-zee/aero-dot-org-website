@@ -331,8 +331,8 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 1.5rem;
-    gap: 0.75rem;
+    padding: 1.75rem;
+    gap: 0.85rem;
   }
 
   &__meta {
@@ -587,5 +587,180 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-amber);
+  }
+}
+
+// ==========================================================================
+// Quirky Homepage: Telemetry Countdown Bar & Card Glows
+// ==========================================================================
+
+.telemetry-bar {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  &__result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    max-width: 34rem;
+    font-size: 0.95rem;
+    color: var(--color-polar-grey);
+    margin: 0;
+  }
+}
+
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  &__label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-light-grey);
+    margin-right: 0.25rem;
+  }
+
+  &__units {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 3.1rem;
+    padding: 0.45rem 0.55rem;
+    background-color: var(--color-charcoal-deep);
+    border: 1px solid rgba(172, 163, 154, 0.25);
+    border-top: 2px solid var(--color-garnet);
+    border-radius: var(--radius-sm);
+  }
+
+  &__num {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-amber);
+  }
+
+  &__name {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-polar-grey);
+    margin-top: 0.15rem;
+  }
+}
+
+.card[data-glow] {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(143, 0, 26, 0.07),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-out);
+    pointer-events: none;
+  }
+
+  &:hover {
+    border-color: var(--color-garnet);
+
+    &::after {
+      opacity: 1;
+    }
+
+    .media-frame img {
+      transform: scale(1.04);
+    }
+  }
+}
+
+// ==========================================================================
+// Results Banner, Split Block & FAQ Grid
+// ==========================================================================
+
+.results-banner {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  padding-block: 1.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.96rem;
+    color: var(--color-polar-grey);
+    margin: 0;
+  }
+}
+
+.split-block {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 1fr 1.05fr;
+  }
+}
+
+.faq-grid {
+  display: grid;
+  gap: 2.25rem 3.5rem;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(172, 163, 154, 0.22);
+  }
+
+  &__question {
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    font-weight: 700;
+    color: var(--color-white);
+    margin: 0;
   }
 }

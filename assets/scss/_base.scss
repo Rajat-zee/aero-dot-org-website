@@ -169,7 +169,23 @@ hr {
     flex-shrink: 0;
   }
 
-  .section--charcoal &::before {
+  .section--charcoal &::before,
+  .section--charcoal &::after {
+    background-color: var(--color-amber);
+  }
+
+  .section-header--center & {
+    &::after {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background-color: var(--color-garnet);
+      flex-shrink: 0;
+    }
+  }
+
+  .section--charcoal .section-header--center &::after {
     background-color: var(--color-amber);
   }
 }

@@ -1,0 +1,8 @@
+{{ define "main" }}
+  {{ $variant := .Site.Params.theme_variant | default "quirky" }}
+  {{ if eq $variant "basic" }}
+    {{- partial "home-basic.html" . -}}
+  {{ else }}
+    {{- partial "home-quirky.html" . -}}
+  {{ end }}
+{{ end }}

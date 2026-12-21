@@ -91,9 +91,9 @@
 {{ $mainJS := resources.Get "js/main.js" }}
 {{ if eq hugo.Environment "production" }}
   {{ $mainJS = $mainJS | resources.Minify | resources.Fingerprint }}
-  <script defer src="{{ $mainJS.Permalink }}" integrity="{{ $mainJS.Data.Integrity }}"></script>
+  <script defer src="{{ $mainJS.RelPermalink }}" integrity="{{ $mainJS.Data.Integrity }}"></script>
 {{ else }}
-  <script defer src="{{ $mainJS.Permalink }}"></script>
+  <script defer src="{{ $mainJS.RelPermalink }}"></script>
 {{ end }}
 
 {{/* Legacy theme script support for untouched pages */}}

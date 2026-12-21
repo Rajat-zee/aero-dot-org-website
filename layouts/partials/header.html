@@ -6,10 +6,10 @@
     {{/* Brand Logo (dark-text version on white, light-text version over dark hero) */}}
     <a class="site-header__brand" href="{{ "/" | absLangURL }}" aria-label="{{ $.Site.Title | safeHTMLAttr }}">
       {{ with .Site.Params.logo_on_white }}
-        <img class="site-header__logo--dark" src="{{ . | absURL }}" alt="{{ $.Site.Title | safeHTMLAttr }}" width="150" height="36">
+        <img class="site-header__logo--dark" src="{{ . | absURL }}" alt="{{ $.Site.Title | safeHTMLAttr }}" width="53" height="38">
       {{ end }}
       {{ with .Site.Params.logo_on_black }}
-        <img class="site-header__logo--light" src="{{ . | absURL }}" alt="{{ $.Site.Title | safeHTMLAttr }}" width="150" height="36">
+        <img class="site-header__logo--light" src="{{ . | absURL }}" alt="{{ $.Site.Title | safeHTMLAttr }}" width="53" height="38">
       {{ end }}
     </a>
 

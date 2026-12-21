@@ -35,6 +35,9 @@ social_links:
   x: ""
   youtube: ""
 
+# Theme variant for parallel Phase 1 development ("basic" | "quirky")
+theme_variant: "quirky"
+
 # Makes the header sticky on tall screens
 sticky_header: true
 # Enable search in header UI

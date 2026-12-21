@@ -62,26 +62,43 @@
       return;
     }
 
+    const revealEl = (el) => {
+      const delay = Number(el.dataset.revealDelay || 0);
+      if (delay > 0) {
+        el.style.transitionDelay = `${delay}ms`;
+      }
+      el.classList.add('is-visible');
+    };
+
+    // Immediately reveal anything already in or above the viewport on load
+    const vh = window.innerHeight || 900;
+    const remaining = [];
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.98) {
+        revealEl(el);
+      } else {
+        remaining.push(el);
+      }
+    });
+
+    if (!remaining.length) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const el = entry.target;
-          const delay = Number(el.dataset.revealDelay || 0);
-          if (delay > 0) {
-            el.style.transitionDelay = `${delay}ms`;
-          }
-          el.classList.add('is-visible');
-          observer.unobserve(el);
+          revealEl(entry.target);
+          observer.unobserve(entry.target);
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -36px 0px',
+        threshold: 0.08,
+        rootMargin: '0px 0px -20px 0px',
       }
     );
 
-    targets.forEach((el) => observer.observe(el));
+    remaining.forEach((el) => observer.observe(el));
   }
 
   /**
@@ -154,7 +171,43 @@
   }
 
   /**
-   * 5. Lightweight GPU Parallax
+   * 5. Live Competition Countdown ([data-countdown="ISO_DATE"])
+   */
+  function initCountdowns() {
+    const timers = document.querySelectorAll('[data-countdown]');
+    if (!timers.length) return;
+
+    timers.forEach((el) => {
+      const targetTime = Date.parse(el.dataset.countdown || '');
+      if (Number.isNaN(targetTime)) return;
+
+      const daysEl = el.querySelector('[data-cd-days]');
+      const hoursEl = el.querySelector('[data-cd-hours]');
+      const minsEl = el.querySelector('[data-cd-mins]');
+      const secsEl = el.querySelector('[data-cd-secs]');
+
+      const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+
+      const update = () => {
+        const diff = Math.max(0, targetTime - Date.now());
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+
+        if (daysEl) daysEl.textContent = String(days);
+        if (hoursEl) hoursEl.textContent = pad(hours);
+        if (minsEl) minsEl.textContent = pad(mins);
+        if (secsEl) secsEl.textContent = pad(secs);
+      };
+
+      update();
+      window.setInterval(update, 1000);
+    });
+  }
+
+  /**
+   * 6. Lightweight GPU Parallax
    */
   function initParallax() {
     if (prefersReducedMotion) return;
@@ -200,6 +253,7 @@
     initReveals();
     initCounters();
     initCursorGlow();
+    initCountdowns();
     initParallax();
   });
 })();

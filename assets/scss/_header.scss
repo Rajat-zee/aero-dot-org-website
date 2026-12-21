@@ -19,7 +19,7 @@
   // Transparent overlay when sitting on top of a dark full-bleed hero
   &--overlay {
     position: fixed;
-    background-color: transparent;
+    background: linear-gradient(180deg, rgba(22, 22, 21, 0.78) 0%, rgba(22, 22, 21, 0.32) 70%, transparent 100%);
     backdrop-filter: none;
     border-bottom-color: transparent;
 
@@ -44,10 +44,11 @@
 
     .site-header__logo--light {
       display: block;
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
     }
 
     &.is-scrolled {
-      background-color: rgba(45, 45, 44, 0.94);
+      background: rgba(45, 45, 44, 0.96);
       backdrop-filter: blur(12px);
       border-bottom-color: rgba(255, 255, 255, 0.08);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
@@ -80,17 +81,19 @@
     text-decoration: none;
 
     img {
-      height: 36px;
+      height: 38px;
       width: auto;
+      object-fit: contain;
     }
   }
 
-  // Desktop nav
+  // Desktop nav (centered cleanly between brand and actions)
   &__nav {
     display: none;
     align-items: center;
-    gap: 0.25rem;
-    margin-left: auto;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-inline: auto;
 
     @media (min-width: $bp-lg) {
       display: flex;
