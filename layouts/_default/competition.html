@@ -1,0 +1,201 @@
+{{ define "main" }}
+  {{ $isFr := eq .Language.Lang "fr" }}
+
+  {{/* 1. Full-Bleed Parallax Hero (Quirky text-reveal, neutral dark scrim — zero red tint) */}}
+  {{- partial "hero.html" (dict
+    "image" "img/micro-2026-flightline.jpg"
+    "eyebrow" (cond $isFr "SAE Aero Design" "SAE Aero Design")
+    "title" (cond $isFr "Là où nos avions sont <span class=\"text-amber\">mis à l'épreuve.</span>" "Where our aircraft get <span class=\"text-amber\">tested for real.</span>")
+    "subtitle" (.Params.hero_subtitle | default "Placeholder intro describing how international design competitions test requirements, engineering trade studies, and flight reliability.")
+    "full" false
+    "quirky" true
+    "primary_cta" (dict "text" (cond $isFr "Arbre des aéronefs" "Aircraft Family Tree") "url" "#family-tree")
+    "ghost_cta" (dict "text" (cond $isFr "Voir les classes" "Competition Classes") "url" "#classes")
+  ) -}}
+
+  {{/* 2. Competition Classes Spec Matrix (White surface, distinct 3-col flight cards) */}}
+  <section id="classes" class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "01 // Catégories" "01 // Competition Classes" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Trois classes, un <span class=\"text-garnet\">objectif.</span>" "Three classes, one <span class=\"text-garnet\">standard.</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Espace réservé pour résumer les exigences techniques de chaque catégorie SAE Aero Design." "Placeholder summary comparing mission profiles, weight/power constraints, and deliverables across SAE Aero Design classes." }}
+        </p>
+      </div>
+
+      <div class="class-matrix">
+        {{ range $i, $cls := .Site.Data.competition.classes }}
+          <article class="class-card" data-glow data-reveal data-reveal-delay="{{ mul $i 80 }}">
+            <span class="badge badge--amber">{{ cond $isFr $cls.badge_fr $cls.badge }}</span>
+            <h3>{{ cond $isFr $cls.name_fr $cls.name }}</h3>
+            <ul class="class-card__chips">
+              {{ $specs := cond $isFr $cls.specs_fr $cls.specs }}
+              {{ range $specs }}
+                <li>{{ . }}</li>
+              {{ end }}
+            </ul>
+            <p style="margin: 0; color: var(--color-charcoal);">
+              {{ cond $isFr $cls.summary_fr $cls.summary }}
+            </p>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* 3. Mid-Page Vertical Parallax Photo Divider (Neutral dark scrim, no red tint) */}}
+  <section class="parallax-band" aria-label="{{ cond $isFr "Aperçu de compétition" "Competition Flightline" }}">
+    {{ with resources.Get "img/comp-2025-teams.jpg" }}
+      <div class="parallax-band__bg" data-parallax="0.24" aria-hidden="true">
+        <img src="{{ .RelPermalink }}" alt="" loading="lazy">
+      </div>
+    {{ end }}
+    <div class="parallax-band__scrim" aria-hidden="true"></div>
+    <div class="container parallax-band__content" data-reveal>
+      <span class="badge badge--amber-outline">{{ cond $isFr "Validation sur le terrain" "Flight-Line Validation" }}</span>
+      <h2 data-text-reveal style="margin-top: 1rem; color: var(--color-white);">
+        {{ cond $isFr "De la CAO à la piste d'envol." "From CAD trade studies to the flight line." }}
+      </h2>
+      <p class="lead" style="color: var(--color-polar-grey);">
+        {{ cond $isFr "Paragraphe temporaire soulignant les inspections techniques, les présentations devant jury et les vols officiels." "Placeholder callout highlighting technical inspections, design reports, and official competition flight rounds." }}
+      </p>
+    </div>
+  </section>
+
+  {{/* 4. Option A: Vertical Aircraft Family Tree + Sticky Year Ruler (Polar Grey band) */}}
+  <section id="family-tree" class="section section--polar">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "02 // Lignée des aéronefs" "02 // Aircraft Family Tree" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Évolution par <span class=\"text-garnet\">classe et saison</span>" "Evolution by <span class=\"text-garnet\">class and season</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Lisez horizontalement pour voir une saison, ou verticalement pour suivre l'évolution d'une classe." "Read across a row to see one season; read vertically down a column to trace how each class evolved." }}
+        </p>
+      </div>
+
+      <div class="family-tree">
+        <div class="family-tree__board">
+          <div class="family-tree__col-headers">
+            {{ range .Site.Data.competition.tree_columns }}
+              <h3 class="family-tree__col-title">{{ cond $isFr .label_fr .label }}</h3>
+            {{ end }}
+            <span class="family-tree__col-title">{{ cond $isFr "Année" "Year" }}</span>
+          </div>
+
+          {{ range .Site.Data.competition.tree_rows }}
+            {{ $rowYear := .year }}
+            {{ $rowActive := .active }}
+            <div class="family-tree__season">
+              <span class="family-tree__row-year-mobile">{{ $rowYear }}</span>
+              <div class="family-tree__row">
+                {{ $nodes := .nodes }}
+                {{ range $.Site.Data.competition.tree_columns }}
+                  {{ $colKey := .key }}
+                  {{ $node := index $nodes $colKey }}
+                  {{ if $node }}
+                    {{ $nodeURL := "" }}
+                    {{ if $node.url }}
+                      {{ $nodeURL = (cond $isFr ($node.url_fr | default $node.url) $node.url) | relLangURL }}
+                    {{ end }}
+                    {{ if ne $nodeURL "" }}
+                      <a
+                        href="{{ $nodeURL }}"
+                        class="tree-node{{ if $node.active }} tree-node--active{{ end }}{{ if $node.has_parent }} tree-node--connected{{ end }}"
+                        data-glow
+                        data-reveal
+                      >
+                        <div class="tree-node__media">
+                          {{ if $node.image }}
+                            {{ with resources.Get $node.image }}
+                              <img src="{{ .RelPermalink }}" alt="{{ $node.name }}" loading="lazy">
+                            {{ end }}
+                          {{ else }}
+                            <span class="tree-node__placeholder">
+                              {{ cond $isFr "Image à venir" "Photo / Render Slot" }}
+                            </span>
+                          {{ end }}
+                        </div>
+                        <div class="tree-node__body">
+                          {{ if $rowActive }}
+                            <span class="badge badge--amber" style="align-self: flex-start; margin-bottom: 0.25rem;">{{ $rowYear }}</span>
+                          {{ end }}
+                          <h4 class="tree-node__name">{{ $node.name }}</h4>
+                          <p class="tree-node__note">{{ cond $isFr $node.note_fr $node.note }}</p>
+                        </div>
+                      </a>
+                    {{ else }}
+                      <div
+                        class="tree-node{{ if $node.active }} tree-node--active{{ end }}{{ if $node.has_parent }} tree-node--connected{{ end }}"
+                        data-reveal
+                      >
+                        <div class="tree-node__media">
+                          {{ if $node.image }}
+                            {{ with resources.Get $node.image }}
+                              <img src="{{ .RelPermalink }}" alt="{{ $node.name }}" loading="lazy">
+                            {{ end }}
+                          {{ else }}
+                            <span class="tree-node__placeholder">
+                              {{ cond $isFr "Image à venir" "Photo / Render Slot" }}
+                            </span>
+                          {{ end }}
+                        </div>
+                        <div class="tree-node__body">
+                          {{ if $rowActive }}
+                            <span class="badge badge--amber" style="align-self: flex-start; margin-bottom: 0.25rem;">{{ $rowYear }}</span>
+                          {{ end }}
+                          <h4 class="tree-node__name">{{ $node.name }}</h4>
+                          <p class="tree-node__note">{{ cond $isFr $node.note_fr $node.note }}</p>
+                        </div>
+                      </div>
+                    {{ end }}
+                  {{ else }}
+                    <div class="family-tree__slot-empty" aria-hidden="true"></div>
+                  {{ end }}
+                {{ end }}
+
+                {{/* Row-aligned sticky Year Ruler cell */}}
+                <div class="year-ruler-cell" aria-hidden="true">
+                  <span class="year-ruler__tick{{ if $rowActive }} year-ruler__tick--active{{ end }}">
+                    {{ $rowYear }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* 5. Competition Event Log (Charcoal band) */}}
+  <section class="section section--charcoal">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "03 // Historique" "03 // Event Log" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Résultats et <span class=\"text-amber\">compétitions</span>" "Competition <span class=\"text-amber\">history</span>" | safeHTML }}
+        </h2>
+      </div>
+
+      <div class="event-log">
+        {{ range $i, $ev := .Site.Data.competition.events }}
+          <div class="event-log__row" data-reveal data-reveal-delay="{{ mul $i 70 }}">
+            <span class="event-log__year">{{ $ev.year }}</span>
+            <div>
+              <h3 class="event-log__title">{{ cond $isFr $ev.title_fr $ev.title }}</h3>
+              <p class="event-log__meta">
+                {{ cond $isFr $ev.location_fr $ev.location }} — {{ cond $isFr $ev.summary_fr $ev.summary }}
+              </p>
+            </div>
+            <span class="badge badge--amber-outline">{{ cond $isFr $ev.result_fr $ev.result }}</span>
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}

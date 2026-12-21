@@ -18,7 +18,7 @@
     
 
 
-<link rel="stylesheet" href="/css/styles.8a9d341b7a47fc7beaac2229a6dcadca026ae81cb9d39ce0a48608aa6e691896fe36dca9f4aa339a50af88018a848b1d975b6c9a160849df446221f942ad920c.css" integrity="sha512-ip00G3pH/HvqrCIpptytygJq6By505zgpIYIqm5pGJb&#43;Ntyp9KozmlCviAGKhIsdl1tsmhYISd9EYiH5Qq2SDA==" media="all">
+<link rel="stylesheet" href="/css/styles.17494dd246e7bcdc66710bf75496a9074382d71428fbd7c824d518683f5495199b6439ccb5a6b1f8c0e76d7ce0170ad578d9c878ca2b85cf7aa628bcc494db5e.css" integrity="sha512-F0lN0kbnvNxmcQv3VJapB0OC1xQo&#43;9fIJNUYaD9UlRmbZDnMtaax&#43;MDnbXzgFwrVeNnIeMorhc96pii8xJTbXg==" media="all">
 <meta property="og:url" content="http://localhost:1313/competition/2025-advanced/">
   <meta property="og:site_name" content="uOttawa Aeronautics Team">
   <meta property="og:title" content="Advanced Class - 2025">
@@ -439,696 +439,476 @@
   </div>
 </div>
 <main id="main-content" >
+  
 
-<div class="columns columns-2">
-     
-<div class="column">
-    <h2 id="project-longshot">Project Longshot</h2>
-<h3 id="the-2025-aero-uottawa-advanced-class-aircraft-platform-is-designed-for-autonomous-payload-delivery-and-capture-via-vtol-and-conventional-flight">The 2025 Aero uOttawa Advanced Class aircraft platform is designed for autonomous payload delivery and capture via VTOL and conventional flight.</h3>
-<table>
-  <thead>
-      <tr>
-          <th></th>
-          <th></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Wingspan</td>
-          <td>1.2 m</td>
-      </tr>
-      <tr>
-          <td>Length</td>
-          <td>0.97 m</td>
-      </tr>
-      <tr>
-          <td>Mass (empty)</td>
-          <td>`1.5 kg</td>
-      </tr>
-  </tbody>
-</table>
-
-</div>
+  
 
 
+  
 
 
+<section class="hero">
+  
+    <div class="hero__bg" data-parallax="0.16" aria-hidden="true">
+      <img src="/img/micro-2026-flightline.jpg" alt="" loading="eager">
+    </div>
+  
 
+  <div class="hero__scrim" aria-hidden="true"></div>
 
-
-
-
-
-
-
-
-<script type="module" src="/js/model-viewer.min.js"></script>
-
-<style>
-.hotspot {
-  display: block; 
-  width: 20px;
-  height: 20px;
-  border-radius: 10px;
-  border: none;
-  background-color: blue;
-  box-sizing: border-box; 
-  pointer-events: none;
-}
-
-.hotspot[slot="hotspot-1"] {
-  --min-hotspot-opacity: 0;
-  background-color: #FFF;
-  box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.2);
-}
-
-.annotation {
-  background-color: #EEE;
-  position: absolute; 
-  transform: translate(10px, 10px);
-  border-radius: 10px; 
-  padding: 10px; 
-  width: unset !important;
-  max-width: unset !important;           
-}
-
-
-body, ::backdrop {
-    background: #fff;
-}
-#action-button {
-    background: rgb(255, 255, 255);
-    box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.2);
-    border:  0;
-    width:  60px;
-    height:  60px;
-    border-radius: 50%;
-    box-sizing: border-box;
-    transition:  transform .3s;
-    cursor:  pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    left: 50%;
-    top: 50%;
-    z-index: 10;
-    transform: translate(-50%, -50%);
-    transform-origin: center;
-
-     
-}
-#action-button:hover {
-    transform: translate(-50%, -50%) scale(1.125);
-}
-#action-button svg:nth-child(2) { 
-    display: none;
-}
-[fullscreen] #action-button svg:nth-child(1) {
-    display: none;
-}
-[fullscreen] #action-button svg:nth-child(2) {
-    display: inline-block;
-}
-
-.model-viewer-darkness::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.3);
-  pointer-events: none;
-  z-index: 1;
-}
-
-</style>
-
-<noscript><img src="/models/advanced-2025.webp"></noscript>
-
-
-<div id="model-viewer-wrapper">
-  <model-viewer
-    id="the-3d-model"
-     poster="/models/advanced-2025.webp" 
-     camera-orbit="-137deg 80.15deg 2.514m" 
-     field-of-view="30" 
-    ar
-    ar-modes="webxr scene-viewer quick-look"
-    camera-controls
-    tone-mapping="neutral"
-    shadow-intensity="1"
-    exposure="2"
-    shadow-intensity="2"
-    shadow-softness="0"
-    style="width: 100%; height: 100%; border-radius: 5px; min-height: 400px;"
-     skybox-height="0.3m" 
-  >
+  <div class="container hero__content">
     
-  
+      <span class="badge badge--amber" data-reveal>SAE Aero Design</span>
+    
 
-  </model-viewer>
-</div>
-
-
-
-<script>
-
-const wrapper = document.getElementById('model-viewer-wrapper');
-const viewer  = document.getElementById('the-3d-model');
-  
-function toggle_fullscreen(element) {
-    if (!document.fullscreenElement) {
-        wrapper.requestFullscreen();
-        wrapper.setAttribute("fullscreen",""); 
-    } else {
-        document.exitFullscreen?.();
-        wrapper.removeAttribute("fullscreen"); 
-    }
-};
-
-function load_model() {
-  viewer.setAttribute('src', '\/models\/advanced-2025.glb');
-  
-    viewer.setAttribute('skybox-image', '\/models\/stem.webp');
-  
-  if (document.fullscreenEnabled) {
-    action_button.innerHTML = `
-          <svg viewBox="0 0 24 24">
-              <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 
-              7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-          <svg viewBox="0 0 24 24">
-              <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 
-              11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
-          </svg>
-      `;
-    action_button.style.top = '40px';
-    action_button.style.left = '40px';
-    viewer.removeChild(darknessOverlay);
-    action_button.addEventListener("click", toggle_fullscreen);
-        }
-    else {
-      action_button.style.visibility = 'none';
-    }
-};
-
-
-const ar_button = document.createElement("button");
-ar_button.setAttribute('slot', 'ar-button');
-ar_button.setAttribute('id', 'ar-button');
-ar_button.innerHTML = 'View in your space';
-
-
-viewer.innerHTML = '\n\n\n\n';
-
-
-
-
-const action_button = document.createElement("button");
-action_button.setAttribute('id','action-button');
-action_button.addEventListener("click", load_model);
-action_button.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 19h14.1v2.1H5Zm6-15.6v11.7L7.7 12l-1.4 1.4L12 19l5.6-5.7-1.4-1.4L13 15V3.4z"/></svg>';
-viewer.appendChild(action_button);
-
-
-const darknessOverlay = document.createElement('div');
-darknessOverlay.setAttribute('class', 'model-viewer-darkness')
-viewer.appendChild(darknessOverlay);
-
-</script>
-
-  
-
-
-
-</div>
-
-<div class="columns columns-2">
-     
-
-<div class="column">
-    Built around a modular carbon fibre and 3D-printed frame, the aircraft features a 1.2 m wingspan with a Clark-Y airfoil for aerodynamic efficiency. Powered by three lightweight T-Motor MN2806 units and vectored front motors for vertical lift, it balances thrust and weight under strict competition limits. A Pixhawk 6C flight controller running ArduPilot handles navigation and stability, supported by a Raspberry Pi CM4 for onboard computer vision and RTK-enabled GNSS for precise positioning. The design emphasizes reliability, modularity, and repairability, offering a strong foundation for mission success in the SAE Advanced Class competition <img src="http://localhost:1313/emoji/Blobhaj_Thanks_Wow_hu_9715012e12e410cb.webp" style="height: 1em;">
-.
-</div>
-
-
-<div class="gallery" >
-
-<script type="text/javascript">
-    window.addEventListener('load', function() {
-      baguetteBox.run('.gallery');
-    });
-</script>
-
-
-
-
-
-
+    <h1 class="hero__title" data-text-reveal data-reveal-delay="80">
+      Where our aircraft get <span class="text-amber">tested for real.</span>
+    </h1>
 
     
-    <a
-      href="http://localhost:1313/img/adv-2025-longshot-glamour_hu_acbe0f5e415c2c56.webp"
-      data-caption="Project Longshot, assembled for a glamour shot"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/img/adv-2025-longshot-glamour_hu_ab5dba9c90e01555.webp"
-        alt="Project Longshot, assembled for a glamour shot"
-        style="border-radius: 5px; width: 100%;"
+      <p class="hero__lead" data-reveal data-reveal-delay="150">
+        Placeholder intro describing how international design competitions test requirements, engineering trade studies, and flight reliability.
+      </p>
+    
+
+    
+      <div class="btn-group" data-reveal data-reveal-delay="220">
         
-      />
-    </a>
-    <small><i>Project Longshot, assembled for a glamour shot</i></small> 
-    
-
-
-
-</div>
-
-
-
-
-</div>
-<h2 id="airframe-construction">Airframe Construction</h2>
-
-<div class="columns columns-2">
-     
-
-<div class="column">
-    Our airframe is based on a system of carbon fiber rods glued to 3d printed splines. Using Splines allows the components attached to the frame to be easily replaced, while still being securely mounted. This allows us to take advantage of the rapid iterative process from using 3d printed components.
-</div>
-
-
-<div class="gallery" >
-
-<script type="text/javascript">
-    window.addEventListener('load', function() {
-      baguetteBox.run('.gallery');
-    });
-</script>
-
-
-
-
-
-
-
-    
-    <a
-      href="http://localhost:1313/img/adv-2025-spline_hu_5625eeaeccf5fcc3.webp"
-      data-caption="Our 3d printed Spline glued to a carbon bar"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/img/adv-2025-spline_hu_ec3a2018f184f562.webp"
-        alt="Our 3d printed Spline glued to a carbon bar"
-        style="border-radius: 5px; width: 100%;"
+          <a href="#family-tree" class="btn btn--primary">Aircraft Family Tree</a>
         
-      />
-    </a>
-    <small><i>Our 3d printed Spline glued to a carbon bar</i></small> 
-    
-
-
-
-</div>
-
-
-
-
-</div>
-<h2 id="wing-construction">Wing Construction</h2>
-
-<div class="columns columns-2">
-     
-
-<div class="column">
-    We chose an new, innovative technique for wing manufaturing: 3d printing. 3d printing our airfoils allows for flexibility when selecting our airfoil as well as the overall wing shape. Since we used ASA Aero, a foaming filament that has an extremely low density, our wing is also extremely light for it&rsquo;s size. The 3d printed wing segments can be slid onto our carbon bar frame, keeping our wings modular while allowing easy replacement of damaged wing sections.
-</div>
-
-
-<div class="gallery" >
-
-<script type="text/javascript">
-    window.addEventListener('load', function() {
-      baguetteBox.run('.gallery');
-    });
-</script>
-
-
-
-
-
-
-
-    
-    <a
-      href="http://localhost:1313/img/adv-2025-3d-printed-wing_hu_dc7d15bf47ac802b.webp"
-      data-caption="Our 3d printed wing on the print bed"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/img/adv-2025-3d-printed-wing_hu_1a4e6d8e0a31c41f.webp"
-        alt="Our 3d printed wing on the print bed"
-        style="border-radius: 5px; width: 100%;"
         
-      />
-    </a>
-    <small><i>Our 3d printed wing on the print bed</i></small> 
-    
-
-
-
-</div>
-
-
-
-
-</div>
-<h2 id="electronics">Electronics</h2>
-
-<div class="columns columns-2">
-     
-
-<div class="column">
-    Cantered around a Pixhawk 6c, we assembled an electronics system from off-the-shelf parts for rapid prototyping and knowledge that all individual modules were well tested. The Pixhawk 6c was chosen for its robust IO, featureset, and compatibility with the <a href="https://ardupilot.org/">Ardupilot</a> firmware. Ardupilot is able to perform autonomous and controlled stabilized flight in both Horizontal and VTOL configurations, perform precision landing using optical data, and perform the VTOL to Horizontal flight transition. To acquire the realtime precision landing data, we are using a Raspberry Pi CM4 module with a global shutter monochrome camera to optically track a fiducial tag on the payload at around 15hz. Control and Telemetry is accomplished using two separate modules: an Sik telemetry module and an ERLS module for manual control and arming. The Pixhawk uses a digital protocol, DShot, for ESC communication, and analog PWM for servos.
-</div>
-<div>
-
-<div class="gallery" >
-
-<script type="text/javascript">
-    window.addEventListener('load', function() {
-      baguetteBox.run('.gallery');
-    });
-</script>
-
-
-
-
-
-
-
-    
-    <a
-      href="http://localhost:1313/img/adv-2025-electronics-plate_hu_4413c04ddba5c43b.webp"
-      data-caption="The electronics all plugged in"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/img/adv-2025-electronics-plate_hu_52f469652ce6ecf0.webp"
-        alt="The electronics all plugged in"
-        style="border-radius: 5px; width: 100%;"
+          <a href="#classes" class="btn btn--outline-light">Competition Classes</a>
         
-      />
-    </a>
-    <small><i>The electronics all plugged in</i></small> 
+      </div>
     
-
-
-
-</div>
-
-
-
-<div class="spacer-50" aria-hidden="true">
-    <style>
-        .spacer-50 {
-            height: 50px;
-        }
-        @media (max-width: 1000px) {
-            .spacer-50 {
-                height: calc(50px / 2);
-            }
-        }
-    </style>
-</div>
-
-
-<div class="gallery" >
-
-<script type="text/javascript">
-    window.addEventListener('load', function() {
-      baguetteBox.run('.gallery');
-    });
-</script>
-
-
-
-
-
-
-
-    
-    <a
-      href="http://localhost:1313/img/adv-2025-ochin-and-camera_hu_43256725b61ae36e.webp"
-      data-caption="the CM4 stack wired to the Arducam OV2311 as a proof-of-concept"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/img/adv-2025-ochin-and-camera_hu_71a39c378179050c.webp"
-        alt="the CM4 stack wired to the Arducam OV2311 as a proof-of-concept"
-        style="border-radius: 5px; width: 100%;"
-        
-      />
-    </a>
-    <small><i>the CM4 stack wired to the Arducam OV2311 as a proof-of-concept</i></small> 
-    
-
-
-
-</div>
-
-
-</div>
-
-</div>
-<hr>
-<h2 id="photo-gallery">Photo Gallery</h2>
-
-<div class="cards gallery" >
-
-<script type="text/javascript">
-    window.addEventListener("load", function() {
-      baguetteBox.run(".gallery", {
-        
-         
-      });
-    });
-  </script>
-
-
-
+  </div>
 
   
-    
-    
-    
+    <div class="hero__scroll-cue" aria-hidden="true">
+      <span>Scroll</span>
+      <svg viewBox="0 0 16 16" fill="none">
+        <path d="M8 2.5V13.5M8 13.5L3.5 9M8 13.5L12.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  
+</section>
 
-    
-    
+  <section id="classes" class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">01 // Competition Classes</span>
+        <h2 data-text-reveal>
+          Three classes, one <span class="text-garnet">standard.</span>
+        </h2>
+        <p class="lead">
+          Placeholder summary comparing mission profiles, weight/power constraints, and deliverables across SAE Aero Design classes.
+        </p>
+      </div>
 
-
-    
-    <a
-      href="http://localhost:1313/competition/2025-advanced/A%20demo%20at%20the%20JMTS%20Gala_hu_9e60d86a71442ddc.jpg"
-      data-caption="A demo at the JMTS Gala"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/competition/2025-advanced/A%20demo%20at%20the%20JMTS%20Gala_hu_4e59fb03414127a7.jpg"
-        alt="A demo at the JMTS Gala"
-        style="border-radius: 5px; width: 100%;"
+      <div class="class-matrix">
         
-      />
-    </a>
-    
-  
-    
-    
-    
-
-    
-    
-
-
-    
-    <a
-      href="http://localhost:1313/competition/2025-advanced/A%20quick%20camera%20test_hu_ccf447e8ad3c20f5.png"
-      data-caption="A quick camera test"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/competition/2025-advanced/A%20quick%20camera%20test_hu_f0c4034b739344dc.png"
-        alt="A quick camera test"
-        style="border-radius: 5px; width: 100%;"
+          <article class="class-card" data-glow data-reveal data-reveal-delay="0">
+            <span class="badge badge--amber">2026 · 6th Overall</span>
+            <h3>Micro Class</h3>
+            <ul class="class-card__chips">
+              
+              
+                <li>500 W Power Limit</li>
+              
+                <li>Water Payload</li>
+              
+                <li>Short Takeoff</li>
+              
+            </ul>
+            <p style="margin: 0; color: var(--color-charcoal);">
+              Placeholder summary: compact airframe optimized for maximum payload fraction, rapid assembly, and short-runway takeoff.
+            </p>
+          </article>
         
-      />
-    </a>
-    
-  
-    
-    
-    
-
-    
-    
-
-
-    
-    <a
-      href="http://localhost:1313/competition/2025-advanced/CAD%20view%20of%20the%20aircraft_hu_4cbfe5db78f64fc2.png"
-      data-caption="CAD view of the aircraft"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/competition/2025-advanced/CAD%20view%20of%20the%20aircraft_hu_37c1776dfd79e7f6.png"
-        alt="CAD view of the aircraft"
-        style="border-radius: 5px; width: 100%;"
+          <article class="class-card" data-glow data-reveal data-reveal-delay="80">
+            <span class="badge badge--amber">Final Rules Cycle</span>
+            <h3>Advanced Class</h3>
+            <ul class="class-card__chips">
+              
+              
+                <li>1.5 kg Max Weight</li>
+              
+                <li>Max 3 Rotors</li>
+              
+                <li>Autonomous Mission</li>
+              
+            </ul>
+            <p style="margin: 0; color: var(--color-charcoal);">
+              Placeholder summary: autonomous VTOL/hybrid aircraft engineered for precision payload delivery, recovery, and onboard telemetry.
+            </p>
+          </article>
         
-      />
-    </a>
-    
-  
-    
-    
-    
-
-    
-    
-
-
-    
-    <a
-      href="http://localhost:1313/competition/2025-advanced/Crash%20after%20a%20VTOL%20test%20flight_hu_8a87b4b6c1518ea7.webp"
-      data-caption="Crash after a VTOL test flight"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/competition/2025-advanced/Crash%20after%20a%20VTOL%20test%20flight_hu_6b180bc8e5b4178d.webp"
-        alt="Crash after a VTOL test flight"
-        style="border-radius: 5px; width: 100%;"
+          <article class="class-card" data-glow data-reveal data-reveal-delay="160">
+            <span class="badge badge--amber">2027 · Debut</span>
+            <h3>Regular Class</h3>
+            <ul class="class-card__chips">
+              
+              
+                <li>New 2026–27 Entry</li>
+              
+                <li>Heavy Lift</li>
+              
+                <li>Conventional Config</li>
+              
+            </ul>
+            <p style="margin: 0; color: var(--color-charcoal);">
+              Placeholder summary: our first entry into Regular Class, balancing structural efficiency, propulsion thrust, and high-weight flight.
+            </p>
+          </article>
         
-      />
-    </a>
-    
+      </div>
+    </div>
+  </section>
+
   
+  <section class="parallax-band" aria-label="Competition Flightline">
     
+      <div class="parallax-band__bg" data-parallax="0.24" aria-hidden="true">
+        <img src="/img/comp-2025-teams.jpg" alt="" loading="lazy">
+      </div>
     
-    
+    <div class="parallax-band__scrim" aria-hidden="true"></div>
+    <div class="container parallax-band__content" data-reveal>
+      <span class="badge badge--amber-outline">Flight-Line Validation</span>
+      <h2 data-text-reveal style="margin-top: 1rem; color: var(--color-white);">
+        From CAD trade studies to the flight line.
+      </h2>
+      <p class="lead" style="color: var(--color-polar-grey);">
+        Placeholder callout highlighting technical inspections, design reports, and official competition flight rounds.
+      </p>
+    </div>
+  </section>
 
-    
-    
+  
+  <section id="family-tree" class="section section--polar">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">02 // Aircraft Family Tree</span>
+        <h2 data-text-reveal>
+          Evolution by <span class="text-garnet">class and season</span>
+        </h2>
+        <p class="lead">
+          Read across a row to see one season; read vertically down a column to trace how each class evolved.
+        </p>
+      </div>
 
+      <div class="family-tree">
+        <div class="family-tree__board">
+          <div class="family-tree__col-headers">
+            
+              <h3 class="family-tree__col-title">Advanced</h3>
+            
+              <h3 class="family-tree__col-title">Micro</h3>
+            
+              <h3 class="family-tree__col-title">Regular</h3>
+            
+            <span class="family-tree__col-title">Year</span>
+          </div>
 
-    
-    <a
-      href="http://localhost:1313/competition/2025-advanced/Lidar%20module%20for%20altitude_hu_3daf4f30b03dfbfb.png"
-      data-caption="Lidar module for altitude"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/competition/2025-advanced/Lidar%20module%20for%20altitude_hu_cc2738f006267c5.png"
-        alt="Lidar module for altitude"
-        style="border-radius: 5px; width: 100%;"
+          
+            
+            
+            <div class="family-tree__season">
+              <span class="family-tree__row-year-mobile">2027</span>
+              <div class="family-tree__row">
+                
+                
+                  
+                  
+                  
+                    
+                    
+                    
+                      <div
+                        class="tree-node tree-node--active"
+                        data-reveal
+                      >
+                        <div class="tree-node__media">
+                          
+                            <span class="tree-node__placeholder">
+                              Photo / Render Slot
+                            </span>
+                          
+                        </div>
+                        <div class="tree-node__body">
+                          
+                            <span class="badge badge--amber" style="align-self: flex-start; margin-bottom: 0.25rem;">2027</span>
+                          
+                          <h4 class="tree-node__name">2027 Aircraft Slot</h4>
+                          <p class="tree-node__note">Active Season · Final Rules Cycle</p>
+                        </div>
+                      </div>
+                    
+                  
+                
+                  
+                  
+                  
+                    <div class="family-tree__slot-empty" aria-hidden="true"></div>
+                  
+                
+                  
+                  
+                  
+                    
+                    
+                    
+                      <div
+                        class="tree-node tree-node--active"
+                        data-reveal
+                      >
+                        <div class="tree-node__media">
+                          
+                            <span class="tree-node__placeholder">
+                              Photo / Render Slot
+                            </span>
+                          
+                        </div>
+                        <div class="tree-node__body">
+                          
+                            <span class="badge badge--amber" style="align-self: flex-start; margin-bottom: 0.25rem;">2027</span>
+                          
+                          <h4 class="tree-node__name">2027 Aircraft Slot</h4>
+                          <p class="tree-node__note">Active Season · First Regular Entry</p>
+                        </div>
+                      </div>
+                    
+                  
+                
+
+                
+                <div class="year-ruler-cell" aria-hidden="true">
+                  <span class="year-ruler__tick year-ruler__tick--active">
+                    2027
+                  </span>
+                </div>
+              </div>
+            </div>
+          
+            
+            
+            <div class="family-tree__season">
+              <span class="family-tree__row-year-mobile">2026</span>
+              <div class="family-tree__row">
+                
+                
+                  
+                  
+                  
+                    
+                    
+                      
+                    
+                    
+                      <a
+                        href="/competition/2026-advanced/"
+                        class="tree-node tree-node--connected"
+                        data-glow
+                        data-reveal
+                      >
+                        <div class="tree-node__media">
+                          
+                            
+                              <img src="/img/adv-2026-render-front.png" alt="Starling" loading="lazy">
+                            
+                          
+                        </div>
+                        <div class="tree-node__body">
+                          
+                          <h4 class="tree-node__name">Starling</h4>
+                          <p class="tree-node__note">VTOL Tilt-Rotor</p>
+                        </div>
+                      </a>
+                    
+                  
+                
+                  
+                  
+                  
+                    
+                    
+                      
+                    
+                    
+                      <a
+                        href="/competition/2026-micro/"
+                        class="tree-node tree-node--connected"
+                        data-glow
+                        data-reveal
+                      >
+                        <div class="tree-node__media">
+                          
+                            
+                              <img src="/img/micro-2026-sitting-on-snow.jpg" alt="SG32C" loading="lazy">
+                            
+                          
+                        </div>
+                        <div class="tree-node__body">
+                          
+                          <h4 class="tree-node__name">SG32C</h4>
+                          <p class="tree-node__note">6th Overall · 3rd Presentation</p>
+                        </div>
+                      </a>
+                    
+                  
+                
+                  
+                  
+                  
+                    <div class="family-tree__slot-empty" aria-hidden="true"></div>
+                  
+                
+
+                
+                <div class="year-ruler-cell" aria-hidden="true">
+                  <span class="year-ruler__tick">
+                    2026
+                  </span>
+                </div>
+              </div>
+            </div>
+          
+            
+            
+            <div class="family-tree__season">
+              <span class="family-tree__row-year-mobile">2025</span>
+              <div class="family-tree__row">
+                
+                
+                  
+                  
+                  
+                    
+                    
+                      
+                    
+                    
+                      <a
+                        href="/competition/2025-advanced/"
+                        class="tree-node"
+                        data-glow
+                        data-reveal
+                      >
+                        <div class="tree-node__media">
+                          
+                            
+                              <img src="/img/adv-gala.jpg" alt="VTOL Proof of Concept" loading="lazy">
+                            
+                          
+                        </div>
+                        <div class="tree-node__body">
+                          
+                          <h4 class="tree-node__name">VTOL Proof of Concept</h4>
+                          <p class="tree-node__note">2025 Baseline</p>
+                        </div>
+                      </a>
+                    
+                  
+                
+                  
+                  
+                  
+                    
+                    
+                      
+                    
+                    
+                      <a
+                        href="/competition/2025-micro/"
+                        class="tree-node"
+                        data-glow
+                        data-reveal
+                      >
+                        <div class="tree-node__media">
+                          
+                            
+                              <img src="/img/micro-on-the-concrete.jpg" alt="UOAN-M25" loading="lazy">
+                            
+                          
+                        </div>
+                        <div class="tree-node__body">
+                          
+                          <h4 class="tree-node__name">UOAN-M25</h4>
+                          <p class="tree-node__note">2025 Baseline</p>
+                        </div>
+                      </a>
+                    
+                  
+                
+                  
+                  
+                  
+                    <div class="family-tree__slot-empty" aria-hidden="true"></div>
+                  
+                
+
+                
+                <div class="year-ruler-cell" aria-hidden="true">
+                  <span class="year-ruler__tick">
+                    2025
+                  </span>
+                </div>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="section section--charcoal">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">03 // Event Log</span>
+        <h2 data-text-reveal>
+          Competition <span class="text-amber">history</span>
+        </h2>
+      </div>
+
+      <div class="event-log">
         
-      />
-    </a>
-    
-  
-    
-    
-    
-
-    
-    
-
-
-    
-    <a
-      href="http://localhost:1313/competition/2025-advanced/Payload%20release%20mechanism_hu_aa0f5395794d07e7.jpg"
-      data-caption="Payload release mechanism"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/competition/2025-advanced/Payload%20release%20mechanism_hu_fd1ee8b07ff5d4fe.jpg"
-        alt="Payload release mechanism"
-        style="border-radius: 5px; width: 100%;"
+          <div class="event-log__row" data-reveal data-reveal-delay="0">
+            <span class="event-log__year">2026–27</span>
+            <div>
+              <h3 class="event-log__title">SAE Aero Design — Upcoming Season</h3>
+              <p class="event-log__meta">
+                Placeholder Location &amp; Date — Placeholder event entry for the upcoming competition cycle across Advanced and Regular classes.
+              </p>
+            </div>
+            <span class="badge badge--amber-outline">In Progress</span>
+          </div>
         
-      />
-    </a>
-    
-  
-    
-    
-    
-
-    
-    
-
-
-    
-    <a
-      href="http://localhost:1313/competition/2025-advanced/The%20Aircraft%20standing%20in%20a%20parking%20lot_hu_dfd6deb3279d82b6.JPG"
-      data-caption="The Aircraft standing in a parking lot"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/competition/2025-advanced/The%20Aircraft%20standing%20in%20a%20parking%20lot_hu_31c92160a5bfb068.JPG"
-        alt="The Aircraft standing in a parking lot"
-        style="border-radius: 5px; width: 100%;"
+          <div class="event-log__row" data-reveal data-reveal-delay="70">
+            <span class="event-log__year">2026</span>
+            <div>
+              <h3 class="event-log__title">SAE Aero Design East</h3>
+              <p class="event-log__meta">
+                Placeholder Venue — Placeholder recap of the 2026 Micro and Advanced competition campaign.
+              </p>
+            </div>
+            <span class="badge badge--amber-outline">6th Overall · 3rd Tech Presentation</span>
+          </div>
         
-      />
-    </a>
-    
-  
-    
-    
-    
-
-    
-    
-
-
-    
-    <a
-      href="http://localhost:1313/competition/2025-advanced/The%20aircraft%20having%20just%20taken%20off_hu_859b325c149bb8c4.JPG"
-      data-caption="The aircraft having just taken off"
-      class=""
-      
-    >
-      <img
-        src="http://localhost:1313/competition/2025-advanced/The%20aircraft%20having%20just%20taken%20off_hu_9ba8e98575bc3ea3.JPG"
-        alt="The aircraft having just taken off"
-        style="border-radius: 5px; width: 100%;"
+          <div class="event-log__row" data-reveal data-reveal-delay="140">
+            <span class="event-log__year">2025</span>
+            <div>
+              <h3 class="event-log__title">SAE Aero Design East</h3>
+              <p class="event-log__meta">
+                Fort Worth, Texas — Placeholder recap of the 2025 competition validation flights and technical inspections.
+              </p>
+            </div>
+            <span class="badge badge--amber-outline">Micro &amp; Advanced Entries</span>
+          </div>
         
-      />
-    </a>
-    
-  
-
-
-
-</div>
-
-
-
-  
+      </div>
+    </div>
+  </section>
 </main><footer class="site-footer">
   <div class="container">
     <div class="site-footer__top">
