@@ -207,7 +207,41 @@
   }
 
   /**
-   * 6. Lightweight GPU Parallax
+   * 6. Interactive 3-Class Aerospace Graphic Switcher ([data-class-switcher])
+   */
+  function initClassSwitcher() {
+    const root = document.querySelector('[data-class-switcher]');
+    if (!root) return;
+
+    const tabs = root.querySelectorAll('[data-class-tab]');
+    const panels = root.querySelectorAll('[data-class-panel]');
+    const blueprint = root.querySelector('[data-blueprint]');
+
+    const activate = (targetId) => {
+      if (blueprint) {
+        blueprint.setAttribute('data-active-class', targetId);
+      }
+
+      tabs.forEach((tab) => {
+        const isMatch = tab.dataset.classTab === targetId;
+        tab.classList.toggle('is-active', isMatch);
+        tab.setAttribute('aria-selected', String(isMatch));
+      });
+
+      panels.forEach((panel) => {
+        const isMatch = panel.dataset.classPanel === targetId;
+        panel.classList.toggle('is-active', isMatch);
+        panel.hidden = !isMatch;
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => activate(tab.dataset.classTab));
+    });
+  }
+
+  /**
+   * 7. Lightweight GPU Parallax
    */
   function initParallax() {
     if (prefersReducedMotion) return;
@@ -254,6 +288,7 @@
     initCounters();
     initCursorGlow();
     initCountdowns();
+    initClassSwitcher();
     initParallax();
   });
 })();

@@ -1,0 +1,280 @@
+{{ define "main" }}
+  {{ $isFr := eq .Language.Lang "fr" }}
+
+  {{/* 1. Full-Bleed Parallax Hero (Neutral dark scrim — zero red tint) */}}
+  {{- partial "hero.html" (dict
+    "image" "img/micro-2026-flightline.jpg"
+    "eyebrow" "SAE Aero Design"
+    "title" (cond $isFr "Là où nos avions sont <span class=\"text-amber\">mis à l'épreuve.</span>" "Where our aircraft get <span class=\"text-amber\">tested for real.</span>")
+    "subtitle" (.Params.hero_subtitle | default "Placeholder intro describing how international design competitions test requirements, engineering trade studies, and flight reliability.")
+    "full" false
+    "quirky" true
+    "primary_cta" (dict "text" (cond $isFr "Arbre des aéronefs" "Aircraft Family Tree") "url" "#family-tree")
+    "ghost_cta" (dict "text" (cond $isFr "Explorer les classes" "Explore Classes") "url" "#classes")
+  ) -}}
+
+  {{/* 2. Unified Interactive 3-Class Aerospace Graphic (White band) */}}
+  <section id="classes" class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "01 // Catégories SAE" "01 // Competition Classes" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Trois missions, un <span class=\"text-garnet\">objectif.</span>" "Three missions, one <span class=\"text-garnet\">standard.</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Sélectionnez une classe pour comparer son profil de vol et ses contraintes techniques." "Select a competition class to highlight its flight profile and engineering constraints on the blueprint." }}
+        </p>
+      </div>
+
+      <div class="class-showcase" data-class-switcher data-reveal>
+        {{/* Single Unified SVG Blueprint Graphic containing all 3 classes */}}
+        <div class="class-showcase__stage" data-blueprint data-active-class="micro">
+          <div class="class-showcase__hud-label">
+            <span>{{ cond $isFr "PROFILS DE MISSION // SAE AERO DESIGN" "MISSION PROFILES // SAE AERO DESIGN" }}</span>
+            <span>{{ cond $isFr "INTERACTIF" "INTERACTIVE" }}</span>
+          </div>
+
+          <svg class="class-showcase__svg" viewBox="0 0 640 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ cond $isFr "Comparaison des profils de vol Micro, Avancée et Régulière" "Comparison of Micro, Advanced, and Regular flight profiles" }}">
+            {{/* Runway baseline */}}
+            <line x1="24" y1="306" x2="616" y2="306" stroke="#ACA39A" stroke-width="1.5" stroke-opacity="0.45"/>
+            <text x="28" y="324" fill="#ACA39A" font-size="10" font-family="Work Sans, sans-serif" letter-spacing="1.5">RUNWAY / FLIGHT LINE</text>
+
+            {{/* 1. REGULAR CLASS — High-altitude heavy-lift conventional sweep */}}
+            <g class="class-showcase__layer class-showcase__layer--regular">
+              <path class="class-showcase__path" d="M40 305 Q 170 285 280 155 T 580 78" stroke-width="2" fill="none"/>
+              <g transform="translate(495, 58)">
+                <path class="class-showcase__craft" d="M0 16 L46 10 L68 14 L46 19 L0 16 Z M20 13 L30 0 L38 12 Z M6 15 L14 7 L18 14 Z"/>
+              </g>
+              <text class="class-showcase__tag" x="455" y="46" font-size="12" font-weight="700" font-family="Work Sans, sans-serif" letter-spacing="1.2">REGULAR · HEAVY LIFT</text>
+            </g>
+
+            {{/* 2. ADVANCED CLASS — Vertical VTOL climb + autonomous payload drop */}}
+            <g class="class-showcase__layer class-showcase__layer--advanced">
+              <path class="class-showcase__path" d="M90 305 L 90 185 Q 92 145 150 145 L 390 145 Q 430 145 430 220" stroke-width="2" fill="none"/>
+              <circle class="class-showcase__tag" cx="430" cy="232" r="4"/>
+              <g transform="translate(260, 126)">
+                <path class="class-showcase__craft" d="M0 12 L44 12 L52 16 L12 16 Z M10 4 L18 4 L16 12 L12 12 Z M32 4 L40 4 L38 12 L34 12 Z"/>
+              </g>
+              <text class="class-showcase__tag" x="195" y="114" font-size="12" font-weight="700" font-family="Work Sans, sans-serif" letter-spacing="1.2">ADVANCED · VTOL AUTONOMOUS</text>
+            </g>
+
+            {{/* 3. MICRO CLASS — Short-takeoff rapid climb with compact wing */}}
+            <g class="class-showcase__layer class-showcase__layer--micro">
+              <path class="class-showcase__path" d="M56 305 Q 115 298 165 238 T 340 210" stroke-width="2" fill="none"/>
+              <g transform="translate(330, 196)">
+                <path class="class-showcase__craft" d="M0 10 L32 6 L44 10 L30 14 Z M10 8 L18 1 L22 8 Z"/>
+              </g>
+              <text class="class-showcase__tag" x="220" y="246" font-size="12" font-weight="700" font-family="Work Sans, sans-serif" letter-spacing="1.2">MICRO · 500W SHORT TAKEOFF</text>
+            </g>
+          </svg>
+        </div>
+
+        {{/* Interactive Class Switcher & Spec Readout */}}
+        <div>
+          <div class="class-showcase__tabs" role="tablist" aria-label="{{ cond $isFr "Classes de compétition" "Competition classes" }}">
+            {{ range $i, $cls := .Site.Data.competition.classes }}
+              <button
+                type="button"
+                role="tab"
+                class="class-showcase__tab{{ if eq $i 0 }} is-active{{ end }}"
+                aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
+                data-class-tab="{{ $cls.id }}"
+              >
+                {{ cond $isFr $cls.name_fr $cls.name }}
+              </button>
+            {{ end }}
+          </div>
+
+          {{ range $i, $cls := .Site.Data.competition.classes }}
+            <div
+              class="class-showcase__panel{{ if eq $i 0 }} is-active{{ end }}"
+              role="tabpanel"
+              data-class-panel="{{ $cls.id }}"
+              {{ if ne $i 0 }}hidden{{ end }}
+            >
+              <span class="badge badge--amber">{{ cond $isFr $cls.badge_fr $cls.badge }}</span>
+              <h3 style="margin-top: 0.85rem;">{{ cond $isFr $cls.name_fr $cls.name }}</h3>
+
+              <div class="class-showcase__specs">
+                {{ range $cls.specs }}
+                  <div>
+                    <span class="class-showcase__spec-label">{{ cond $isFr .label_fr .label }}</span>
+                    <span class="class-showcase__spec-val">{{ cond $isFr (.value_fr | default .value) .value }}</span>
+                  </div>
+                {{ end }}
+              </div>
+
+              <p style="margin: 0; color: var(--color-charcoal);">
+                {{ cond $isFr $cls.summary_fr $cls.summary }}
+              </p>
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* 3. Layered Split Vertical Depth-Parallax (Charcoal band, opposing photo speeds, zero red tint) */}}
+  <section class="section section--charcoal" aria-label="{{ cond $isFr "Validation sur le terrain" "Flight-Line Validation" }}">
+    <div class="container depth-parallax">
+      <div data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Validation sur le terrain" "Flight-Line Validation" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "De la CAO à la <span class=\"text-amber\">piste d'envol.</span>" "From CAD studies to the <span class=\"text-amber\">flight line.</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Paragraphe temporaire soulignant les inspections techniques, les présentations devant jury et les vols officiels." "Placeholder callout highlighting technical inspections, design reports, and official competition flight rounds." }}
+        </p>
+        <div class="btn-group" style="margin-top: 1.5rem;">
+          <a href="#family-tree" class="btn btn--primary">{{ cond $isFr "Voir la lignée" "Browse Aircraft Tree" }}</a>
+        </div>
+      </div>
+
+      <div class="depth-parallax__visuals">
+        <div class="depth-parallax__back" data-parallax="-0.14">
+          {{ with resources.Get "img/comp-2025-teams.jpg" }}
+            <img src="{{ .RelPermalink }}" alt="{{ cond $isFr "Équipe en compétition" "Team at competition" }}" loading="lazy">
+          {{ end }}
+        </div>
+        <div class="depth-parallax__front" data-parallax="0.18">
+          {{ with resources.Get "img/micro-2026-award.jpg" }}
+            <img src="{{ .RelPermalink }}" alt="{{ cond $isFr "Remise des prix" "Competition awards" }}" loading="lazy">
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* 4. Option A: Vertical Aircraft Family Tree + Row-Aligned Sticky Year Ruler (Polar Grey band) */}}
+  <section id="family-tree" class="section section--polar">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "02 // Lignée des aéronefs" "02 // Aircraft Family Tree" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Évolution par <span class=\"text-garnet\">classe et saison</span>" "Evolution by <span class=\"text-garnet\">class and season</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Lisez horizontalement pour voir une saison, ou verticalement pour suivre l'évolution d'une classe." "Read across a row to see one season; read vertically down a column to trace how each class evolved." }}
+        </p>
+      </div>
+
+      <div class="family-tree">
+        <div class="family-tree__board">
+          <div class="family-tree__col-headers">
+            {{ range .Site.Data.competition.tree_columns }}
+              <h3 class="family-tree__col-title">{{ cond $isFr .label_fr .label }}</h3>
+            {{ end }}
+            <span class="family-tree__col-title">{{ cond $isFr "Année" "Year" }}</span>
+          </div>
+
+          {{ range .Site.Data.competition.tree_rows }}
+            {{ $rowYear := .year }}
+            {{ $rowActive := .active }}
+            <div class="family-tree__season">
+              <span class="family-tree__row-year-mobile">{{ $rowYear }}</span>
+              <div class="family-tree__row">
+                {{ $nodes := .nodes }}
+                {{ range $.Site.Data.competition.tree_columns }}
+                  {{ $colKey := .key }}
+                  {{ $node := index $nodes $colKey }}
+                  {{ if $node }}
+                    {{ $nodeURL := "" }}
+                    {{ if $node.url }}
+                      {{ $nodeURL = (cond $isFr ($node.url_fr | default $node.url) $node.url) | relLangURL }}
+                    {{ end }}
+                    {{ if ne $nodeURL "" }}
+                      <a
+                        href="{{ $nodeURL }}"
+                        class="tree-node{{ if $node.active }} tree-node--active{{ end }}{{ if $node.has_parent }} tree-node--connected{{ end }}"
+                        data-glow
+                        data-reveal
+                      >
+                        <div class="tree-node__media">
+                          {{ if $node.image }}
+                            {{ with resources.Get $node.image }}
+                              <img src="{{ .RelPermalink }}" alt="{{ $node.name }}" loading="lazy">
+                            {{ end }}
+                          {{ else }}
+                            <span class="tree-node__placeholder">
+                              {{ cond $isFr "Image à venir" "Photo / Render Slot" }}
+                            </span>
+                          {{ end }}
+                        </div>
+                        <div class="tree-node__body">
+                          {{ if $rowActive }}
+                            <span class="badge badge--amber" style="align-self: flex-start; margin-bottom: 0.25rem;">{{ $rowYear }}</span>
+                          {{ end }}
+                          <h4 class="tree-node__name">{{ $node.name }}</h4>
+                          <p class="tree-node__note">{{ cond $isFr $node.note_fr $node.note }}</p>
+                        </div>
+                      </a>
+                    {{ else }}
+                      <div
+                        class="tree-node{{ if $node.active }} tree-node--active{{ end }}{{ if $node.has_parent }} tree-node--connected{{ end }}"
+                        data-reveal
+                      >
+                        <div class="tree-node__media">
+                          {{ if $node.image }}
+                            {{ with resources.Get $node.image }}
+                              <img src="{{ .RelPermalink }}" alt="{{ $node.name }}" loading="lazy">
+                            {{ end }}
+                          {{ else }}
+                            <span class="tree-node__placeholder">
+                              {{ cond $isFr "Image à venir" "Photo / Render Slot" }}
+                            </span>
+                          {{ end }}
+                        </div>
+                        <div class="tree-node__body">
+                          {{ if $rowActive }}
+                            <span class="badge badge--amber" style="align-self: flex-start; margin-bottom: 0.25rem;">{{ $rowYear }}</span>
+                          {{ end }}
+                          <h4 class="tree-node__name">{{ $node.name }}</h4>
+                          <p class="tree-node__note">{{ cond $isFr $node.note_fr $node.note }}</p>
+                        </div>
+                      </div>
+                    {{ end }}
+                  {{ else }}
+                    <div class="family-tree__slot-empty" aria-hidden="true"></div>
+                  {{ end }}
+                {{ end }}
+
+                <div class="year-ruler-cell" aria-hidden="true">
+                  <span class="year-ruler__tick{{ if $rowActive }} year-ruler__tick--active{{ end }}">
+                    {{ $rowYear }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* 5. Competition Event Log (Charcoal band) */}}
+  <section class="section section--charcoal">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "03 // Historique" "03 // Event Log" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Résultats et <span class=\"text-amber\">compétitions</span>" "Competition <span class=\"text-amber\">history</span>" | safeHTML }}
+        </h2>
+      </div>
+
+      <div class="event-log">
+        {{ range $i, $ev := .Site.Data.competition.events }}
+          <div class="event-log__row" data-reveal data-reveal-delay="{{ mul $i 70 }}">
+            <span class="event-log__year">{{ $ev.year }}</span>
+            <div>
+              <h3 class="event-log__title">{{ cond $isFr $ev.title_fr $ev.title }}</h3>
+              <p class="event-log__meta">
+                {{ cond $isFr $ev.location_fr $ev.location }} — {{ cond $isFr $ev.summary_fr $ev.summary }}
+              </p>
+            </div>
+            <span class="badge badge--amber-outline">{{ cond $isFr $ev.result_fr $ev.result }}</span>
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}

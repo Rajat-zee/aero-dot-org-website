@@ -1,0 +1,166 @@
+# Structured Competitions & Option A Vertical Family Tree Data (Phase 1 Placeholder)
+
+classes:
+  - id: "micro"
+    name: "Micro Class"
+    name_fr: "Classe Micro"
+    badge: "2026 · 6th Overall"
+    badge_fr: "2026 · 6e au général"
+    specs:
+      - label: "Power Limit"
+        label_fr: "Limite puissance"
+        value: "500 W"
+      - label: "Payload"
+        label_fr: "Charge utile"
+        value: "Water Tank"
+        value_fr: "Réservoir d'eau"
+      - label: "Takeoff"
+        label_fr: "Décollage"
+        value: "Short Runway"
+        value_fr: "Piste courte"
+    summary: "Placeholder summary: compact airframe engineered for maximum payload fraction, rapid assembly, and short-runway takeoff."
+    summary_fr: "Résumé temporaire : cellule compacte optimisée pour la fraction de charge utile et le décollage court."
+
+  - id: "advanced"
+    name: "Advanced Class"
+    name_fr: "Classe Avancée"
+    badge: "Final Rules Cycle"
+    badge_fr: "Dernière année des règles"
+    specs:
+      - label: "Max Weight"
+        label_fr: "Masse max"
+        value: "1.5 kg"
+      - label: "Propulsion"
+        label_fr: "Propulsion"
+        value: "Max 3 Rotors"
+        value_fr: "Max 3 rotors"
+      - label: "Flight Mode"
+        label_fr: "Mode de vol"
+        value: "Autonomous VTOL"
+        value_fr: "VTOL autonome"
+    summary: "Placeholder summary: autonomous VTOL/hybrid aircraft engineered for precision payload delivery, recovery, and onboard telemetry."
+    summary_fr: "Résumé temporaire : aéronef autonome VTOL conçu pour la livraison et la récupération de charge utile."
+
+  - id: "regular"
+    name: "Regular Class"
+    name_fr: "Classe Régulière"
+    badge: "2027 · Debut"
+    badge_fr: "2027 · Première"
+    specs:
+      - label: "Entry"
+        label_fr: "Entrée"
+        value: "2026–27 Season"
+        value_fr: "Saison 2026–27"
+      - label: "Mission"
+        label_fr: "Mission"
+        value: "Heavy Lift"
+        value_fr: "Forte portance"
+      - label: "Airframe"
+        label_fr: "Cellule"
+        value: "Conventional"
+        value_fr: "Conventionnelle"
+    summary: "Placeholder summary: our first entry into Regular Class, balancing structural efficiency, propulsion thrust, and high-weight flight."
+    summary_fr: "Résumé temporaire : notre première participation en classe Régulière, axée sur l'efficacité structurale et la charge."
+
+# Option A: Vertical Family Tree (Newest season at the top)
+tree_columns:
+  - key: "advanced"
+    label: "Advanced"
+    label_fr: "Avancée"
+  - key: "micro"
+    label: "Micro"
+    label_fr: "Micro"
+  - key: "regular"
+    label: "Regular"
+    label_fr: "Régulière"
+
+tree_rows:
+  - year: "2027"
+    active: true
+    nodes:
+      advanced:
+        name: "2027 Aircraft Slot"
+        note: "Active Season · Final Rules Cycle"
+        note_fr: "Saison active · Fin du cycle"
+        image: ""
+        url: ""
+        active: true
+      micro: null
+      regular:
+        name: "2027 Aircraft Slot"
+        note: "Active Season · First Regular Entry"
+        note_fr: "Saison active · Première en Régulière"
+        image: ""
+        url: ""
+        active: true
+
+  - year: "2026"
+    active: false
+    nodes:
+      advanced:
+        name: "Starling"
+        note: "VTOL Tilt-Rotor"
+        note_fr: "Tilt-rotor VTOL"
+        image: "img/adv-2026-render-front.png"
+        url: "/competition/2026-advanced/"
+        url_fr: "/concours/"
+        has_parent: true
+      micro:
+        name: "SG32C"
+        note: "6th Overall · 3rd Presentation"
+        note_fr: "6e général · 3e présentation"
+        image: "img/micro-2026-sitting-on-snow.jpg"
+        url: "/competition/2026-micro/"
+        url_fr: "/concours/"
+        has_parent: true
+      regular: null
+
+  - year: "2025"
+    active: false
+    nodes:
+      advanced:
+        name: "VTOL Proof of Concept"
+        note: "2025 Baseline"
+        note_fr: "Base 2025"
+        image: "img/adv-gala.jpg"
+        url: "/competition/2025-advanced/"
+        url_fr: "/concours/2025-avancee/"
+        has_parent: false
+      micro:
+        name: "UOAN-M25"
+        note: "2025 Baseline"
+        note_fr: "Base 2025"
+        image: "img/micro-on-the-concrete.jpg"
+        url: "/competition/2025-micro/"
+        url_fr: "/concours/2025-micro/"
+        has_parent: false
+      regular: null
+
+events:
+  - year: "2026–27"
+    title: "SAE Aero Design — Upcoming Season"
+    title_fr: "SAE Aero Design — Saison à venir"
+    location: "Placeholder Location & Date"
+    location_fr: "Lieu et date à confirmer"
+    result: "In Progress"
+    result_fr: "En cours"
+    summary: "Placeholder event entry for the upcoming competition cycle across Advanced and Regular classes."
+    summary_fr: "Entrée temporaire pour la prochaine compétition en classes Avancée et Régulière."
+  - year: "2026"
+    title: "SAE Aero Design East"
+    title_fr: "SAE Aero Design East"
+    location: "Placeholder Venue"
+    location_fr: "Lieu temporaire"
+    result: "6th Overall · 3rd Tech Presentation"
+    result_fr: "6e général · 3e présentation technique"
+    summary: "Placeholder recap of the 2026 Micro and Advanced competition campaign."
+    summary_fr: "Résumé temporaire de la campagne 2026 en classes Micro et Avancée."
+  - year: "2025"
+    title: "SAE Aero Design East"
+    title_fr: "SAE Aero Design East"
+    location: "Fort Worth, Texas"
+    location_fr: "Fort Worth, Texas"
+    result: "Micro & Advanced Entries"
+    result_fr: "Participations Micro et Avancée"
+    summary: "Placeholder recap of the 2025 competition validation flights and technical inspections."
+    summary_fr: "Résumé temporaire des vols de validation et inspections techniques 2025."
