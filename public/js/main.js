@@ -241,7 +241,68 @@
   }
 
   /**
-   * 7. Lightweight GPU Parallax
+   * 7. Evolution Timeline: Class Filter & Scroll-Driven Spine Progress
+   */
+  function initEvolutionTimeline() {
+    const root = document.querySelector('[data-evo-timeline]');
+    if (!root) return;
+
+    // Class filter pills
+    const filterBtns = root.querySelectorAll('[data-evo-filter]');
+    const cards = root.querySelectorAll('[data-evo-class]');
+    const seasons = root.querySelectorAll('[data-evo-season]');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.evoFilter;
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        cards.forEach((card) => {
+          const match = selected === 'all' || card.dataset.evoClass === selected;
+          card.hidden = !match;
+        });
+
+        seasons.forEach((season) => {
+          const visibleCards = season.querySelectorAll('[data-evo-class]:not([hidden])');
+          season.hidden = visibleCards.length === 0;
+        });
+      });
+    });
+
+    // Scroll-linked vertical spine fill
+    const spine = root.querySelector('[data-evo-spine]');
+    if (!spine || prefersReducedMotion) return;
+
+    let ticking = false;
+    const updateSpine = () => {
+      ticking = false;
+      const rect = spine.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const total = rect.height;
+      if (total <= 0) return;
+
+      const progress = Math.min(1, Math.max(0, (vh * 0.6 - rect.top) / total));
+      spine.style.setProperty('--spine-progress', `${Math.round(progress * 1000) / 10}%`);
+    };
+
+    const requestTick = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateSpine);
+      }
+    };
+
+    updateSpine();
+    window.addEventListener('scroll', requestTick, { passive: true });
+    window.addEventListener('resize', requestTick, { passive: true });
+  }
+
+  /**
+   * 8. Lightweight GPU Parallax
    */
   function initParallax() {
     if (prefersReducedMotion) return;
@@ -289,6 +350,7 @@
     initCursorGlow();
     initCountdowns();
     initClassSwitcher();
+    initEvolutionTimeline();
     initParallax();
   });
 })();

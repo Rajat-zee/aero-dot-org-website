@@ -18,7 +18,7 @@
     
 
 
-<link rel="stylesheet" href="/css/styles.7dc49a2652ef91a14d178ca87e040040e5bd578905904f549b38467a255840896eafd7465563f8b8b1f4899374221c1d0a36d670cb5e846f2d4eaa6793485550.css" integrity="sha512-fcSaJlLvkaFNF4yofgQAQOW9V4kFkE9UmzhGeiVYQIlur9dGVWP4uLH0iZN0IhwdCjbWcMtehG8tTqpnk0hVUA==" media="all">
+<link rel="stylesheet" href="/css/styles.c270afbcff21fe189ad272699c39017feb3cf1a753f0e69a4b9a82ea61634c9c822d5a0c593afccc64d51d56d05245fcb6d56f73335a41a25a4276ccdfc4ff2b.css" integrity="sha512-wnCvvP8h/hia0nJpnDkBf&#43;s88adT8OaaS5qC6mFjTJyCLVoMWTr8zGTVHVbQUkX8ttVvczNaQaJaQnbM38T/Kw==" media="all">
 <meta property="og:url" content="http://localhost:1313/competition/2025-advanced/">
   <meta property="og:site_name" content="uOttawa Aeronautics Team">
   <meta property="og:title" content="Advanced Class - 2025">
@@ -724,112 +724,142 @@
       <div class="section-header" data-reveal>
         <span class="eyebrow">02 // Aircraft Family Tree</span>
         <h2 data-text-reveal>
-          Evolution by <span class="text-garnet">class and season</span>
+          Evolution by <span class="text-garnet">class and season.</span>
         </h2>
         <p class="lead">
-          Read across a row to see one season; read vertically down a column to trace how each class evolved.
+          Filter by competition class or scroll down the flight-path spine to trace every aircraft generation.
         </p>
       </div>
 
-      <div class="family-tree">
-        <div class="family-tree__board">
-          <div class="family-tree__col-headers">
-            
-              <h3 class="family-tree__col-title">Advanced</h3>
-            
-              <h3 class="family-tree__col-title">Micro</h3>
-            
-              <h3 class="family-tree__col-title">Regular</h3>
-            
-            <span class="family-tree__col-title">Year</span>
-          </div>
+      <div class="evo-timeline" data-evo-timeline>
+        <div class="evo-timeline__filters" role="group" aria-label="Filter by class" data-reveal>
+          <button type="button" class="evo-timeline__filter is-active" aria-pressed="true" data-evo-filter="all">
+            All Classes
+          </button>
+          
+            <button type="button" class="evo-timeline__filter" aria-pressed="false" data-evo-filter="advanced">
+              Advanced
+            </button>
+          
+            <button type="button" class="evo-timeline__filter" aria-pressed="false" data-evo-filter="micro">
+              Micro
+            </button>
+          
+            <button type="button" class="evo-timeline__filter" aria-pressed="false" data-evo-filter="regular">
+              Regular
+            </button>
+          
+        </div>
 
+        <div class="evo-timeline__spine-wrap" data-evo-spine>
           
             
             
-            <div class="family-tree__season">
-              <span class="family-tree__row-year-mobile">2027</span>
-              <div class="family-tree__row">
-                
-                
+            
+            <div class="evo-timeline__season evo-timeline__season--active" data-evo-season="2027">
+              <div class="evo-timeline__year-col">
+                <span class="evo-timeline__year">2027</span>
+                <span class="evo-timeline__year-sub">
                   
+                    Active Season
                   
-                  
-                    
-                    
-                    
-                      <div
-                        class="tree-node tree-node--active"
-                        data-reveal
-                      >
-                        <div class="tree-node__media">
-                          
-                            <span class="tree-node__placeholder">
-                              Photo / Render Slot
-                            </span>
-                          
-                        </div>
-                        <div class="tree-node__body">
-                          
-                            <span class="badge badge--amber" style="align-self: flex-start; margin-bottom: 0.25rem;">2027</span>
-                          
-                          <h4 class="tree-node__name">2027 Aircraft Slot</h4>
-                          <p class="tree-node__note">Active Season · Final Rules Cycle</p>
-                        </div>
-                      </div>
-                    
-                  
-                
-                  
-                  
-                  
-                    <div class="family-tree__slot-empty" aria-hidden="true"></div>
-                  
-                
-                  
-                  
-                  
-                    
-                    
-                    
-                      <div
-                        class="tree-node tree-node--active"
-                        data-reveal
-                      >
-                        <div class="tree-node__media">
-                          
-                            <span class="tree-node__placeholder">
-                              Photo / Render Slot
-                            </span>
-                          
-                        </div>
-                        <div class="tree-node__body">
-                          
-                            <span class="badge badge--amber" style="align-self: flex-start; margin-bottom: 0.25rem;">2027</span>
-                          
-                          <h4 class="tree-node__name">2027 Aircraft Slot</h4>
-                          <p class="tree-node__note">Active Season · First Regular Entry</p>
-                        </div>
-                      </div>
-                    
-                  
-                
+                </span>
+              </div>
 
-                <div class="year-ruler-cell" aria-hidden="true">
-                  <span class="year-ruler__tick year-ruler__tick--active">
-                    2027
-                  </span>
-                </div>
+              <div class="evo-timeline__cards">
+                
+                  
+                  
+                  
+                  
+                    
+                    
+                    
+                      <div
+                        class="evo-card evo-card--active"
+                        data-evo-class="advanced"
+                        data-reveal
+                      >
+                        <div class="evo-card__media">
+                          
+                            <div class="evo-card__blueprint-slot">
+                              <svg viewBox="0 0 64 36"><path d="M4 20 L38 14 L58 18 L38 23 Z M20 17 L28 4 L34 16"/></svg>
+                              <span>Active 2026–27 Build</span>
+                            </div>
+                          
+                        </div>
+                        <div class="evo-card__body">
+                          <div class="evo-card__meta-row">
+                            <span class="evo-card__class">Advanced</span>
+                            
+                              <span class="badge badge--amber">2027</span>
+                            
+                          </div>
+                          <h3 class="evo-card__name">2027 Aircraft Slot</h3>
+                          <p class="evo-card__note">Active Season · Final Rules Cycle</p>
+                        </div>
+                      </div>
+                    
+                  
+                
+                  
+                  
+                  
+                  
+                
+                  
+                  
+                  
+                  
+                    
+                    
+                    
+                      <div
+                        class="evo-card evo-card--active"
+                        data-evo-class="regular"
+                        data-reveal
+                      >
+                        <div class="evo-card__media">
+                          
+                            <div class="evo-card__blueprint-slot">
+                              <svg viewBox="0 0 64 36"><path d="M4 20 L38 14 L58 18 L38 23 Z M20 17 L28 4 L34 16"/></svg>
+                              <span>Active 2026–27 Build</span>
+                            </div>
+                          
+                        </div>
+                        <div class="evo-card__body">
+                          <div class="evo-card__meta-row">
+                            <span class="evo-card__class">Regular</span>
+                            
+                              <span class="badge badge--amber">2027</span>
+                            
+                          </div>
+                          <h3 class="evo-card__name">2027 Aircraft Slot</h3>
+                          <p class="evo-card__note">Active Season · First Regular Entry</p>
+                        </div>
+                      </div>
+                    
+                  
+                
               </div>
             </div>
           
             
             
-            <div class="family-tree__season">
-              <span class="family-tree__row-year-mobile">2026</span>
-              <div class="family-tree__row">
+            
+            <div class="evo-timeline__season" data-evo-season="2026">
+              <div class="evo-timeline__year-col">
+                <span class="evo-timeline__year">2026</span>
+                <span class="evo-timeline__year-sub">
+                  
+                    Competition Fleet
+                  
+                </span>
+              </div>
+
+              <div class="evo-timeline__cards">
                 
-                
+                  
                   
                   
                   
@@ -840,26 +870,34 @@
                     
                       <a
                         href="/competition/2026-advanced/"
-                        class="tree-node tree-node--connected"
+                        class="evo-card"
+                        data-evo-class="advanced"
                         data-glow
                         data-reveal
                       >
-                        <div class="tree-node__media">
+                        <div class="evo-card__media">
                           
                             
-                              <img src="/img/adv-2026-render-front.png" alt="Starling" loading="lazy">
+                              <img src="/img/adv-2026-render-front.png" alt="Starling" loading="lazy" data-parallax="0.08">
                             
                           
                         </div>
-                        <div class="tree-node__body">
-                          
-                          <h4 class="tree-node__name">Starling</h4>
-                          <p class="tree-node__note">VTOL Tilt-Rotor</p>
+                        <div class="evo-card__body">
+                          <div class="evo-card__meta-row">
+                            <span class="evo-card__class">Advanced</span>
+                            
+                          </div>
+                          <h3 class="evo-card__name">Starling</h3>
+                          <p class="evo-card__note">VTOL Tilt-Rotor</p>
+                          <span class="evo-card__cta">
+                            View aircraft <span class="evo-card__arrow" aria-hidden="true">→</span>
+                          </span>
                         </div>
                       </a>
                     
                   
                 
+                  
                   
                   
                   
@@ -870,21 +908,28 @@
                     
                       <a
                         href="/competition/2026-micro/"
-                        class="tree-node tree-node--connected"
+                        class="evo-card"
+                        data-evo-class="micro"
                         data-glow
                         data-reveal
                       >
-                        <div class="tree-node__media">
+                        <div class="evo-card__media">
                           
                             
-                              <img src="/img/micro-2026-sitting-on-snow.jpg" alt="SG32C" loading="lazy">
+                              <img src="/img/micro-2026-sitting-on-snow.jpg" alt="SG32C" loading="lazy" data-parallax="0.08">
                             
                           
                         </div>
-                        <div class="tree-node__body">
-                          
-                          <h4 class="tree-node__name">SG32C</h4>
-                          <p class="tree-node__note">6th Overall · 3rd Presentation</p>
+                        <div class="evo-card__body">
+                          <div class="evo-card__meta-row">
+                            <span class="evo-card__class">Micro</span>
+                            
+                          </div>
+                          <h3 class="evo-card__name">SG32C</h3>
+                          <p class="evo-card__note">6th Overall · 3rd Presentation</p>
+                          <span class="evo-card__cta">
+                            View aircraft <span class="evo-card__arrow" aria-hidden="true">→</span>
+                          </span>
                         </div>
                       </a>
                     
@@ -893,25 +938,27 @@
                   
                   
                   
-                    <div class="family-tree__slot-empty" aria-hidden="true"></div>
                   
                 
-
-                <div class="year-ruler-cell" aria-hidden="true">
-                  <span class="year-ruler__tick">
-                    2026
-                  </span>
-                </div>
               </div>
             </div>
           
             
             
-            <div class="family-tree__season">
-              <span class="family-tree__row-year-mobile">2025</span>
-              <div class="family-tree__row">
+            
+            <div class="evo-timeline__season" data-evo-season="2025">
+              <div class="evo-timeline__year-col">
+                <span class="evo-timeline__year">2025</span>
+                <span class="evo-timeline__year-sub">
+                  
+                    Competition Fleet
+                  
+                </span>
+              </div>
+
+              <div class="evo-timeline__cards">
                 
-                
+                  
                   
                   
                   
@@ -922,26 +969,34 @@
                     
                       <a
                         href="/competition/2025-advanced/"
-                        class="tree-node"
+                        class="evo-card"
+                        data-evo-class="advanced"
                         data-glow
                         data-reveal
                       >
-                        <div class="tree-node__media">
+                        <div class="evo-card__media">
                           
                             
-                              <img src="/img/adv-gala.jpg" alt="VTOL Proof of Concept" loading="lazy">
+                              <img src="/img/adv-gala.jpg" alt="VTOL Proof of Concept" loading="lazy" data-parallax="0.08">
                             
                           
                         </div>
-                        <div class="tree-node__body">
-                          
-                          <h4 class="tree-node__name">VTOL Proof of Concept</h4>
-                          <p class="tree-node__note">2025 Baseline</p>
+                        <div class="evo-card__body">
+                          <div class="evo-card__meta-row">
+                            <span class="evo-card__class">Advanced</span>
+                            
+                          </div>
+                          <h3 class="evo-card__name">VTOL Proof of Concept</h3>
+                          <p class="evo-card__note">2025 Baseline</p>
+                          <span class="evo-card__cta">
+                            View aircraft <span class="evo-card__arrow" aria-hidden="true">→</span>
+                          </span>
                         </div>
                       </a>
                     
                   
                 
+                  
                   
                   
                   
@@ -952,21 +1007,28 @@
                     
                       <a
                         href="/competition/2025-micro/"
-                        class="tree-node"
+                        class="evo-card"
+                        data-evo-class="micro"
                         data-glow
                         data-reveal
                       >
-                        <div class="tree-node__media">
+                        <div class="evo-card__media">
                           
                             
-                              <img src="/img/micro-on-the-concrete.jpg" alt="UOAN-M25" loading="lazy">
+                              <img src="/img/micro-on-the-concrete.jpg" alt="UOAN-M25" loading="lazy" data-parallax="0.08">
                             
                           
                         </div>
-                        <div class="tree-node__body">
-                          
-                          <h4 class="tree-node__name">UOAN-M25</h4>
-                          <p class="tree-node__note">2025 Baseline</p>
+                        <div class="evo-card__body">
+                          <div class="evo-card__meta-row">
+                            <span class="evo-card__class">Micro</span>
+                            
+                          </div>
+                          <h3 class="evo-card__name">UOAN-M25</h3>
+                          <p class="evo-card__note">2025 Baseline</p>
+                          <span class="evo-card__cta">
+                            View aircraft <span class="evo-card__arrow" aria-hidden="true">→</span>
+                          </span>
                         </div>
                       </a>
                     
@@ -975,15 +1037,8 @@
                   
                   
                   
-                    <div class="family-tree__slot-empty" aria-hidden="true"></div>
                   
                 
-
-                <div class="year-ruler-cell" aria-hidden="true">
-                  <span class="year-ruler__tick">
-                    2025
-                  </span>
-                </div>
               </div>
             </div>
           

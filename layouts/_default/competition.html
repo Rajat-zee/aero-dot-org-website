@@ -145,37 +145,52 @@
     </div>
   </section>
 
-  {{/* 4. Option A: Vertical Aircraft Family Tree + Row-Aligned Sticky Year Ruler (Polar Grey band) */}}
+  {{/* 4. Redesigned 02 // Aircraft Evolution Timeline (Vertical Spine + Filter + Parallax Photos) */}}
   <section id="family-tree" class="section section--polar">
     <div class="container">
       <div class="section-header" data-reveal>
         <span class="eyebrow">{{ cond $isFr "02 // Lignée des aéronefs" "02 // Aircraft Family Tree" }}</span>
         <h2 data-text-reveal>
-          {{ cond $isFr "Évolution par <span class=\"text-garnet\">classe et saison</span>" "Evolution by <span class=\"text-garnet\">class and season</span>" | safeHTML }}
+          {{ cond $isFr "Évolution par <span class=\"text-garnet\">classe et saison.</span>" "Evolution by <span class=\"text-garnet\">class and season.</span>" | safeHTML }}
         </h2>
         <p class="lead">
-          {{ cond $isFr "Lisez horizontalement pour voir une saison, ou verticalement pour suivre l'évolution d'une classe." "Read across a row to see one season; read vertically down a column to trace how each class evolved." }}
+          {{ cond $isFr "Filtrez par classe ou faites défiler la chronologie verticale pour suivre chaque génération d'aéronefs." "Filter by competition class or scroll down the flight-path spine to trace every aircraft generation." }}
         </p>
       </div>
 
-      <div class="family-tree">
-        <div class="family-tree__board">
-          <div class="family-tree__col-headers">
-            {{ range .Site.Data.competition.tree_columns }}
-              <h3 class="family-tree__col-title">{{ cond $isFr .label_fr .label }}</h3>
-            {{ end }}
-            <span class="family-tree__col-title">{{ cond $isFr "Année" "Year" }}</span>
-          </div>
+      <div class="evo-timeline" data-evo-timeline>
+        <div class="evo-timeline__filters" role="group" aria-label="{{ cond $isFr "Filtrer par classe" "Filter by class" }}" data-reveal>
+          <button type="button" class="evo-timeline__filter is-active" aria-pressed="true" data-evo-filter="all">
+            {{ cond $isFr "Toutes les classes" "All Classes" }}
+          </button>
+          {{ range .Site.Data.competition.tree_columns }}
+            <button type="button" class="evo-timeline__filter" aria-pressed="false" data-evo-filter="{{ .key }}">
+              {{ cond $isFr .label_fr .label }}
+            </button>
+          {{ end }}
+        </div>
 
+        <div class="evo-timeline__spine-wrap" data-evo-spine>
           {{ range .Site.Data.competition.tree_rows }}
             {{ $rowYear := .year }}
             {{ $rowActive := .active }}
-            <div class="family-tree__season">
-              <span class="family-tree__row-year-mobile">{{ $rowYear }}</span>
-              <div class="family-tree__row">
-                {{ $nodes := .nodes }}
+            {{ $nodes := .nodes }}
+            <div class="evo-timeline__season{{ if $rowActive }} evo-timeline__season--active{{ end }}" data-evo-season="{{ $rowYear }}">
+              <div class="evo-timeline__year-col">
+                <span class="evo-timeline__year">{{ $rowYear }}</span>
+                <span class="evo-timeline__year-sub">
+                  {{ if $rowActive }}
+                    {{ cond $isFr "Saison en cours" "Active Season" }}
+                  {{ else }}
+                    {{ cond $isFr "Flotte de compétition" "Competition Fleet" }}
+                  {{ end }}
+                </span>
+              </div>
+
+              <div class="evo-timeline__cards">
                 {{ range $.Site.Data.competition.tree_columns }}
                   {{ $colKey := .key }}
+                  {{ $colLabel := cond $isFr .label_fr .label }}
                   {{ $node := index $nodes $colKey }}
                   {{ if $node }}
                     {{ $nodeURL := "" }}
@@ -185,64 +200,69 @@
                     {{ if ne $nodeURL "" }}
                       <a
                         href="{{ $nodeURL }}"
-                        class="tree-node{{ if $node.active }} tree-node--active{{ end }}{{ if $node.has_parent }} tree-node--connected{{ end }}"
+                        class="evo-card{{ if $node.active }} evo-card--active{{ end }}"
+                        data-evo-class="{{ $colKey }}"
                         data-glow
                         data-reveal
                       >
-                        <div class="tree-node__media">
+                        <div class="evo-card__media">
                           {{ if $node.image }}
                             {{ with resources.Get $node.image }}
-                              <img src="{{ .RelPermalink }}" alt="{{ $node.name }}" loading="lazy">
+                              <img src="{{ .RelPermalink }}" alt="{{ $node.name }}" loading="lazy" data-parallax="0.08">
                             {{ end }}
                           {{ else }}
-                            <span class="tree-node__placeholder">
-                              {{ cond $isFr "Image à venir" "Photo / Render Slot" }}
-                            </span>
+                            <div class="evo-card__blueprint-slot">
+                              <svg viewBox="0 0 64 36"><path d="M4 20 L38 14 L58 18 L38 23 Z M20 17 L28 4 L34 16"/></svg>
+                              <span>{{ cond $isFr "En développement 2026–27" "Active 2026–27 Build" }}</span>
+                            </div>
                           {{ end }}
                         </div>
-                        <div class="tree-node__body">
-                          {{ if $rowActive }}
-                            <span class="badge badge--amber" style="align-self: flex-start; margin-bottom: 0.25rem;">{{ $rowYear }}</span>
-                          {{ end }}
-                          <h4 class="tree-node__name">{{ $node.name }}</h4>
-                          <p class="tree-node__note">{{ cond $isFr $node.note_fr $node.note }}</p>
+                        <div class="evo-card__body">
+                          <div class="evo-card__meta-row">
+                            <span class="evo-card__class">{{ $colLabel }}</span>
+                            {{ if $rowActive }}
+                              <span class="badge badge--amber">{{ $rowYear }}</span>
+                            {{ end }}
+                          </div>
+                          <h3 class="evo-card__name">{{ $node.name }}</h3>
+                          <p class="evo-card__note">{{ cond $isFr $node.note_fr $node.note }}</p>
+                          <span class="evo-card__cta">
+                            {{ cond $isFr "Voir l'aéronef" "View aircraft" }} <span class="evo-card__arrow" aria-hidden="true">→</span>
+                          </span>
                         </div>
                       </a>
                     {{ else }}
                       <div
-                        class="tree-node{{ if $node.active }} tree-node--active{{ end }}{{ if $node.has_parent }} tree-node--connected{{ end }}"
+                        class="evo-card{{ if $node.active }} evo-card--active{{ end }}"
+                        data-evo-class="{{ $colKey }}"
                         data-reveal
                       >
-                        <div class="tree-node__media">
+                        <div class="evo-card__media">
                           {{ if $node.image }}
                             {{ with resources.Get $node.image }}
-                              <img src="{{ .RelPermalink }}" alt="{{ $node.name }}" loading="lazy">
+                              <img src="{{ .RelPermalink }}" alt="{{ $node.name }}" loading="lazy" data-parallax="0.08">
                             {{ end }}
                           {{ else }}
-                            <span class="tree-node__placeholder">
-                              {{ cond $isFr "Image à venir" "Photo / Render Slot" }}
-                            </span>
+                            <div class="evo-card__blueprint-slot">
+                              <svg viewBox="0 0 64 36"><path d="M4 20 L38 14 L58 18 L38 23 Z M20 17 L28 4 L34 16"/></svg>
+                              <span>{{ cond $isFr "En développement 2026–27" "Active 2026–27 Build" }}</span>
+                            </div>
                           {{ end }}
                         </div>
-                        <div class="tree-node__body">
-                          {{ if $rowActive }}
-                            <span class="badge badge--amber" style="align-self: flex-start; margin-bottom: 0.25rem;">{{ $rowYear }}</span>
-                          {{ end }}
-                          <h4 class="tree-node__name">{{ $node.name }}</h4>
-                          <p class="tree-node__note">{{ cond $isFr $node.note_fr $node.note }}</p>
+                        <div class="evo-card__body">
+                          <div class="evo-card__meta-row">
+                            <span class="evo-card__class">{{ $colLabel }}</span>
+                            {{ if $rowActive }}
+                              <span class="badge badge--amber">{{ $rowYear }}</span>
+                            {{ end }}
+                          </div>
+                          <h3 class="evo-card__name">{{ $node.name }}</h3>
+                          <p class="evo-card__note">{{ cond $isFr $node.note_fr $node.note }}</p>
                         </div>
                       </div>
                     {{ end }}
-                  {{ else }}
-                    <div class="family-tree__slot-empty" aria-hidden="true"></div>
                   {{ end }}
                 {{ end }}
-
-                <div class="year-ruler-cell" aria-hidden="true">
-                  <span class="year-ruler__tick{{ if $rowActive }} year-ruler__tick--active{{ end }}">
-                    {{ $rowYear }}
-                  </span>
-                </div>
               </div>
             </div>
           {{ end }}
