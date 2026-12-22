@@ -13,15 +13,22 @@
     "quirky" false
   ) -}}
 
-  {{/* 2. Quick Department Jump-Nav */}}
-  <nav class="subnav-strip" aria-label="{{ cond $isFr "Départements" "Team Departments" }}">
-    <div class="container">
+  {{/* 2. Sticky Executive Department Directory Bar */}}
+  <nav class="subnav-strip" aria-label="{{ cond $isFr "Départements" "Team Departments" }}" data-subnav-spy>
+    <div class="container subnav-strip__inner">
+      <span class="subnav-strip__label">{{ cond $isFr "Départements" "Departments" }}</span>
       <ul class="subnav-strip__list">
-        <li><a class="subnav-strip__link" href="#leadership">{{ cond $isFr "Direction" "Leadership" }}</a></li>
+        <li>
+          <a class="subnav-strip__link is-active" href="#leadership" data-subnav-link="leadership">
+            <span>{{ cond $isFr "Direction" "Leadership" }}</span>
+            <span class="subnav-strip__count">{{ len .Site.Data.team.leadership }}</span>
+          </a>
+        </li>
         {{ range .Site.Data.team.subteams }}
           <li>
-            <a class="subnav-strip__link" href="#{{ .id }}">
-              {{ cond $isFr .name_fr .name }}
+            <a class="subnav-strip__link" href="#{{ .id }}" data-subnav-link="{{ .id }}">
+              <span>{{ cond $isFr .name_fr .name }}</span>
+              <span class="subnav-strip__count">{{ len .members }}</span>
             </a>
           </li>
         {{ end }}

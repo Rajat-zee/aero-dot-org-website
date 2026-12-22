@@ -356,7 +356,55 @@
   }
 
   /**
-   * 9. Lightweight GPU Parallax
+   * 9. Department Sub-Nav Scroll-Spy ([data-subnav-spy])
+   */
+  function initSubnavSpy() {
+    const nav = document.querySelector('[data-subnav-spy]');
+    if (!nav) return;
+
+    const links = Array.from(nav.querySelectorAll('[data-subnav-link]'));
+    const sections = links
+      .map((link) => document.getElementById(link.dataset.subnavLink))
+      .filter(Boolean);
+
+    if (!sections.length) return;
+
+    const setActive = (id) => {
+      links.forEach((link) => {
+        link.classList.toggle('is-active', link.dataset.subnavLink === id);
+      });
+    };
+
+    const updateActive = () => {
+      const offset = 160;
+      let currentId = sections[0].id;
+
+      sections.forEach((sec) => {
+        if (sec.getBoundingClientRect().top <= offset) {
+          currentId = sec.id;
+        }
+      });
+
+      setActive(currentId);
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          ticking = false;
+          updateActive();
+        });
+      }
+    };
+
+    updateActive();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /**
+   * 10. Lightweight GPU Parallax
    */
   function initParallax() {
     if (prefersReducedMotion) return;
@@ -406,6 +454,7 @@
     initClassSwitcher();
     initEvolutionTimeline();
     initScrollLifecycle();
+    initSubnavSpy();
     initParallax();
   });
 })();
