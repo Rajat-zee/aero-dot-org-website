@@ -1,0 +1,68 @@
+{{ define "main" }}
+  {{ $isFr := eq .Language.Lang "fr" }}
+  {{ $igURL := .Site.Params.social_links.instagram | default "https://www.instagram.com/uoaeronautics" }}
+
+  {{/* 1. Full-Bleed Parallax Hero */}}
+  {{- partial "hero.html" (dict
+    "image" "img/micro-2026-flightline.jpg"
+    "eyebrow" (cond $isFr "Nouvelles et journal" "News & Updates")
+    "title" (cond $isFr "Dernières nouvelles <span class=\"text-amber\">de l'équipe.</span>" "What we're <span class=\"text-amber\">up to.</span>")
+    "subtitle" (.Params.description | default "Test flights, build nights, competitions, and Instagram updates.")
+    "full" false
+    "quirky" true
+    "primary_cta" (dict "text" "@uoaeronautics ↗" "url" $igURL)
+  ) -}}
+
+  {{/* 2. Instagram Mirror Placeholder Band (Polar Grey — ready for non-credential IG sync) */}}
+  <section class="section section--polar">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "01 // Flux Instagram" "01 // Instagram Feed" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "En direct de <span class=\"text-garnet\">@uoaeronautics.</span>" "Latest from <span class=\"text-garnet\">@uoaeronautics.</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Emplacement réservé pour le miroir Instagram (méthode sans identifiants à configurer)." "Placeholder grid reserved for the @uoaeronautics Instagram mirror." }}
+        </p>
+      </div>
+
+      <div class="ig-grid">
+        {{ range $i := slice 1 2 3 4 }}
+          <div class="ig-slot" data-reveal data-reveal-delay="{{ mul $i 60 }}">
+            <span class="ig-slot__tag">Instagram Slot 0{{ $i }}</span>
+            <p class="ig-slot__caption">Placeholder 4:5 media slot for synced @uoaeronautics post.</p>
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* 3. Longer Team Write-Ups Grid (White band) */}}
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "02 // Articles" "02 // Field Notes & Articles" }}</span>
+        <h2 data-text-reveal>{{ cond $isFr "Récits de <span class=\"text-garnet\">vols et ateliers.</span>" "Longer <span class=\"text-garnet\">write-ups.</span>" | safeHTML }}</h2>
+      </div>
+
+      <div class="grid grid--3">
+        {{ range $i, $page := .Pages.ByDate.Reverse }}
+          <article class="card" data-glow data-reveal data-reveal-delay="{{ mul (mod $i 3) 70 }}">
+            <div class="card__body">
+              <span class="card__meta">{{ $page.Date.Format "Jan 2, 2006" }}</span>
+              <h3 style="margin: 0;"><a href="{{ $page.RelPermalink }}" style="text-decoration: none; color: inherit;">{{ $page.Title }}</a></h3>
+              <p style="margin: 0; color: var(--color-warm-grey); font-size: 0.92rem;">
+                {{ $page.Description | default $page.Summary | truncate 130 }}
+              </p>
+              <div style="margin-top: auto; padding-top: 0.5rem;">
+                <a class="spotlight-card__link" href="{{ $page.RelPermalink }}">
+                  {{ cond $isFr "Lire l'article" "Read article" }} <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}

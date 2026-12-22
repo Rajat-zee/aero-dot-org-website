@@ -1,17 +1,6 @@
 ---
-title: Sponsor Us
-description: Why and How to Sponsor our team.
-showHeader: false
+title: "Sponsor Us"
+description: "Placeholder description for sponsoring uOttawa Aeronautics."
+layout: "sponsor-us"
+hero_subtitle: "Placeholder opening explaining how every dollar and donated part goes directly into aircraft fabrication, flight testing, and competition."
 ---
-
-{{< columns count=2 >}}
-{{< column >}}
-# Sponsor Us
- 
-### Want To Support us and get some visibility in Return? *Contact Us!*
-
-We can be reached at aeronautics@uottawa.ca
-{{< /column >}}
-{{< galimg src="/img/logo-on-abstract-plane.png" >}}
-
-{{< /columns >}}

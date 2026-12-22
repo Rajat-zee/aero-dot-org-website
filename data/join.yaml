@@ -1,0 +1,77 @@
+# Structured Join Us Data (Phase 1 Placeholder Copy)
+
+apply_url: "https://forms.cloud.microsoft/r/5zeg93ke8z"
+
+facts:
+  - label: "Time Commitment"
+    label_fr: "Engagement"
+    value: "~[X] hrs / week"
+    value_fr: "~[X] h / semaine"
+    note: "Placeholder schedule: build nights on [day], flight tests on weekends."
+    note_fr: "Horaire temporaire : soirées d'atelier le [jour], essais en vol le week-end."
+  - label: "Recruiting Window"
+    label_fr: "Recrutement"
+    value: "[Sept & Jan]"
+    value_fr: "[Sept & Janv]"
+    note: "Placeholder window: open to all uOttawa undergraduate and graduate programs."
+    note_fr: "Période temporaire : ouvert à tous les programmes de l'Université d'Ottawa."
+  - label: "Experience Needed"
+    label_fr: "Expérience requise"
+    value: "None Required"
+    value_fr: "Aucune requise"
+    note: "Placeholder note: learn CAD, composites, avionics, and flight ops from senior leads."
+    note_fr: "Note temporaire : apprenez la CAO, les composites et l'avionique sur le terrain."
+
+subteams:
+  - id: "aerodynamics"
+    title: "Aerodynamics & CFD"
+    title_fr: "Aérodynamique et CFD"
+    tags: ["Airfoil Design", "Ansys Fluent", "Stability"]
+    tags_fr: ["Profils", "Ansys Fluent", "Stabilité"]
+    summary: "Placeholder summary: airfoil trade studies, wing planform sizing, and airflow simulation."
+    summary_fr: "Résumé temporaire : études de profils, dimensionnement d'ailes et simulation d'écoulement."
+  - id: "structures"
+    title: "Structures & Manufacturing"
+    title_fr: "Structures et fabrication"
+    tags: ["SOLIDWORKS", "Carbon Fibre", "CNC Foam"]
+    tags_fr: ["SOLIDWORKS", "Fibre de carbone", "Mousse CNC"]
+    summary: "Placeholder summary: airframe CAD, 3D printing, CNC hot-wire cutting, and composite layups."
+    summary_fr: "Résumé temporaire : CAO de cellule, impression 3D, découpe CNC et composites."
+  - id: "avionics"
+    title: "Avionics & Autopilot"
+    title_fr: "Avionique et pilote automatique"
+    tags: ["PCB Layout", "ArduPilot", "Telemetry"]
+    tags_fr: ["Conception PCB", "ArduPilot", "Télémétrie"]
+    summary: "Placeholder summary: power distribution, flight controller wiring, sensors, and RF links."
+    summary_fr: "Résumé temporaire : distribution électrique, câblage de contrôleur de vol et liens RF."
+  - id: "autonomy"
+    title: "Autonomy & Software"
+    title_fr: "Autonomie et logiciel"
+    tags: ["Python / C++", "Computer Vision", "Missions"]
+    tags_fr: ["Python / C++", "Vision", "Missions"]
+    summary: "Placeholder summary: autonomous payload targeting, ground station tools, and telemetry scripts."
+    summary_fr: "Résumé temporaire : largage autonome, station au sol et scripts de télémétrie."
+  - id: "business"
+    title: "Business, Media & Logistics"
+    title_fr: "Affaires, médias et logistique"
+    tags: ["Sponsorships", "Photography", "Travel Ops"]
+    tags_fr: ["Commandites", "Photographie", "Logistique"]
+    summary: "Placeholder summary: industry outreach, competition travel planning, and team media."
+    summary_fr: "Résumé temporaire : partenariats industriels, logistique de voyage et médias."
+
+steps:
+  - num: "01"
+    title: "Apply with uOttawa"
+    title_fr: "Postuler avec uOttawa"
+    summary: "Placeholder step: fill out the short uOttawa Microsoft Form and pick your subteam interests."
+    summary_fr: "Étape temporaire : remplissez le formulaire Microsoft uOttawa et choisissez vos intérêts."
+  - num: "02"
+    title: "Workshop Onboarding"
+    title_fr: "Accueil en atelier"
+    summary: "Placeholder step: attend an intro build night in STEM Complex and meet your subteam leads."
+    summary_fr: "Étape temporaire : participez à une soirée d'accueil au complexe STEM."
+  - num: "03"
+    title: "Design, Build & Fly"
+    title_fr: "Concevoir, fabriquer, voler"
+    summary: "Placeholder step: jump straight into active CAD, fabrication, or flight-test tasks."
+    summary_fr: "Étape temporaire : contribuez directement à la CAO, fabrication ou aux essais en vol."

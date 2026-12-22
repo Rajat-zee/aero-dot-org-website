@@ -1,0 +1,100 @@
+{{ define "main" }}
+  {{ $isFr := eq .Language.Lang "fr" }}
+  {{ $joinURL := cond $isFr ("/rejoignez-nous/" | relLangURL) ("/join/" | relLangURL) }}
+  {{ $sponsorUsURL := cond $isFr ("/commanditez-nous/" | relLangURL) ("/sponsor-us/" | relLangURL) }}
+
+  {{/* 1. Full-Bleed Parallax Hero (Neutral dark scrim, zero red tint) */}}
+  {{- partial "hero.html" (dict
+    "image" "img/wide-workshop.jpg"
+    "eyebrow" (cond $isFr "Nous contacter" "Get in Touch")
+    "title" (cond $isFr "Restons en <span class=\"text-amber\">contact.</span>" "Let's <span class=\"text-amber\">connect.</span>")
+    "subtitle" (.Params.hero_subtitle | default "Placeholder intro for sponsorship inquiries, media requests, and general questions—we reply within [X] days.")
+    "full" false
+    "quirky" true
+    "primary_cta" (dict "text" .Site.Params.email "url" (printf "mailto:%s" .Site.Params.email))
+  ) -}}
+
+  {{/* 2. Direct Channels & Campus Workshop Split (White band) */}}
+  <section class="section">
+    <div class="container split-block">
+      <div class="contact-stack">
+        <div class="section-header" style="margin-bottom: 1rem;" data-reveal>
+          <span class="eyebrow">{{ cond $isFr "01 // Coordonnées" "01 // Direct Channels" }}</span>
+          <h2 data-text-reveal>
+            {{ cond $isFr "Où nous <span class=\"text-garnet\">trouver.</span>" "Reach the <span class=\"text-garnet\">team.</span>" | safeHTML }}
+          </h2>
+        </div>
+
+        {{ with .Site.Params.email }}
+          <div class="contact-card" data-glow data-reveal>
+            <span class="contact-card__label">{{ cond $isFr "Courriel" "Email" }}</span>
+            <p class="contact-card__value"><a href="mailto:{{ . }}">{{ . }}</a></p>
+            <p class="contact-card__note">{{ cond $isFr "Réponse temporaire : sous [X] jours ouvrables." "Placeholder note: we typically reply within [X] business days." }}</p>
+          </div>
+        {{ end }}
+
+        <div class="contact-card" data-glow data-reveal data-reveal-delay="75">
+          <span class="contact-card__label">{{ cond $isFr "Atelier" "Workshop" }}</span>
+          <p class="contact-card__value">STEM Complex · John McEntyre Team Space</p>
+          <p class="contact-card__note">{{ .Site.Params.address | default "150 Louis-Pasteur Private, Ottawa, ON" }}</p>
+        </div>
+
+        <div class="contact-card" data-glow data-reveal data-reveal-delay="150">
+          <span class="contact-card__label">{{ cond $isFr "Réseaux sociaux" "Follow Us" }}</span>
+          <div class="btn-group" style="margin-top: 0.35rem;">
+            {{ with .Site.Params.social_links.instagram }}
+              <a href="{{ . }}" target="_blank" rel="noopener" class="btn btn--outline btn--sm">Instagram @uoaeronautics</a>
+            {{ end }}
+            {{ with .Site.Params.social_links.linkedin }}
+              <a href="{{ . }}" target="_blank" rel="noopener" class="btn btn--outline btn--sm">LinkedIn</a>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+
+      <div class="media-frame" data-reveal data-reveal-delay="120">
+        {{ with resources.Get "img/STEM-at-night.jpg" }}
+          <img src="{{ .RelPermalink }}" alt="{{ cond $isFr "Complexe STEM à l'Université d'Ottawa" "STEM Complex at the University of Ottawa" }}" loading="lazy">
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* 3. Inquiry Routing Cards (Charcoal band) */}}
+  <section class="section section--charcoal">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "02 // Orientation" "02 // Quick Routing" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Vous cherchez quelque chose de <span class=\"text-amber\">précis ?</span>" "Looking for something <span class=\"text-amber\">specific?</span>" | safeHTML }}
+        </h2>
+      </div>
+
+      <div class="grid grid--3">
+        <article class="route-card" data-reveal>
+          <h3>{{ cond $isFr "Recrutement étudiant" "Student Recruiting" }}</h3>
+          <p>{{ cond $isFr "Espace réservé pour les étudiants souhaitant rejoindre l'une de nos sous-équipes." "Placeholder note for uOttawa students looking to join a subteam." }}</p>
+          <div>
+            <a href="{{ $joinURL }}" class="btn btn--outline-light btn--sm">{{ cond $isFr "Page Rejoindre" "Go to Join" }}</a>
+          </div>
+        </article>
+
+        <article class="route-card" data-reveal data-reveal-delay="75">
+          <h3>{{ cond $isFr "Commandites industrielles" "Industry Sponsorship" }}</h3>
+          <p>{{ cond $isFr "Espace réservé pour les partenaires souhaitant soutenir notre prochaine saison." "Placeholder note for companies interested in funding or material donations." }}</p>
+          <div>
+            <a href="{{ $sponsorUsURL }}" class="btn btn--outline-light btn--sm">{{ cond $isFr "Commanditez-nous" "Sponsor Us" }}</a>
+          </div>
+        </article>
+
+        <article class="route-card" data-reveal data-reveal-delay="150">
+          <h3>{{ cond $isFr "Médias et questions" "Media & General" }}</h3>
+          <p>{{ cond $isFr "Espace réservé pour les demandes presse, visites d'atelier ou collaborations." "Placeholder note for press inquiries, campus events, or general questions." }}</p>
+          <div>
+            <a href="mailto:{{ .Site.Params.email }}" class="btn btn--primary btn--sm">{{ cond $isFr "Envoyer un courriel" "Email Us" }}</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+{{ end }}

@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <article class="post-single">
+    <div class="container container--narrow">
+      <header class="post-single__header">
+        <a href="{{ "/blog/" | relLangURL }}" style="font-size: 0.88rem;">← Back to News</a>
+        <h1 style="margin-top: 1rem; margin-bottom: 0;">{{ .Title }}</h1>
+        <div class="post-single__meta">
+          <span>{{ .Date.Format "January 2, 2006" }}</span>
+          <span>{{ .ReadingTime }} min read</span>
+        </div>
+      </header>
+
+      <div class="content">
+        {{ .Content }}
+      </div>
+    </div>
+  </article>
+{{ end }}

@@ -1,17 +1,6 @@
 ---
-title: Commanditez-nous
-description: Pourquoi et comment commanditer notre équipe.
-showHeader: false
+title: "Commanditez-nous"
+description: "Description temporaire pour commanditer uOttawa Aeronautics."
+layout: "sponsor-us"
+hero_subtitle: "Texte temporaire expliquant comment chaque contribution finance la fabrication, les essais en vol et les compétitions."
 ---
-
-{{< columns count=2 >}}
-{{< column >}}
-# Commanditez-nous
- 
-### Vous souhaitez nous soutenir et bénéficier en retour d'une certaine visibilité ? *Contactez-nous !*
-
-Vous pouvez nous contacter à l'adresse suivante: aeronautics@uottawa.ca
-{{< /column >}}
-{{< galimg src="/img/logo-on-abstract-plane.png" >}}
-
-{{< /columns >}}

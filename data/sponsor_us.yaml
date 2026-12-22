@@ -1,0 +1,64 @@
+# Structured Sponsor Us Data (Phase 1 Placeholder Values)
+
+benefits:
+  - "Your logo featured on our competition aircraft, team shirts, banner, and website"
+  - "Recognition on Instagram and LinkedIn before, during, and after the season"
+  - "Access to our engineering members' resume book and on-campus presentation opportunities"
+  - "Invitations to design reviews, workshop tours, and weekend flight tests"
+  - "Real-world aerospace validation of your hardware, materials, or software"
+
+benefits_fr:
+  - "Votre logo sur nos aéronefs, chandails d'équipe, bannières et site web"
+  - "Visibilité sur Instagram et LinkedIn avant, pendant et après la saison"
+  - "Accès au cahier de CV de nos membres et présentations devant l'équipe"
+  - "Invitations aux revues de conception, visites d'atelier et essais en vol"
+  - "Validation aérospatiale concrète de vos produits, matériaux ou logiciels"
+
+tiers:
+  - name: "Bronze"
+    amount: "$[500]+"
+  - name: "Silver"
+    name_fr: "Argent"
+    amount: "$[1,000]+"
+  - name: "Gold"
+    name_fr: "Or"
+    amount: "$[2,500]+"
+  - name: "Platinum"
+    name_fr: "Platine"
+    amount: "$[5,000]+"
+    featured: true
+
+tier_rows:
+  - benefit: "Logo on website & competition banner"
+    benefit_fr: "Logo sur le site web et la bannière"
+    values: ["Small", "Medium", "Large", "Premier"]
+  - benefit: "Logo on competition aircraft"
+    benefit_fr: "Logo sur les aéronefs de compétition"
+    values: ["—", "✓", "✓", "Priority"]
+  - benefit: "Social media feature posts"
+    benefit_fr: "Publications dédiées sur les réseaux"
+    values: ["Group", "1 Post", "2 Posts", "Dedicated"]
+  - benefit: "Team resume book & recruiting access"
+    benefit_fr: "Cahier de CV et accès recrutement"
+    values: ["—", "✓", "✓", "✓"]
+  - benefit: "Design review & flight-test invitations"
+    benefit_fr: "Invitations aux essais et revues"
+    values: ["✓", "✓", "✓", "VIP"]
+
+budget_total: "~$[XX]K"
+budget_items:
+  - label: "Materials, Composites & Airframes"
+    label_fr: "Matériaux, composites et cellules"
+    percent: 48
+    note: "Placeholder note: carbon fibre, EPS foam, motors, batteries, and hardware."
+    note_fr: "Note temporaire : fibre de carbone, mousse EPS, moteurs et batteries."
+  - label: "Competition Travel & Logistics"
+    label_fr: "Voyages et logistique de compétition"
+    percent: 32
+    note: "Placeholder note: aircraft crating, student travel, and competition registration."
+    note_fr: "Note temporaire : transport des avions, déplacements et inscriptions."
+  - label: "Avionics, Tools & Flight Testing"
+    label_fr: "Avionique, outils et essais en vol"
+    percent: 20
+    note: "Placeholder note: telemetry radios, CNC tooling, sensors, and test-field gear."
+    note_fr: "Note temporaire : télémétrie, outillage CNC, capteurs et équipement d'essai."

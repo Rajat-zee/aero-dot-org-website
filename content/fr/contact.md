@@ -1,6 +1,6 @@
 ---
-title:  Nous contacter 
-description: Comment nous contacter
+title: "Nous contacter"
+description: "Description temporaire pour contacter uOttawa Aeronautics."
+layout: "contact"
+hero_subtitle: "Texte temporaire pour les demandes de commandite, médias ou questions générales."
 ---
-
-### La meilleure façon de nous contacter est par e-mail à l'adresse suivante: aeronautics@uottawa.ca

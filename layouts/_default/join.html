@@ -1,0 +1,175 @@
+{{ define "main" }}
+  {{ $isFr := eq .Language.Lang "fr" }}
+  {{ $applyURL := .Site.Data.join.apply_url }}
+
+  {{/* 1. Full-Bleed Parallax Hero (Neutral dark scrim, zero red tint) */}}
+  {{- partial "hero.html" (dict
+    "image" "img/adv-2026-holding-da-plane.jpg"
+    "eyebrow" (cond $isFr "Recrutement 2026–2027" "Recruiting 2026–27")
+    "title" (cond $isFr "Construisez des avions <span class=\"text-amber\">avec nous.</span>" "Build aircraft <span class=\"text-amber\">with us.</span>")
+    "subtitle" (.Params.hero_subtitle | default "Placeholder intro inviting uOttawa students from any program to design, build, and fly competition aircraft—no prior experience required.")
+    "full" false
+    "quirky" true
+    "primary_cta" (dict "text" (cond $isFr "Postuler avec uOttawa ↗" "Apply with uOttawa ↗") "url" $applyURL)
+    "ghost_cta" (dict "text" (cond $isFr "Voir les sous-équipes" "Explore Subteams") "url" "#subteams")
+  ) -}}
+
+  {{/* 2. Quick Facts Strip (Charcoal band) */}}
+  <section class="facts-strip" aria-label="{{ cond $isFr "Informations clés" "Key Recruiting Facts" }}">
+    <div class="container">
+      <div class="facts-strip__grid">
+        {{ range $i, $fact := .Site.Data.join.facts }}
+          <div class="facts-strip__item" data-reveal data-reveal-delay="{{ mul $i 75 }}">
+            <span class="facts-strip__label">{{ cond $isFr $fact.label_fr $fact.label }}</span>
+            <span class="facts-strip__value">{{ cond $isFr $fact.value_fr $fact.value }}</span>
+            <p class="facts-strip__note">{{ cond $isFr $fact.note_fr $fact.note }}</p>
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* 3. 01 // Where You Fit In — Switchable Subsystem Graphic (White band) */}}
+  <section id="subteams" class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "01 // Sous-équipes" "01 // Where You Fit In" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Ce que vous pouvez <span class=\"text-garnet\">concevoir.</span>" "What you could <span class=\"text-garnet\">work on.</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Sélectionnez une sous-équipe pour explorer son rôle sur l'aéronef et les compétences développées." "Select a subteam to highlight its subsystem on the aircraft blueprint and see what you'll build." }}
+        </p>
+      </div>
+
+      <div class="class-showcase" data-class-switcher data-reveal>
+        {{/* Unified Aircraft Subsystem Blueprint SVG */}}
+        <div class="class-showcase__stage" data-blueprint data-active-class="aerodynamics">
+          <div class="class-showcase__hud-label">
+            <span>{{ cond $isFr "SOUS-SYSTÈMES // AÉRONEF" "SUBSYSTEM ARCHITECTURE // AIRCRAFT" }}</span>
+            <span>{{ cond $isFr "INTERACTIF" "INTERACTIVE" }}</span>
+          </div>
+
+          <svg class="class-showcase__svg" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ cond $isFr "Schéma interactif des sous-équipes" "Interactive aircraft subteams blueprint" }}">
+            {{/* Centerline axis */}}
+            <line x1="36" y1="180" x2="604" y2="180" stroke="#ACA39A" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="4 4"/>
+
+            {{/* 1. STRUCTURES: Fuselage & wing internal spar/rib frame */}}
+            <g class="class-showcase__layer class-showcase__layer--structures">
+              <path class="class-showcase__path" d="M130 180 L215 156 L435 162 L525 180 L435 198 L215 204 Z" stroke-width="2" fill="none"/>
+              <path class="class-showcase__path" d="M250 58 L335 58 L355 162 L235 162 Z" stroke-width="2" fill="none"/>
+              <path class="class-showcase__path" d="M250 302 L335 302 L355 198 L235 198 Z" stroke-width="2" fill="none"/>
+              <line class="class-showcase__path" x1="285" y1="62" x2="285" y2="298" stroke-width="2"/>
+              <text class="class-showcase__tag" x="235" y="46" font-size="11" font-weight="700" font-family="Work Sans, sans-serif" letter-spacing="1.2">STRUCTURES &amp; COMPOSITES</text>
+            </g>
+
+            {{/* 2. AERODYNAMICS: Airflow streamlines over wing planform */}}
+            <g class="class-showcase__layer class-showcase__layer--aerodynamics">
+              <path class="class-showcase__path" d="M80 92 Q 240 68 480 98" stroke-width="2" fill="none"/>
+              <path class="class-showcase__path" d="M70 124 Q 250 100 500 128" stroke-width="2" fill="none"/>
+              <path class="class-showcase__path" d="M70 236 Q 250 260 500 232" stroke-width="2" fill="none"/>
+              <path class="class-showcase__path" d="M80 268 Q 240 292 480 262" stroke-width="2" fill="none"/>
+              <text class="class-showcase__tag" x="408" y="84" font-size="11" font-weight="700" font-family="Work Sans, sans-serif" letter-spacing="1.2">AERO &amp; CFD FLOW</text>
+            </g>
+
+            {{/* 3. AVIONICS: Flight controller, power bus & telemetry link */}}
+            <g class="class-showcase__layer class-showcase__layer--avionics">
+              <rect class="class-showcase__path" x="258" y="164" width="54" height="32" rx="4" stroke-width="2" fill="none"/>
+              <circle class="class-showcase__craft" cx="285" cy="180" r="5"/>
+              <line class="class-showcase__path" x1="312" y1="180" x2="410" y2="180" stroke-width="2"/>
+              <circle class="class-showcase__tag" cx="416" cy="180" r="4"/>
+              <text class="class-showcase__tag" x="235" y="222" font-size="11" font-weight="700" font-family="Work Sans, sans-serif" letter-spacing="1.2">AVIONICS &amp; TELEMETRY</text>
+            </g>
+
+            {{/* 4. AUTONOMY: Forward vision sensor & mission waypoint cone */}}
+            <g class="class-showcase__layer class-showcase__layer--autonomy">
+              <path class="class-showcase__path" d="M525 180 L602 128 L602 232 Z" stroke-width="2" fill="none"/>
+              <circle class="class-showcase__craft" cx="525" cy="180" r="6"/>
+              <circle class="class-showcase__path" cx="578" cy="180" r="14" stroke-width="1.5" fill="none"/>
+              <text class="class-showcase__tag" x="458" y="118" font-size="11" font-weight="700" font-family="Work Sans, sans-serif" letter-spacing="1.2">AUTONOMY &amp; VISION</text>
+            </g>
+
+            {{/* 5. BUSINESS: Operations ring, sponsorship livery & logistics */}}
+            <g class="class-showcase__layer class-showcase__layer--business">
+              <rect class="class-showcase__path" x="36" y="34" width="568" height="292" rx="14" stroke-width="1.75" fill="none"/>
+              <circle class="class-showcase__craft" cx="155" cy="180" r="5"/>
+              <text class="class-showcase__tag" x="52" y="312" font-size="11" font-weight="700" font-family="Work Sans, sans-serif" letter-spacing="1.2">SPONSORSHIP · MEDIA · LOGISTICS</text>
+            </g>
+          </svg>
+        </div>
+
+        {{/* Subteam Tab Switcher & Readout Panel */}}
+        <div>
+          <div class="class-showcase__tabs" role="tablist" aria-label="{{ cond $isFr "Sous-équipes" "Subteams" }}">
+            {{ range $i, $team := .Site.Data.join.subteams }}
+              <button
+                type="button"
+                role="tab"
+                class="class-showcase__tab{{ if eq $i 0 }} is-active{{ end }}"
+                aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
+                data-class-tab="{{ $team.id }}"
+              >
+                {{ cond $isFr $team.title_fr $team.title }}
+              </button>
+            {{ end }}
+          </div>
+
+          {{ range $i, $team := .Site.Data.join.subteams }}
+            <div
+              class="class-showcase__panel{{ if eq $i 0 }} is-active{{ end }}"
+              role="tabpanel"
+              data-class-panel="{{ $team.id }}"
+              {{ if ne $i 0 }}hidden{{ end }}
+            >
+              <span class="badge badge--amber">{{ cond $isFr "Sous-équipe" "Subteam" }}</span>
+              <h3 style="margin-top: 0.85rem;">{{ cond $isFr $team.title_fr $team.title }}</h3>
+
+              <ul class="role-card__tags" style="margin-block: 1rem;">
+                {{ $tags := cond $isFr $team.tags_fr $team.tags }}
+                {{ range $tags }}
+                  <li>{{ . }}</li>
+                {{ end }}
+              </ul>
+
+              <p style="margin: 0; color: var(--color-charcoal); font-size: 0.98rem;">
+                {{ cond $isFr $team.summary_fr $team.summary }}
+              </p>
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* 4. 3-Step Onboarding & Application CTA (Polar Grey band) */}}
+  <section class="section section--polar">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "02 // Processus" "02 // How to Join" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Trois étapes pour <span class=\"text-garnet\">décoller.</span>" "Three steps to <span class=\"text-garnet\">get started.</span>" | safeHTML }}
+        </h2>
+      </div>
+
+      <div class="grid grid--3">
+        {{ range $i, $step := .Site.Data.join.steps }}
+          <article class="card" data-glow data-reveal data-reveal-delay="{{ mul $i 80 }}">
+            <div class="card__body">
+              <span class="badge badge--amber" style="align-self: flex-start;">{{ $step.num }}</span>
+              <h3 style="margin: 0.25rem 0 0;">{{ cond $isFr $step.title_fr $step.title }}</h3>
+              <p style="margin: 0; color: var(--color-warm-grey);">
+                {{ cond $isFr $step.summary_fr $step.summary }}
+              </p>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+
+      <div class="btn-group" style="justify-content: center; margin-top: 2.5rem;" data-reveal>
+        <a href="{{ $applyURL }}" target="_blank" rel="noopener" class="btn btn--primary">
+          {{ cond $isFr "Postuler avec votre compte uOttawa ↗" "Apply with your uOttawa account ↗" }}
+        </a>
+      </div>
+    </div>
+  </section>
+{{ end }}

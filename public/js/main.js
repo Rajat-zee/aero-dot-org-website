@@ -404,7 +404,37 @@
   }
 
   /**
-   * 10. Lightweight GPU Parallax
+   * 10. Animated Budget Breakdown Bars ([data-budget-bar])
+   */
+  function initBudgetBars() {
+    const bars = document.querySelectorAll('[data-budget-bar]');
+    if (!bars.length) return;
+
+    const fillBar = (el) => {
+      el.style.setProperty('--bar-width', `${el.dataset.budgetBar || 0}%`);
+    };
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      bars.forEach(fillBar);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          fillBar(entry.target);
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    bars.forEach((el) => observer.observe(el));
+  }
+
+  /**
+   * 11. Lightweight GPU Parallax
    */
   function initParallax() {
     if (prefersReducedMotion) return;
@@ -455,6 +485,7 @@
     initEvolutionTimeline();
     initScrollLifecycle();
     initSubnavSpy();
+    initBudgetBars();
     initParallax();
   });
 })();

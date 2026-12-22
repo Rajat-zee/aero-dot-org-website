@@ -1,0 +1,139 @@
+{{ define "main" }}
+  {{ $isFr := eq .Language.Lang "fr" }}
+  {{ $email := .Site.Params.email | default "aeronautics@uottawa.ca" }}
+
+  {{/* 1. Full-Bleed Parallax Hero (Neutral dark scrim, zero red tint) */}}
+  {{- partial "hero.html" (dict
+    "image" "img/micro-2026-award.jpg"
+    "eyebrow" (cond $isFr "Partenariat 2026–2027" "Sponsorship 2026–27")
+    "title" (cond $isFr "Associez votre nom à la relève en <span class=\"text-amber\">aérospatiale.</span>" "Put your name on the next generation of <span class=\"text-amber\">aerospace engineers.</span>")
+    "subtitle" (.Params.hero_subtitle | default "Placeholder intro explaining how every dollar and donated part goes straight into aircraft fabrication, flight testing, and competition travel.")
+    "full" false
+    "quirky" true
+    "primary_cta" (dict "text" (cond $isFr "Voir les niveaux" "View Sponsorship Tiers") "url" "#tiers")
+    "ghost_cta" (dict "text" $email "url" (printf "mailto:%s" $email))
+  ) -}}
+
+  {{/* 2. 01 // What You Get Split (White band) */}}
+  <section class="section">
+    <div class="container split-block">
+      <div data-reveal>
+        <span class="eyebrow">{{ cond $isFr "01 // Avantages" "01 // What You Get" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Visibilité et <span class=\"text-garnet\">impact réel.</span>" "Visibility paired with <span class=\"text-garnet\">real engineering.</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Espace réservé pour expliquer comment nos partenaires soutiennent la conception et la compétition." "Placeholder summary highlighting how cash and in-kind sponsorships power every aircraft season." }}
+        </p>
+
+        <ul class="benefits-list">
+          {{ $benefits := cond $isFr .Site.Data.sponsor_us.benefits_fr .Site.Data.sponsor_us.benefits }}
+          {{ range $benefits }}
+            <li><span>{{ . }}</span></li>
+          {{ end }}
+        </ul>
+      </div>
+
+      <div class="media-frame" data-reveal data-reveal-delay="120">
+        {{ with resources.Get "img/adv-2026-render-front.png" }}
+          <img src="{{ .RelPermalink }}" alt="{{ cond $isFr "Rendu temporaire d'aéronef" "Placeholder aircraft render" }}" loading="lazy">
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* 3. 02 // Sponsorship Tier Matrix (Polar Grey band) */}}
+  <section id="tiers" class="section section--polar">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "02 // Niveaux" "02 // Sponsorship Tiers" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Niveaux de <span class=\"text-garnet\">commandite.</span>" "Compare <span class=\"text-garnet\">partnership tiers.</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Tableau temporaire présentant les niveaux Bronze à Platine (contributions financières et en nature)." "Placeholder tier matrix—both cash and in-kind hardware/software contributions count toward tiers." }}
+        </p>
+      </div>
+
+      <div class="tier-table-wrap" data-reveal>
+        <table class="tier-table">
+          <thead>
+            <tr>
+              <th>{{ cond $isFr "Avantage" "Benefit" }}</th>
+              {{ range .Site.Data.sponsor_us.tiers }}
+                <th class="{{ if .featured }}is-featured{{ end }}">
+                  <span class="tier-table__tier-name">{{ cond $isFr (.name_fr | default .name) .name }}</span>
+                  <span class="tier-table__tier-price">{{ .amount }}</span>
+                </th>
+              {{ end }}
+            </tr>
+          </thead>
+          <tbody>
+            {{ range .Site.Data.sponsor_us.tier_rows }}
+              <tr>
+                <td>{{ cond $isFr .benefit_fr .benefit }}</td>
+                {{ range .values }}
+                  <td>{{ . }}</td>
+                {{ end }}
+              </tr>
+            {{ end }}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {{/* 4. 03 // Where the Money Goes — Animated Budget Breakdown (Charcoal band) */}}
+  <section class="section section--charcoal">
+    <div class="container budget-layout">
+      <div data-reveal>
+        <span class="eyebrow">{{ cond $isFr "03 // Budget annuel" "03 // Where the Money Goes" }}</span>
+        <span class="budget-layout__total">{{ .Site.Data.sponsor_us.budget_total }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Chaque dollar va dans <span class=\"text-amber\">l'avion.</span>" "Transparent <span class=\"text-amber\">annual budget.</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Répartition temporaire du budget annuel entre matériaux, déplacements en compétition et essais." "Placeholder budget overview showing how sponsor funding is allocated across build materials, travel, and testing." }}
+        </p>
+      </div>
+
+      <div class="budget-bars">
+        {{ range $i, $item := .Site.Data.sponsor_us.budget_items }}
+          <div class="budget-bar" data-reveal data-reveal-delay="{{ mul $i 80 }}">
+            <div class="budget-bar__head">
+              <span class="budget-bar__label">{{ cond $isFr $item.label_fr $item.label }}</span>
+              <span class="budget-bar__pct">{{ $item.percent }}%</span>
+            </div>
+            <div class="budget-bar__track">
+              <div class="budget-bar__fill" data-budget-bar="{{ $item.percent }}"></div>
+            </div>
+            <p class="budget-bar__note">{{ cond $isFr $item.note_fr $item.note }}</p>
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  {{/* 5. Closing Package & Email CTA (White band) */}}
+  <section class="section">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Dossier et contact" "Sponsorship Package" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Prêt à <span class=\"text-garnet\">collaborer ?</span>" "Ready to <span class=\"text-garnet\">get on board?</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Texte temporaire pour télécharger le dossier PDF ou contacter l'équipe par courriel." "Placeholder CTA to download our sponsorship package PDF (coming soon) or email our partnerships team." }}
+        </p>
+        <div class="btn-group" style="justify-content: center; margin-top: 1.75rem;">
+          <a href="mailto:{{ $email }}?subject=Sponsorship%20Package%20Request" class="btn btn--primary">
+            {{ cond $isFr "Demander le dossier PDF" "Request Package (PDF)" }}
+          </a>
+          <a href="mailto:{{ $email }}" class="btn btn--outline">
+            {{ $email }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+{{ end }}

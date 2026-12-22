@@ -1,6 +1,6 @@
 ---
-title: Contact Us
-description: How to get in touch
+title: "Contact Us"
+description: "Placeholder description for contacting uOttawa Aeronautics."
+layout: "contact"
+hero_subtitle: "Placeholder intro for sponsorship, media, and general inquiries—reach us by email or visit us in STEM Complex."
 ---
-
-### The Best Way To Contact Us Is By Email at aeronautics@uottawa.ca
