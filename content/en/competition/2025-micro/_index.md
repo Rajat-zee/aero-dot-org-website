@@ -1,6 +1,19 @@
 ---
-title: Micro Class - 2025
-description: Overview of 2025 micro class aircraft design
+title: "UOAN-M25 — Micro Class"
+description: "Placeholder overview for the 2025 SAE Aero Design Micro Class aircraft."
+layout: "aircraft"
+class: "Micro Class"
+year: "2025"
+hero_image: "img/micro-on-the-concrete.jpg"
+specs:
+  - label: "Wingspan"
+    value: "1.0 m"
+  - label: "Length"
+    value: "1.2 m"
+  - label: "Empty Weight"
+    value: "1.3 kg"
+  - label: "Airframe"
+    value: "CNC EPS + Carbon"
 ---
 
 {{< columns count=2 >}}

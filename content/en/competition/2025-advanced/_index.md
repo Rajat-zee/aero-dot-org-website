@@ -1,6 +1,19 @@
 ---
-title: Advanced Class - 2025
-description: Overview of 2025 micro class aircraft design
+title: "Longshot — Advanced Class"
+description: "Placeholder overview for the 2025 SAE Aero Design Advanced Class aircraft."
+layout: "aircraft"
+class: "Advanced Class"
+year: "2025"
+hero_image: "img/adv-gala.jpg"
+specs:
+  - label: "Configuration"
+    value: "VTOL Hybrid"
+  - label: "Flight Mode"
+    value: "Autonomous"
+  - label: "Season"
+    value: "2025"
+  - label: "Location"
+    value: "Fort Worth, TX"
 ---
 
 {{< columns count=2 >}}

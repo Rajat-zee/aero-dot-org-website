@@ -1,6 +1,19 @@
 ---
-title: Advanced Class - 2026
-description: Overview of 2025 micro class aircraft design
+title: "Starling — Advanced Class"
+description: "Placeholder overview for the 2026 SAE Aero Design Advanced Class VTOL aircraft."
+layout: "aircraft"
+class: "Advanced Class"
+year: "2026"
+hero_image: "img/adv-2026-render-front.png"
+specs:
+  - label: "Configuration"
+    value: "VTOL Tilt-Rotor"
+  - label: "Flight Mode"
+    value: "Autonomous"
+  - label: "Max Rotors"
+    value: "3 Rotors"
+  - label: "Season"
+    value: "2026"
 ---
 
 {{< columns count=2 >}}

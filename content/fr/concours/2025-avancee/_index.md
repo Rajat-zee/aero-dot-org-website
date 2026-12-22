@@ -1,6 +1,19 @@
 ---
-title : Classe avancée - 2025
-description : Présentation du modèle d'avion de conception de drone autonome en vol VTOL et conventionnel pour la livraison et capture de charge utile en 2025, développé par l'Université d'Ottawa dans le cadre de la Classe avancée SAE.
+title: "Longshot — Classe Avancée"
+description: "Aperçu temporaire de l'avion de classe Avancée 2025."
+layout: "aircraft"
+class: "Classe Avancée"
+year: "2025"
+hero_image: "img/adv-gala.jpg"
+specs:
+  - label: "Configuration"
+    value: "Hybride VTOL"
+  - label: "Mode de vol"
+    value: "Autonome"
+  - label: "Saison"
+    value: "2025"
+  - label: "Lieu"
+    value: "Fort Worth, TX"
 ---
 
 {{< columns count=2 >}}

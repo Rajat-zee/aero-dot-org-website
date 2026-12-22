@@ -1,6 +1,19 @@
 ---
-title: Micro Class - 2026
-description: Overview of 2026 micro class aircraft design
+title: "SG32C — Micro Class"
+description: "Placeholder overview for the 2026 SAE Aero Design Micro Class aircraft."
+layout: "aircraft"
+class: "Micro Class"
+year: "2026"
+hero_image: "img/micro-2026-sitting-on-snow.jpg"
+specs:
+  - label: "Result"
+    value: "6th Overall"
+  - label: "Presentation"
+    value: "3rd Place"
+  - label: "Configuration"
+    value: "Twin-Boom"
+  - label: "Power Limit"
+    value: "500 W"
 ---
 
 {{< columns count=2 >}}

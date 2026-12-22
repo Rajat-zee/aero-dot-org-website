@@ -1,36 +1,14 @@
-
-<div class="gallery" >
-
-<script type="text/javascript">
-    window.addEventListener('load', function() {
-      baguetteBox.run('.gallery');
-    });
-</script>
-
-{{ $caption := replaceRE `\.[^.]+$` "" (.Get "caption" )}}
-
+{{ $caption := replaceRE `\.[^.]+$` "" (.Get "caption" | default "") }}
 {{ $src := resources.GetMatch (.Get "src") }}
-{{ $thumb := $src.Resize "x600 q50 webp" }}
-{{ $large := $src.Resize "x1024 q85 webp" }}
-
-    
-    <a
-      href="{{ $large.Permalink }}"
-      data-caption="{{ $caption | html }}"
-      class=""
-      
-    >
-      <img
-        src="{{ $thumb.Permalink }}"
-        alt="{{ $caption | html }}"
-        style="border-radius: 5px; width: 100%;"
-        
-      />
+{{ if $src }}
+  {{ $thumb := $src.Resize "900x q82 webp" }}
+  {{ $large := $src.Resize "1400x q88 webp" }}
+  <figure class="galimg">
+    <a href="{{ $large.RelPermalink }}" data-caption="{{ $caption | html }}">
+      <img src="{{ $thumb.RelPermalink }}" alt="{{ $caption | html }}" loading="lazy">
     </a>
-    <small><i>{{ $caption | html }}</i></small> 
-    
-
-
-
-</div>
-
+    {{ with $caption }}
+      <figcaption class="galimg__caption">{{ . }}</figcaption>
+    {{ end }}
+  </figure>
+{{ end }}

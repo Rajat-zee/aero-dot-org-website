@@ -1,7 +1,20 @@
 
 ---
-title: Micro Class - 2025
-description : Aperçu de la conception de l'avion micro classique de 2025
+title: "UOAN-M25 — Classe Micro"
+description: "Aperçu temporaire de l'avion de classe Micro 2025."
+layout: "aircraft"
+class: "Classe Micro"
+year: "2025"
+hero_image: "img/micro-on-the-concrete.jpg"
+specs:
+  - label: "Envergure"
+    value: "1.0 m"
+  - label: "Longueur"
+    value: "1.2 m"
+  - label: "Poids à vide"
+    value: "1.3 kg"
+  - label: "Structure"
+    value: "EPS CNC + Carbone"
 ---
 
 {{< columns count=2 >}}

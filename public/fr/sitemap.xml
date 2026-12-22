@@ -14,13 +14,11 @@
                 href="http://localhost:1313/fr/categories/"
                 />
   </url><url>
-    <loc>http://localhost:1313/fr/concours/2025-avancee/</loc>
-  </url><url>
     <loc>http://localhost:1313/fr/commanditez-nous/</loc>
   </url><url>
     <loc>http://localhost:1313/fr/concours/</loc>
   </url><url>
-    <loc>http://localhost:1313/fr/concours/2025-micro/</loc>
+    <loc>http://localhost:1313/fr/concours/2025-avancee/</loc>
   </url><url>
     <loc>http://localhost:1313/fr/commanditaires/</loc>
   </url><url>
@@ -75,5 +73,7 @@
                 hreflang="fr"
                 href="http://localhost:1313/fr/"
                 />
+  </url><url>
+    <loc>http://localhost:1313/fr/concours/2025-micro/</loc>
   </url>
 </urlset>

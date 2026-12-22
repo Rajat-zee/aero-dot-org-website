@@ -1,5 +1,5 @@
 {{/* Determine whether the current page opens with a full-bleed hero */}}
-{{ $hasHero := or .IsHome (eq .Layout "sponsors") (eq .Layout "team") (eq .Layout "competition") (eq .Layout "mission") (eq .Layout "join") (eq .Layout "contact") (eq .Layout "sponsor-us") (and (eq .Section "blog") (eq .Kind "section")) (eq .Params.hero true) }}
+{{ $hasHero := or .IsHome (eq .Layout "sponsors") (eq .Layout "team") (eq .Layout "competition") (eq .Layout "mission") (eq .Layout "join") (eq .Layout "contact") (eq .Layout "sponsor-us") (eq .Layout "aircraft") (and (eq .Section "blog") (eq .Kind "section")) (eq .Params.hero true) }}
 <header class="site-header{{ if $hasHero }} site-header--overlay{{ end }}" data-header>
   <div class="container site-header__inner">
 

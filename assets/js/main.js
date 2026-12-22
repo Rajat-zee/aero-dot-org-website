@@ -52,8 +52,18 @@
 
   /**
    * 2. Scroll-Triggered Reveal & Headline Clip-Reveal Animations
+   * Also enhances .content blocks (.columns, h2, .photo-gallery__item) automatically.
    */
   function initReveals() {
+    document.querySelectorAll('.content > .columns, .content > h2, .photo-gallery__item').forEach((el) => {
+      if (!el.hasAttribute('data-reveal')) {
+        el.setAttribute('data-reveal', '');
+      }
+      if (el.classList.contains('columns') && !el.hasAttribute('data-glow')) {
+        el.setAttribute('data-glow', '');
+      }
+    });
+
     const targets = document.querySelectorAll('[data-reveal], [data-text-reveal]');
     if (!targets.length) return;
 

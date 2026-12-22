@@ -1,0 +1,57 @@
+{{ define "main" }}
+  {{ $isFr := eq .Language.Lang "fr" }}
+  {{ $compURL := cond $isFr ("/concours/#family-tree" | relLangURL) ("/competition/#family-tree" | relLangURL) }}
+  {{ $heroImg := .Params.hero_image | default "img/micro-2026-flightline.jpg" }}
+  {{ $eyebrow := cond (and .Params.year .Params.class) (printf "%v · %v" .Params.year .Params.class) (cond $isFr "Dossier d'aéronef" "Aircraft Dossier") }}
+
+  {{/* 1. Full-Bleed Parallax Hero */}}
+  {{- partial "hero.html" (dict
+    "image" $heroImg
+    "eyebrow" $eyebrow
+    "title" .Title
+    "subtitle" .Description
+    "full" false
+    "quirky" true
+    "primary_cta" (dict "text" (cond $isFr "Arbre des aéronefs" "Back to Family Tree") "url" $compURL)
+  ) -}}
+
+  {{/* 2. Quick Spec Strip (Charcoal band) */}}
+  {{ with .Params.specs }}
+    <section class="aircraft-specs" aria-label="{{ cond $isFr "Spécifications" "Aircraft Specifications" }}">
+      <div class="container">
+        <div class="aircraft-specs__grid">
+          {{ range $i, $spec := . }}
+            <div class="aircraft-specs__item" data-reveal data-reveal-delay="{{ mul $i 60 }}">
+              <span class="aircraft-specs__label">{{ $spec.label }}</span>
+              <span class="aircraft-specs__value">{{ $spec.value }}</span>
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  {{/* 3. Engineering Breakdown, 3D Model & Gallery (White band) */}}
+  <section class="section">
+    <div class="container">
+      <article class="content">
+        {{ .Content }}
+      </article>
+    </div>
+  </section>
+
+  {{/* 4. Back to Competition Archive CTA (Charcoal band) */}}
+  <section class="section section--charcoal">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Flotte complète" "Full Fleet" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Explorer les autres <span class=\"text-amber\">aéronefs.</span>" "Explore the rest of our <span class=\"text-amber\">fleet.</span>" | safeHTML }}
+        </h2>
+        <div class="btn-group" style="justify-content: center; margin-top: 1.5rem;">
+          <a href="{{ $compURL }}" class="btn btn--primary">{{ cond $isFr "Voir l'arbre des aéronefs" "View Aircraft Family Tree" }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{{ end }}

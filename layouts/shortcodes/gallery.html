@@ -1,45 +1,13 @@
-
-<div class="cards gallery" >
-
-<script type="text/javascript">
-    window.addEventListener("load", function() {
-      baguetteBox.run(".gallery", {
-        //custom options here
-         
-      });
-    });
-  </script>
-
-{{/* Grab all image resources on this page */}}
 {{ $images := .Page.Resources.ByType "image" }}
 {{ with $images }}
-  {{ range . }}
-    {{/* generate thumbnail and large versions */}}
-    {{ $thumb := .Fill "256x256 q25" }}
-    {{ $large := .Resize "x1024 q85" }}
-
-    {{/* .Name is the filename+ext; strip the extension for caption */}}
-    {{ $caption := replaceRE `\.[^.]+$` "" .Name }}
-
-
-    
-    <a
-      href="{{ $large.Permalink }}"
-      data-caption="{{ $caption | html }}"
-      class=""
-      
-    >
-      <img
-        src="{{ $thumb.Permalink }}"
-        alt="{{ $caption | html }}"
-        style="border-radius: 5px; width: 100%;"
-        
-      />
-    </a>
-    
-  {{ end }}
+  <div class="photo-gallery gallery">
+    {{ range . }}
+      {{ $thumb := .Fill "480x480 q80 webp" }}
+      {{ $large := .Resize "1400x q88 webp" }}
+      {{ $caption := replaceRE `\.[^.]+$` "" .Name }}
+      <a class="photo-gallery__item" href="{{ $large.RelPermalink }}" data-caption="{{ $caption | html }}">
+        <img src="{{ $thumb.RelPermalink }}" alt="{{ $caption | html }}" loading="lazy">
+      </a>
+    {{ end }}
+  </div>
 {{ end }}
-
-
-</div>
-

@@ -1,192 +1,98 @@
+{{/*
+  Refactored Multi-Instance 3D Model Viewer Shortcode
+  - Uses unique per-instance IDs (.Ordinal) so multiple viewers can share a page
+  - Scoped styles (no global body overrides)
+  - Direct HTML inner slot rendering (no JS string escaping issues)
+*/}}
 {{ $model := .Get "model" | default "" }}
 {{ if eq $model "" }}
-  {{ errorf "The 'model' parameter is required" }}
+  {{ errorf "The 'model' parameter is required in model-viewer shortcode" }}
 {{ end }}
 
+{{ $id := printf "mv-%d" .Ordinal }}
 {{ $poster := .Get "poster" | default "" }}
 {{ $camera := .Get "camera-orbit" | default "" }}
-{{ $fov := .Get "field-of-view" | default "30" }}
+{{ $fov := .Get "field-of-view" | default "30deg" }}
 {{ $skybox_image := .Get "skybox-image" | default "" }}
 {{ $skybox_height := .Get "skybox-height" | default "" }}
 {{ $exposure := .Get "exposure" | default "1" }}
 
-<!-- Yes, I know that the following is very cringe. Forgive me. -->
-
 <script type="module" src="/js/model-viewer.min.js"></script>
 
-<style>
-.hotspot {
-  display: block; 
-  width: 20px;
-  height: 20px;
-  border-radius: 10px;
-  border: none;
-  background-color: blue;
-  box-sizing: border-box; 
-  pointer-events: none;
-}
+<noscript>
+  {{ if $poster }}
+    <img src="{{ $poster }}" alt="3D aircraft model preview">
+  {{ end }}
+</noscript>
 
-.hotspot[slot="hotspot-1"] {
-  --min-hotspot-opacity: 0;
-  background-color: #FFF;
-  box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.2);
-}
-
-.annotation {
-  background-color: #EEE;
-  position: absolute; 
-  transform: translate(10px, 10px);
-  border-radius: 10px; 
-  padding: 10px; 
-  width: unset !important;
-  max-width: unset !important;           
-}
-
-
-body, ::backdrop {
-    background: #fff;
-}
-#action-button {
-    background: rgb(255, 255, 255);
-    box-shadow: 0px 0px 15px 0px rgba(0, 0, 0, 0.2);
-    border:  0;
-    width:  60px;
-    height:  60px;
-    border-radius: 50%;
-    box-sizing: border-box;
-    transition:  transform .3s;
-    cursor:  pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    left: 50%;
-    top: 50%;
-    z-index: 10;
-    transform: translate(-50%, -50%);
-    transform-origin: center;
-
-     
-}
-#action-button:hover {
-    transform: translate(-50%, -50%) scale(1.125);
-}
-#action-button svg:nth-child(2) { 
-    display: none;
-}
-[fullscreen] #action-button svg:nth-child(1) {
-    display: none;
-}
-[fullscreen] #action-button svg:nth-child(2) {
-    display: inline-block;
-}
-
-.model-viewer-darkness::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.3);
-  pointer-events: none;
-  z-index: 1;
-}
-
-</style>
-
-<noscript><img src="{{ $poster }}"></noscript>
-
-
-<div id="model-viewer-wrapper">
+<div id="{{ $id }}-wrap" class="model-stage" data-mv-wrap>
   <model-viewer
-    id="the-3d-model"
-    {{ if $poster }} poster="{{ $poster }}" {{ end }}
-    {{ if $camera }} camera-orbit="{{ $camera }}" {{ end }}
-    {{ if $fov }} field-of-view="{{ $fov }}" {{ end }}
+    id="{{ $id }}"
+    class="model-stage__viewer"
+    {{ if $poster }}poster="{{ $poster }}"{{ end }}
+    {{ if $camera }}camera-orbit="{{ $camera }}"{{ end }}
+    {{ if $fov }}field-of-view="{{ $fov }}"{{ end }}
     ar
     ar-modes="webxr scene-viewer quick-look"
     camera-controls
     tone-mapping="neutral"
-    shadow-intensity="1"
+    shadow-intensity="1.5"
+    shadow-softness="0.5"
     exposure="{{ $exposure }}"
-    shadow-intensity="2"
-    shadow-softness="0"
-    style="width: 100%; height: 100%; border-radius: 5px; min-height: 400px;"
-    {{ if $skybox_height }} skybox-height="{{ $skybox_height }}" {{ end }}
+    {{ if $skybox_height }}skybox-height="{{ $skybox_height }}"{{ end }}
   >
-    
-  
-
+    {{ .Inner | safeHTML }}
+    <button slot="ar-button" class="model-stage__ar-btn">View in your space</button>
+    <div class="model-stage__overlay" data-mv-overlay></div>
+    <button type="button" class="model-stage__action" data-mv-action aria-label="Load 3D model">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 19h14.1v2.1H5Zm6-15.6v11.7L7.7 12l-1.4 1.4L12 19l5.6-5.7-1.4-1.4L13 15V3.4z"/>
+      </svg>
+    </button>
   </model-viewer>
 </div>
 
-
-
 <script>
+(() => {
+  const wrap = document.getElementById('{{ $id }}-wrap');
+  const viewer = document.getElementById('{{ $id }}');
+  if (!wrap || !viewer) return;
 
-const wrapper = document.getElementById('model-viewer-wrapper');
-const viewer  = document.getElementById('the-3d-model');
-  
-function toggle_fullscreen(element) {
+  const actionBtn = wrap.querySelector('[data-mv-action]');
+  const overlay = wrap.querySelector('[data-mv-overlay]');
+  let loaded = false;
+
+  const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
-        wrapper.requestFullscreen();
-        wrapper.setAttribute("fullscreen",""); 
+      wrap.requestFullscreen?.();
+      wrap.setAttribute('data-fullscreen', 'true');
     } else {
-        document.exitFullscreen?.();
-        wrapper.removeAttribute("fullscreen"); 
+      document.exitFullscreen?.();
+      wrap.removeAttribute('data-fullscreen');
     }
-};
+  };
 
-function load_model() {
-  viewer.setAttribute('src', '{{ $model }}');
-  {{ if $skybox_image }}
-    viewer.setAttribute('skybox-image', '{{ $skybox_image }}');
-  {{ end }}
-  if (document.fullscreenEnabled) {
-    action_button.innerHTML = `
-          <svg viewBox="0 0 24 24">
-              <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 
-              7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-          </svg>
-          <svg viewBox="0 0 24 24">
-              <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 
-              11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
-          </svg>
-      `;
-    action_button.style.top = '40px';
-    action_button.style.left = '40px';
-    viewer.removeChild(darknessOverlay);
-    action_button.addEventListener("click", toggle_fullscreen);
+  if (actionBtn) {
+    actionBtn.addEventListener('click', () => {
+      if (!loaded) {
+        loaded = true;
+        viewer.setAttribute('src', '{{ $model }}');
+        {{ if $skybox_image }}
+          viewer.setAttribute('skybox-image', '{{ $skybox_image }}');
+        {{ end }}
+        if (overlay) overlay.remove();
+
+        if (document.fullscreenEnabled) {
+          actionBtn.classList.add('is-fullscreen-btn');
+          actionBtn.setAttribute('aria-label', 'Toggle fullscreen');
+          actionBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
+        } else {
+          actionBtn.style.visibility = 'hidden';
         }
-    else {
-      action_button.style.visibility = 'none';
-    }
-};
-
-// Add the AR button
-const ar_button = document.createElement("button");
-ar_button.setAttribute('slot', 'ar-button');
-ar_button.setAttribute('id', 'ar-button');
-ar_button.innerHTML = 'View in your space';
-
-// Add any tags added in markdown
-viewer.innerHTML = '{{ .Inner | safeHTML }}';
-
-
-
-// Add the download button
-const action_button = document.createElement("button");
-action_button.setAttribute('id','action-button');
-action_button.addEventListener("click", load_model);
-action_button.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 19h14.1v2.1H5Zm6-15.6v11.7L7.7 12l-1.4 1.4L12 19l5.6-5.7-1.4-1.4L13 15V3.4z"/></svg>';
-viewer.appendChild(action_button);
-
-// Darken the model viewer
-const darknessOverlay = document.createElement('div');
-darknessOverlay.setAttribute('class', 'model-viewer-darkness')
-viewer.appendChild(darknessOverlay);
-
+      } else {
+        toggleFullscreen();
+      }
+    });
+  }
+})();
 </script>
-
-  
