@@ -1,0 +1,204 @@
+{{ define "main" }}
+  {{ $isFr := eq .Language.Lang "fr" }}
+  {{ $joinURL := cond $isFr ("/rejoignez-nous/" | relLangURL) ("/join/" | relLangURL) }}
+  {{ $compURL := cond $isFr ("/concours/" | relLangURL) ("/competition/" | relLangURL) }}
+  {{ $sponsorUsURL := cond $isFr ("/commanditez-nous/" | relLangURL) ("/sponsor-us/" | relLangURL) }}
+
+  {{/* 1. Full-Bleed Parallax Hero (Neutral dark scrim, zero red tint) */}}
+  {{- partial "hero.html" (dict
+    "image" "img/wide-workshop.jpg"
+    "eyebrow" (cond $isFr "Notre mission" "Our Mission")
+    "title" (cond $isFr "De la vraie ingénierie, conçue pour <span class=\"text-amber\">voler.</span>" "Real engineering, built to <span class=\"text-amber\">fly.</span>")
+    "subtitle" (.Params.hero_subtitle | default "Placeholder intro explaining how uOttawa Aeronautics gives students hands-on aerospace experience from first sketch to flight line.")
+    "full" false
+    "quirky" true
+    "primary_cta" (dict "text" (cond $isFr "Rejoindre l'équipe" "Join the Team") "url" $joinURL)
+    "ghost_cta" (dict "text" (cond $isFr "Voir nos avions" "See Our Aircraft") "url" $compURL)
+  ) -}}
+
+  {{/* 2. 01 // Scroll-Driven Engineering Lifecycle Graphic (White band) */}}
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "01 // Cycle d'ingénierie" "01 // Engineering Lifecycle" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "De l'esquisse à la <span class=\"text-garnet\">piste d'envol.</span>" "From first sketch to <span class=\"text-garnet\">flight test.</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Faites défiler la page pour suivre l'évolution technique de nos aéronefs à chaque étape." "Scroll through each phase as the engineering blueprint transitions from initial sizing to flight test." }}
+        </p>
+      </div>
+
+      <div class="scroll-lifecycle" data-scroll-lifecycle>
+        {{/* Sticky Charcoal Blueprint SVG Stage (transitions automatically on scroll) */}}
+        <div class="scroll-lifecycle__stage" data-lifecycle-stage data-active-step="01">
+          <div class="scroll-lifecycle__hud">
+            <span>{{ cond $isFr "SCHÉMA D'INGÉNIERIE" "ENGINEERING BLUEPRINT" }}</span>
+            <strong data-lifecycle-hud-step>STAGE 01 / 04</strong>
+          </div>
+
+          <svg class="scroll-lifecycle__svg" viewBox="0 0 600 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ cond $isFr "Illustration du cycle d'ingénierie en 4 étapes" "4-stage aerospace engineering lifecycle graphic" }}">
+            {{/* Reference axes */}}
+            <line x1="24" y1="340" x2="576" y2="340" stroke="#ACA39A" stroke-width="1" stroke-opacity="0.35"/>
+            <line x1="40" y1="32" x2="40" y2="356" stroke="#ACA39A" stroke-width="1" stroke-opacity="0.35"/>
+
+            {{/* STAGE 01: Requirements & Trade Studies (Top-down sizing envelope & CG axes) */}}
+            <g class="scroll-lifecycle__scene scroll-lifecycle__scene--01">
+              <rect x="85" y="75" width="430" height="220" rx="8" stroke="#ACA39A" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <path d="M120 185 L270 110 L350 110 L470 185 L350 260 L270 260 Z" stroke="#FFFFFF" stroke-width="2" fill="rgba(255,255,255,0.04)"/>
+              <line x1="300" y1="60" x2="300" y2="310" stroke="#FFB81C" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line x1="100" y1="185" x2="500" y2="185" stroke="#FFB81C" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <circle cx="300" cy="185" r="10" fill="#FFB81C"/>
+              <text x="318" y="175" fill="#FFB81C" font-size="12" font-weight="700" font-family="Work Sans, sans-serif">CG TARGET</text>
+              <text x="95" y="64" fill="#F2F2F2" font-size="11" font-weight="700" font-family="Work Sans, sans-serif" letter-spacing="1.2">01 // SIZING ENVELOPE &amp; TRADE STUDIES</text>
+            </g>
+
+            {{/* STAGE 02: CFD & Structural Analysis (Airfoil + animated airflow streamlines) */}}
+            <g class="scroll-lifecycle__scene scroll-lifecycle__scene--02">
+              <path class="scroll-lifecycle__flow" d="M50 120 Q 240 85 550 125" stroke="#FFB81C" stroke-width="2"/>
+              <path class="scroll-lifecycle__flow" d="M50 160 Q 240 105 550 155" stroke="#F06A78" stroke-width="2"/>
+              <path class="scroll-lifecycle__flow" d="M50 235 Q 260 265 550 225" stroke="#F2F2F2" stroke-width="1.75"/>
+              <path d="M130 190 C 175 135, 310 140, 470 195 C 330 212, 190 215, 130 190 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-width="2.5"/>
+              <line x1="255" y1="150" x2="255" y2="85" stroke="#FFB81C" stroke-width="2.5"/>
+              <polygon points="255,75 249,89 261,89" fill="#FFB81C"/>
+              <text x="270" y="92" fill="#FFB81C" font-size="12" font-weight="700" font-family="Work Sans, sans-serif">LIFT / CFD FLOW</text>
+              <text x="95" y="64" fill="#F2F2F2" font-size="11" font-weight="700" font-family="Work Sans, sans-serif" letter-spacing="1.2">02 // AIRFOIL CFD &amp; LOAD VECTORS</text>
+            </g>
+
+            {{/* STAGE 03: Build & Integration (CNC wing ribs + fuselage + avionics nodes) */}}
+            <g class="scroll-lifecycle__scene scroll-lifecycle__scene--03">
+              <path d="M90 195 L510 195" stroke="#ACA39A" stroke-width="2" stroke-dasharray="5 5"/>
+              <rect x="135" y="145" width="330" height="80" rx="10" stroke="#FFFFFF" stroke-width="2" fill="rgba(255,255,255,0.05)"/>
+              <line x1="190" y1="145" x2="190" y2="225" stroke="#ACA39A" stroke-width="1.5"/>
+              <line x1="245" y1="145" x2="245" y2="225" stroke="#ACA39A" stroke-width="1.5"/>
+              <line x1="300" y1="145" x2="300" y2="225" stroke="#FFB81C" stroke-width="2"/>
+              <line x1="355" y1="145" x2="355" y2="225" stroke="#ACA39A" stroke-width="1.5"/>
+              <line x1="410" y1="145" x2="410" y2="225" stroke="#ACA39A" stroke-width="1.5"/>
+              <circle cx="300" cy="185" r="8" fill="#8F001A" stroke="#FFB81C" stroke-width="2"/>
+              <text x="240" y="255" fill="#FFB81C" font-size="12" font-weight="700" font-family="Work Sans, sans-serif">AVIONICS &amp; SPAR CORE</text>
+              <text x="95" y="64" fill="#F2F2F2" font-size="11" font-weight="700" font-family="Work Sans, sans-serif" letter-spacing="1.2">03 // CNC FOAM, COMPOSITES &amp; WIRING</text>
+            </g>
+
+            {{/* STAGE 04: Flight Test & Compete (Runway takeoff climb trajectory + telemetry) */}}
+            <g class="scroll-lifecycle__scene scroll-lifecycle__scene--04">
+              <line x1="60" y1="305" x2="540" y2="305" stroke="#FFFFFF" stroke-width="2"/>
+              <path class="scroll-lifecycle__flow" d="M80 303 Q 230 295 330 190 T 500 95" stroke="#FFB81C" stroke-width="2.5"/>
+              <g transform="translate(458, 78) rotate(-18)">
+                <path d="M0 14 L44 8 L64 13 L44 18 Z M16 11 L26 0 L34 10 Z" fill="#FFFFFF"/>
+              </g>
+              <circle cx="485" cy="96" r="24" stroke="#FFB81C" stroke-width="1.5" stroke-opacity="0.6" stroke-dasharray="4 4"/>
+              <circle cx="485" cy="96" r="40" stroke="#FFB81C" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+              <text x="330" y="248" fill="#FFB81C" font-size="12" font-weight="700" font-family="Work Sans, sans-serif">TELEMETRY VALIDATED</text>
+              <text x="95" y="64" fill="#F2F2F2" font-size="11" font-weight="700" font-family="Work Sans, sans-serif" letter-spacing="1.2">04 // RUNWAY TAKEOFF &amp; COMPETITION</text>
+            </g>
+          </svg>
+        </div>
+
+        {{/* Scrolling Engineering Steps */}}
+        <div class="scroll-lifecycle__steps">
+          {{ range $i, $step := .Site.Data.mission.lifecycle }}
+            <article class="lifecycle-step{{ if eq $i 0 }} is-active{{ end }}" data-lifecycle-step="{{ $step.step }}">
+              <span class="lifecycle-step__num">{{ $step.step }}</span>
+              <h3 class="lifecycle-step__title">{{ cond $isFr $step.title_fr $step.title }}</h3>
+              <p class="lifecycle-step__text">{{ cond $isFr $step.summary_fr $step.summary }}</p>
+            </article>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* 3. 02 // Inside the Workshop — Layered Depth-Parallax Split (Polar Grey band) */}}
+  <section class="section section--polar">
+    <div class="container depth-parallax">
+      <div data-reveal>
+        <span class="eyebrow">{{ cond $isFr "02 // Atelier et terrain" "02 // Hands-On Workshop" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Apprendre en <span class=\"text-garnet\">construisant.</span>" "Graduate engineers who have <span class=\"text-garnet\">built and flown.</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Paragraphe temporaire décrivant le travail en atelier dans l'espace John McEntyre : aérodynamique, structures, avionique et gestion de projet." "Placeholder story highlighting hands-on fabrication in the John McEntyre Team Space across aerodynamics, structures, avionics, and autonomy." }}
+        </p>
+        <p>
+          {{ cond $isFr "Deuxième paragraphe temporaire sur notre approche ouverte à tout défi aéronautique." "Second placeholder paragraph noting SAE Aero Design as our flagship competition while staying ready for any aero challenge." }}
+        </p>
+      </div>
+
+      <div class="depth-parallax__visuals">
+        <div class="depth-parallax__back" data-parallax="-0.14">
+          {{ with resources.Get "img/STEM-at-night.jpg" }}
+            <img src="{{ .RelPermalink }}" alt="{{ cond $isFr "Atelier STEM" "STEM workshop" }}" loading="lazy">
+          {{ end }}
+        </div>
+        <div class="depth-parallax__front" data-parallax="0.16">
+          {{ with resources.Get "img/micro-2026-wire-machine.jpg" }}
+            <img src="{{ .RelPermalink }}" alt="{{ cond $isFr "Découpe CNC au fil chaud" "Custom CNC hot-wire cutter" }}" loading="lazy">
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* 4. 03 // About Our Logo — Brand Anatomy Showcase (Charcoal band) */}}
+  <section class="section section--charcoal">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "03 // Identité" "03 // About Our Logo" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Chaque détail a un <span class=\"text-amber\">sens.</span>" "Built on <span class=\"text-amber\">uOttawa heritage.</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Explication temporaire de l'emblème uO, des couleurs grenat et charbon, et de l'avion en ascension." "Placeholder breakdown explaining the four visual elements behind the uOttawa Aeronautics mark." }}
+        </p>
+      </div>
+
+      <div class="logo-anatomy">
+        <div class="logo-anatomy__stage" data-reveal>
+          <div class="logo-anatomy__plate logo-anatomy__plate--light">
+            {{ with .Site.Params.logo_on_white }}
+              <img src="{{ . | absURL }}" alt="uOttawa Aeronautics light-surface logo" loading="lazy">
+            {{ end }}
+            <span class="logo-anatomy__plate-label">{{ cond $isFr "Sur fond clair" "On Light" }}</span>
+          </div>
+          <div class="logo-anatomy__plate logo-anatomy__plate--dark">
+            {{ with .Site.Params.logo_on_black }}
+              <img src="{{ . | absURL }}" alt="uOttawa Aeronautics dark-surface logo" loading="lazy">
+            {{ end }}
+            <span class="logo-anatomy__plate-label">{{ cond $isFr "Sur fond sombre" "On Charcoal" }}</span>
+          </div>
+        </div>
+
+        <div class="logo-anatomy__list">
+          {{ range $i, $part := .Site.Data.mission.logo_parts }}
+            <div class="logo-anatomy__item" data-reveal data-reveal-delay="{{ mul $i 70 }}">
+              <span class="logo-anatomy__swatch" style="background-color: {{ $part.swatch }};" aria-hidden="true"></span>
+              <div>
+                <h3 class="logo-anatomy__title">{{ cond $isFr $part.title_fr $part.title }}</h3>
+                <p class="logo-anatomy__text">{{ cond $isFr $part.summary_fr $part.summary }}</p>
+              </div>
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{/* 5. Closing Dual CTA (White band) */}}
+  <section class="section">
+    <div class="container">
+      <div class="section-header section-header--center" data-reveal>
+        <span class="eyebrow">{{ cond $isFr "Passer à l'action" "Get Involved" }}</span>
+        <h2 data-text-reveal>
+          {{ cond $isFr "Faites partie du <span class=\"text-garnet\">prochain envol.</span>" "Be part of our <span class=\"text-garnet\">next flight.</span>" | safeHTML }}
+        </h2>
+        <p class="lead">
+          {{ cond $isFr "Texte temporaire invitant les étudiants à postuler et les partenaires à soutenir la saison." "Placeholder closing copy inviting uOttawa students to join the build or industry partners to sponsor the season." }}
+        </p>
+        <div class="btn-group" style="justify-content: center; margin-top: 1.75rem;">
+          <a href="{{ $joinURL }}" class="btn btn--primary">{{ cond $isFr "Rejoindre l'équipe" "Join the Team" }}</a>
+          <a href="{{ $sponsorUsURL }}" class="btn btn--outline">{{ cond $isFr "Nous commanditer" "Sponsor Us" }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{{ end }}

@@ -20,18 +20,6 @@
   </url><url>
     <loc>http://localhost:1313/fr/concours/</loc>
   </url><url>
-    <loc>http://localhost:1313/fr/demo-page/</loc>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="http://localhost:1313/demo-page/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="http://localhost:1313/fr/demo-page/"
-                />
-  </url><url>
     <loc>http://localhost:1313/fr/concours/2025-micro/</loc>
   </url><url>
     <loc>http://localhost:1313/fr/commanditaires/</loc>

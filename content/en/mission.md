@@ -1,18 +1,6 @@
 ---
-title: Our Mission
-description: What we do, why we do it and why we want to do it.
+title: "Our Mission"
+description: "Placeholder description for the uOttawa Aeronautics mission page."
+layout: "mission"
+hero_subtitle: "Placeholder mission statement describing how uOttawa students design, simulate, build, and fly competition aircraft."
 ---
-
-
-
-{{< columns count=2 >}}
-
-{{< galimg src="/img/wide-workshop.jpg" caption="Our Workshop" >}}
-
-{{< column >}}
-## We give *Real World, Practical* experience to uOttawa students {{< emoji src="/emoji/Blobhaj_Table.png" >}}
-
-{{< /column >}}
-{{< /columns >}}
-
-

@@ -302,7 +302,61 @@
   }
 
   /**
-   * 8. Lightweight GPU Parallax
+   * 8. Scroll-Driven Engineering Lifecycle Graphic ([data-scroll-lifecycle])
+   */
+  function initScrollLifecycle() {
+    const root = document.querySelector('[data-scroll-lifecycle]');
+    if (!root) return;
+
+    const stage = root.querySelector('[data-lifecycle-stage]');
+    const steps = Array.from(root.querySelectorAll('[data-lifecycle-step]'));
+    const hudStep = root.querySelector('[data-lifecycle-hud-step]');
+    if (!stage || !steps.length) return;
+
+    const setActive = (stepId) => {
+      stage.setAttribute('data-active-step', stepId);
+      if (hudStep) hudStep.textContent = `STAGE ${stepId} / 04`;
+      steps.forEach((el) => {
+        el.classList.toggle('is-active', el.dataset.lifecycleStep === stepId);
+      });
+    };
+
+    const updateOnScroll = () => {
+      const targetY = (window.innerHeight || 800) * 0.45;
+      let bestStep = steps[0].dataset.lifecycleStep;
+      let bestDist = Infinity;
+
+      steps.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height * 0.5;
+        const dist = Math.abs(center - targetY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestStep = el.dataset.lifecycleStep;
+        }
+      });
+
+      setActive(bestStep);
+    };
+
+    let ticking = false;
+    const requestTick = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          ticking = false;
+          updateOnScroll();
+        });
+      }
+    };
+
+    setActive(steps[0].dataset.lifecycleStep);
+    window.addEventListener('scroll', requestTick, { passive: true });
+    window.addEventListener('resize', requestTick, { passive: true });
+  }
+
+  /**
+   * 9. Lightweight GPU Parallax
    */
   function initParallax() {
     if (prefersReducedMotion) return;
@@ -351,6 +405,7 @@
     initCountdowns();
     initClassSwitcher();
     initEvolutionTimeline();
+    initScrollLifecycle();
     initParallax();
   });
 })();

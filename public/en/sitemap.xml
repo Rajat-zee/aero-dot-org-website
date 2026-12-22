@@ -66,18 +66,6 @@
                 href="http://localhost:1313/contact/"
                 />
   </url><url>
-    <loc>http://localhost:1313/demo-page/</loc>
-    <xhtml:link
-                rel="alternate"
-                hreflang="fr"
-                href="http://localhost:1313/fr/demo-page/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="http://localhost:1313/demo-page/"
-                />
-  </url><url>
     <loc>http://localhost:1313/join/</loc>
   </url><url>
     <loc>http://localhost:1313/the-team/</loc>
